@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-92
+name: 职业健康档案
+en: Occupational Health Record
+kind: 事务 / 人事
+owner_system: M9-12
+owner_name: 职业健康管理
+definition: 接触职业病危害因素员工的体检、危害告知、防护用品发放与职业健康监护记录，是合规检查高危项。
+fields:
+- 员工工号
+- 岗位与危害因素(粉尘
+- 噪声
+- 化学)
+- 上岗前
+- 在岗
+- 离岗体检记录
+- 体检结论与复查
+- 危害告知书
+- 防护用品发放
+- 体检周期
+pitfall: 体检报告纸质存档，与岗位暴露不关联；漏检/超期无人提醒，被卫健检查处罚；防护用品发放无签收记录。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

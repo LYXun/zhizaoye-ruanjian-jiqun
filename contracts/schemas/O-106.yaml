@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-106
+name: 碳排因子
+en: Emission Factor
+kind: 主数据 / 能源
+owner_system: M6-09
+owner_name: 碳管理与产品碳足迹
+definition: 把能源消耗与物料用量换算成温室气体排放的标准系数：电力、燃气、燃料、外购蒸汽、主要原材料的排放因子及来源版本。
+fields:
+- 因子编码
+- 适用活动或物料
+- 排放范围(Scope1
+- '2'
+- 3)
+- 因子值
+- 单位
+- 数据来源(如生态环境部
+- 发改委
+- IPCC)
+- 版本年份
+- 有效期
+pitfall: 因子来源不统一、版本过期，核算结果被审计质疑；Scope3 供应链因子缺失；只算电不谈物料，PCF 报告算不全。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-114
+name: 成本核算单
+en: Cost Calculation Sheet
+kind: 事务 / 财务
+owner_system: M10-02
+owner_name: 管理会计与成本核算
+definition: 按产品/工单/批次归集料、工、费并算出单位成本的计算结果，是报价、库存计价和利润分析的基础。
+fields:
+- 核算对象(产品
+- 工单
+- 批次)
+- 期间
+- 直接材料
+- 直接人工
+- 制造费用
+- 废品损失
+- 总成本
+- 单位成本
+- 标准成本
+- 差异分析
+pitfall: 成本只算到产品大类，算不到工单/批次；工时、能耗、折旧分摊用几年前的比例。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,33 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-03
+name: 工单
+en: Work Order
+kind: 事务
+owner_system: M3-01
+owner_name: 制造执行系统
+definition: MES 中车间执行的最小任务单元，由生产订单分解而来：在某条线/工位上按顺序完成某些工序、领用某些批次物料。
+fields:
+- 工单号
+- 生产订单号
+- 产品
+- 数量
+- 工艺路线
+- 计划开始结束
+- 状态(开立
+- 下达
+- 开工
+- 完工
+- 关闭)
+- 派工对象
+- 领料清单
+- 报工汇总
+- 质量状态
+pitfall: ERP 生产订单与 MES 工单两套编号、双向同步混乱；工单完工后还挂着未结在制品；工单不关闭就继续领料。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

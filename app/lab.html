@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交互实验室 · 制造业软件集群</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .labpanel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+  .labpanel h3{margin:0 0 4px;font-size:17px}
+  .labpanel .lead{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+  .kpis .k{background:#0a1c34;border:1px solid var(--line);border-radius:8px;padding:8px 10px;text-align:center}
+  .kpis .k b{display:block;font-family:var(--mono);font-size:22px;color:var(--amber2)}
+  .kpis .k span{font-size:11.5px;color:var(--muted)}
+  .diag{font-size:12.5px;margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(14,165,233,.08);border-left:3px solid var(--cyan);color:#cfe3ff}
+  .btnrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .tracenodes{display:flex;flex-direction:column;gap:0}
+  .tnode{border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin:4px 0;background:#0a1c34;font-size:12.5px;cursor:pointer}
+  .tnode:hover{border-color:var(--line2)}
+  .tnode.sel{border-color:var(--amber);background:rgba(245,158,11,.10)}
+  .tnode .t{font-size:10.5px;color:var(--dim);font-family:var(--mono);text-transform:uppercase;letter-spacing:.5px}
+  .tnode b{display:block;font-size:13px}
+  .tnode .d{color:var(--muted);font-size:12px}
+  .tnode.affected{border-color:#f87171;background:rgba(239,68,68,.10)}
+  .tnode .arrow{color:var(--dim);margin-right:4px}
+</style>
+</head>
+<body>
+<div id="topbar"></div>
+<div class="wrap">
+  <section class="hero">
+    <h1>交互实验室：<em>动手算一遍</em>，比看十遍定义管用</h1>
+    <p>OEE 到底怎么算、工单状态为什么老对不上、一个原料批次出问题要召回哪些成品、MRP 是怎么把成品需求变成采购清单的、安全库存要备多少——把参数拖一拖，结果自己跳出来，参数背后的业务含义一目了然。</p>
+  </section>
+
+  <div class="lab-tabs" id="labtabs">
+    <button class="btn on" data-l="oee">OEE 设备综合效率</button>
+    <button class="btn" data-l="fsm">工单状态机</button>
+    <button class="btn" data-l="trace">批次正反向追溯</button>
+    <button class="btn" data-l="mrp">BOM 展开与 MRP</button>
+    <button class="btn" data-l="ss">安全库存 / 再订货点</button>
+  </div>
+
+  <!-- OEE -->
+  <section id="lab-oee" class="labpanel">
+    <h3>OEE 设备综合效率计算器</h3>
+    <p class="lead">OEE = 时间稼动率 × 性能稼动率 × 良品率。世界级制造业水平约 85%，一般离散制造业 60% 左右。三个因子乘积为 1 才叫「完美生产」。</p>
+    <div class="lab-body">
+      <div>
+        <div class="field"><label>计划生产时长（分钟，一个班次）</label><input type="number" id="oeePlan" value="480"></div>
+        <div class="field"><label>计划停机（分钟：早会、点检、换班、计划保养）</label><input type="number" id="oeePlannedStop" value="30"></div>
+        <div class="field"><label>非计划停机（分钟：故障、换型、等料、等指令）</label><input type="number" id="oeeDown" value="40"></div>
+        <div class="field"><label>理论节拍（秒/件，设备铭牌或工艺标准）</label><input type="number" id="oeeCycle" value="30" step="0.1"></div>
+        <div class="field"><label>实际总产量（件，含不良）</label><input type="number" id="oeeTotal" value="760"></div>
+        <div class="field"><label>合格品数（件）</label><input type="number" id="oeeGood" value="722"></div>
+      </div>
+      <div>
+        <div class="result" id="oeeResult">—</div>
+        <div class="small dim" id="oeeFormula"></div>
+        <div class="kpis">
+          <div class="k"><b id="oeeA">—</b><span>时间稼动率 A</span></div>
+          <div class="k"><b id="oeeP">—</b><span>性能稼动率 P</span></div>
+          <div class="k"><b id="oeeQ">—</b><span>良品率 Q</span></div>
+          <div class="k"><b id="oeeO">—</b><span>OEE</span></div>
+        </div>
+        <div class="gauge"><i id="oeeBar" style="width:0%"></i></div>
+        <div class="small dim">对照：世界级 ≈ 85% · 离散制造平均 ≈ 60%</div>
+        <div class="diag" id="oeeDiag"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 工单状态机 -->
+  <section id="lab-fsm" class="labpanel" style="display:none">
+    <h3>MES 工单状态机：为什么 ERP 和 MES 总「对不上」</h3>
+    <p class="lead">工单从 <code>开立 → 下达 → 开工 → 完工 → 关闭</code>，中间还有 <code>挂起</code> 与 <code>取消</code>。试试点击下方按钮推进状态，看每条规则的实际业务含义。</p>
+    <div class="lab-body">
+      <div>
+        <div class="fsm" id="fsmStates"></div>
+        <div class="btnrow" id="fsmBtns"></div>
+        <div class="small dim" id="fsmHint">当前状态：开立</div>
+      </div>
+      <div>
+        <div class="log" id="fsmLog" style="max-height:260px"></div>
+        <button class="btn sm" id="fsmReset" style="margin-top:8px">重置工单</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 批次追溯 -->
+  <section id="lab-trace" class="labpanel" style="display:none">
+    <h3>批次追溯：从客户手里的成品，反向追到钢卷炉号</h3>
+    <p class="lead">点任意节点看它「从哪来、到哪去」；点「模拟原料批次异常」会高亮所有受影响的下游成品与发货客户，这就是 IATF 16949 要求的反向追溯与召回范围测算。</p>
+    <div class="lab-body">
+      <div>
+        <div class="btnrow">
+          <button class="btn primary sm" id="trBack">从成品反向追（SN0002 是什么料做的？）</button>
+          <button class="btn sm" id="trFwd">从原料正向查（钢卷 RM-2401 流到哪了？）</button>
+          <button class="btn sm" id="trRecall" style="border-color:#ef4444;color:#f87171">模拟原料批次异常 → 影响范围</button>
+            <button class="btn sm" id="trClear">清除高亮</button>
+        </div>
+        <div class="tracenodes" id="traceNodes"></div>
+      </div>
+      <div>
+        <div class="panel tight" id="traceInfo"><div class="empty">点左侧节点或上方按钮</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MRP -->
+  <section id="lab-mrp" class="labpanel" style="display:none">
+    <h3>BOM 展开与 MRP 需求计算</h3>
+    <p class="lead">成品「电机总成 E100」的 BOM 是多层结构。输入客户需求，系统按 BOM 逐层算出每个物料的需求量，扣掉现有库存和损耗，得到净需求与采购/生产建议。</p>
+    <div class="lab-body">
+      <div>
+        <div class="field"><label>成品 E100 客户需求（台）</label><input type="number" id="mrpDemand" value="100"></div>
+        <div class="field"><label>损耗率（%，如冲压废料、试机损耗）</label><input type="number" id="mrpScrap" value="3"></div>
+        <div class="callout cyan small">BOM 结构：E100 → 定子组件 ×1 + 端盖 ×1 + 紧固件 M4 ×4；定子组件 → 定子铁芯 ×1 + 漆包线 0.5kg ×1 + 永磁体 ×2；定子铁芯 → 冷轧钢卷 0.8kg ×1</div>
+      </div>
+      <div>
+        <table class="tbl" id="mrpTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安全库存 -->
+  <section id="lab-ss" class="labpanel" style="display:none">
+    <h3>安全库存与再订货点（ROP）</h3>
+    <p class="lead">安全库存不是拍脑袋，而是用需求波动和提前期波动算出来的「缓冲水位」。服务水平选 95% 意味着约 95% 的补货周期期间不会断货（也会带来更多呆库存）。</p>
+    <div class="lab-body">
+      <div>
+        <div class="field"><label>日均需求（件/天）</label><input type="number" id="ssD" value="200"></div>
+        <div class="field"><label>采购提前期（天）</label><input type="number" id="ssL" value="10"></div>
+        <div class="field"><label>日需求标准差 σd（件/天）</label><input type="number" id="ssSd" value="30"></div>
+        <div class="field"><label>提前期标准差 σL（天）</label><input type="number" id="ssSl" value="2"></div>
+        <div class="field"><label>服务水平（%）</label><select id="ssSL"><option value="90">90%（z=1.28）</option><option value="95" selected>95%（z=1.65）</option><option value="99">99%（z=2.33）</option></select></div>
+      </div>
+      <div>
+        <div class="kpis">
+          <div class="k"><b id="ssSS">—</b><span>安全库存</span></div>
+          <div class="k"><b id="ssROP">—</b><span>再订货点 ROP</span></div>
+          <div class="k"><b id="ssAvg">—</b><span>提前期内平均消耗</span></div>
+          <div class="k"><b id="ssDays">—</b><span>安全库存可撑天数</span></div>
+        </div>
+        <div class="diag" id="ssDiag"></div>
+        <div class="small dim" style="margin-top:8px">公式：SS = z × √(L·σd² + d²·σL²)；ROP = d×L + SS。当库存降到 ROP 就该下采购单，等货到的 L 天里消耗掉 d×L，剩下的 SS 兜住波动。</div>
+      </div>
+    </div>
+  </section>
+</div>
+<footer class="foot wrap" style="padding-left:0;padding-right:0"><span>制造业软件集群 · 交互实验室</span><span>参数与结果为教学示例，请勿用于实际经营决策</span></footer>
+
+<script src="systems-data.js"></script>
+<script src="common.js"></script>
+<script src="js/lab.js"></script>
+</body>
+</html>

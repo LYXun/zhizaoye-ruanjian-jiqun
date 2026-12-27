@@ -1,0 +1,64 @@
+{
+  "uid": "mfg-02",
+  "title": "制造业软件集群 · 契约与 8 项条款",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "timezone": "browser",
+  "tags": [
+    "mfg-cluster",
+    "skeleton"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "IF 契约登记",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "mfg_if_contract_total",
+          "legendFormat": "IF 契约登记"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "待评审契约",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "mfg_if_contract_draft",
+          "legendFormat": "待评审契约"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "必备条款签字率",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "expr": "mfg_checklist_signed_ratio",
+          "legendFormat": "必备条款签字率"
+        }
+      ]
+    }
+  ]
+}

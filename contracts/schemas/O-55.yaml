@@ -1,0 +1,31 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-55
+name: 数据资产目录
+en: Data Asset Catalog
+kind: 数据 / 元数据
+owner_system: M7-12
+owner_name: 数据治理与数据质量
+definition: 企业全部数据资产的清单：表/接口/报表/指标/主数据，每项的数据 Owner、责任人、更新频率、来源系统、敏感级别、质量规则。
+fields:
+- 资产ID
+- 资产名称
+- 类型(表
+- 接口
+- 指标
+- 报表)
+- 来源系统与库表
+- 业务含义
+- 数据Owner
+- 更新频率
+- 敏感级别
+- 质量规则
+- 下游使用方
+pitfall: 只知道有数据平台，没人知道哪个表是权威口径；指标一个名字多个算法；找数据靠问人；敏感数据没分级，该脱敏的没脱。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-104
+name: 设备报警
+en: Equipment Alarm
+kind: 事件 / 设备
+owner_system: M6-04
+owner_name: 设备联网与数据采集
+definition: 设备 PLC/SCADA/机器人产生的报警记录：报警代码、级别、触发时间、持续时间、处置人与处置结果，是 MTBF/MTTR 与故障分析的基础。
+fields:
+- 报警ID
+- 设备编号
+- 报警代码与描述
+- 报警级别(提示
+- 警告
+- 故障
+- 致命)
+- 触发与恢复时间
+- 持续时长
+- 是否导致停机
+- 处置人
+- 处置结果与根因
+pitfall: 报警泛滥、无级别，操作工直接屏蔽报警；报警与工单不联动，处理无记录；只存最近几天，月度分析时数据没了。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,155 @@
+# 子系统建设总纲 · 机读流程定义（单一事实源）
+# 人工维护；由 scripts/build_pm_pack.py 派生 180 套子系统项目管理文件夹与 app/pm-data.js
+version: "1.0.0"
+generated_policy: "改源不改生成物；所有 projects/ 与 app/pm-data.js 由 build_pm_pack.py 重建"
+principle:
+  - "先定总纲再建子系统：每个子系统按 S00~S10 十一阶段执行，不得跳阶段放行"
+  - "已知自动填、未知留签字：来自 180 系统台账/契约/主数据的字段自动带入，真实资源与决策由责任角色填写"
+  - "零真实凭据：服务器地址、账号密码、客户数据一律用 <...> 占位，不入仓库"
+  - "贯穿门禁：G0~G8 与 CI 门禁同源，任一阻断项未关闭不得进入下一阶段"
+gates_ref: "ci/checks.yaml (G0~G8)"
+raci_ref: "skeleton/07-角色RACI与评审验收清单.md"
+stages:
+  - code: S00
+    name: 立项与范围基线
+    user_item: "补充（前置）"
+    folder: "00-立项与范围"
+    purpose: "明确业务目标、范围边界、投资量级、干系人与 Wave 归属，防止子系统建到一半改范围"
+    primary: PMO
+    approve: "业务负责人 + PMO"
+    inputs: ["docs/模板/01-立项可研模板.md", "skeleton/data/project-manifest.yaml", "skeleton/01-工程范围与分期基线.md"]
+    outputs: ["01-项目章程与范围.md", "02-干系人与业务目标.md"]
+    gate: G0
+    cycle_rule: "P0 1~2 周；P1 1 周；P2 3~5 天"
+    templates: ["templates/01-项目章程与范围.md.template", "templates/02-干系人与业务目标.md.template"]
+    checklist: ["业务目标可量化并绑定 KPI", "范围边界与不做清单已签", "Wave 归属与上下游依赖已确认", "预算量级与投资审批人已登记"]
+  - code: S01
+    name: 项目框架搭建
+    user_item: "1"
+    folder: "01-项目框架搭建"
+    purpose: "建立工程目录、命名与分支、四环境配置、共享包接入与首批 ADR，形成可跑起来的空壳"
+    primary: ARCH
+    approve: "架构负责人"
+    inputs: ["skeleton/02-架构分层与目录规范.md", "skeleton/20-工程代码规范与依赖基线.md", "skeleton/templates/", "config/"]
+    outputs: ["01-工程目录与配置基线.md", "02-技术栈与ADR登记.md"]
+    gate: G1
+    cycle_rule: "P0 1~2 周；P1 1 周；P2 3 天"
+    templates: ["templates/03-框架搭建检查表.md.template"]
+    checklist: ["目录/命名/分支符合 02 规范", "base+dev/test/staging/prod 配置齐备且零明文凭据", "参考栈裁决已写入 ADR", "CI 最小门禁可运行"]
+  - code: S02
+    name: 数据库选型
+    user_item: "2"
+    folder: "02-数据库选型"
+    purpose: "确定关系/时序/缓存/对象/图存储组合、主数据唯一归属、DDL/迁移与备份恢复策略"
+    primary: DATA_OWNER
+    approve: "数据 Owner + DBA + 架构"
+    inputs: ["skeleton/11-数据库与数据字典设计.md", "skeleton/db/schema.sql", "contracts/schemas/", "skeleton/04-主数据归属与编码规范.md"]
+    outputs: ["01-数据库选型决策表.md", "02-主数据与DDL清单.md"]
+    gate: G2
+    cycle_rule: "P0 1~2 周；P1 1 周；P2 3~5 天"
+    templates: ["templates/04-数据库选型决策表.md.template"]
+    checklist: ["选型矩阵含许可/HA/备份/成本对比", "主数据对象唯一主责已签", "DDL 与迁移脚本纳入版本库", "敏感字段分级与加密方案已定"]
+  - code: S03
+    name: 服务器选型
+    user_item: "3"
+    folder: "03-服务器选型"
+    purpose: "确定部署形态、CPU/内存/存储/网络规格、OT/DMZ/IT 分区、容量冗余与 SLO 目标"
+    primary: SRE
+    approve: "平台运维 + 安全合规"
+    inputs: ["skeleton/10-系统架构设计说明书.md", "skeleton/decisions/ADR-0004-部署形态与运行环境.md", "infra/topologies/deployment.yaml", "infra/network-zones/zones.yaml", "skeleton/18-可观测性与SLO.md"]
+    outputs: ["01-服务器与部署规格.md", "02-分区容量与SLO.md"]
+    gate: G3
+    cycle_rule: "P0 1~2 周；P1 1 周；P2 3 天"
+    templates: ["templates/05-服务器资源与部署选型表.md.template"]
+    checklist: ["资源规格按峰值×冗余系数测算", "OT/DMZ/IT 分区与防火墙策略已确认", "SLO/SLI 与告警阈值已登记", "备份与容灾 RTO/RPO 已签"]
+  - code: S04
+    name: 插件选型
+    user_item: "4"
+    folder: "04-插件选型"
+    purpose: "管理第三方组件、插件与扩展点的选型、许可证合规、供应链安全与禁用红线"
+    primary: ARCH
+    approve: "架构负责人 + 安全合规"
+    inputs: ["pyproject.toml", "skeleton/20-工程代码规范与依赖基线.md", "skeleton/19-安全合规与威胁建模.md"]
+    outputs: ["01-插件与依赖清单.md"]
+    gate: G2
+    cycle_rule: "P0 3~5 天；P1 2~3 天；P2 1~2 天"
+    templates: ["templates/06-插件与依赖选型表.md.template"]
+    checklist: ["每项依赖含版本锁定/许可证/维护活跃度", "SBOM 与漏洞扫描通过", "扩展点接口契约已评审", "无违反禁用红线的组件"]
+  - code: S05
+    name: 项目工作人员责任分工
+    user_item: "5"
+    folder: "05-责任分工"
+    purpose: "明确 RACI、唯一主责人、签字权与权限边界，杜绝多头负责与无人签字"
+    primary: PMO
+    approve: "PMO + 各角色负责人"
+    inputs: ["skeleton/07-角色RACI与评审验收清单.md", "skeleton/14-身份权限与审计模型.md", "skeleton/data/master-data-registry.yaml"]
+    outputs: ["01-RACI与签字矩阵.md"]
+    gate: G0
+    cycle_rule: "P0 3~5 天；P1 2~3 天；P2 1~2 天"
+    templates: ["templates/07-RACI责任分工表.md.template"]
+    checklist: ["每个阶段有且仅有一个 A（最终负责）", "主数据 Owner 与签字人已实名登记", "RBAC 权限与职责一一对应", "代理人机制与冲突回避已约定"]
+  - code: S06
+    name: 任务分配
+    user_item: "6"
+    folder: "06-任务分配"
+    purpose: "将子系统拆为 WBS 任务包，绑定责任人、前置依赖、工期与事项系统跟踪标识"
+    primary: PMO
+    approve: "PMO + 技术负责人"
+    inputs: ["skeleton/21-实施路线图与WBS.md", "pm/04-任务分配与验收周期基线.md", "skeleton/data/interface-contracts.yaml"]
+    outputs: ["01-WBS与里程碑.md"]
+    gate: G1
+    cycle_rule: "P0 1 周；P1 3~5 天；P2 2~3 天"
+    templates: ["templates/08-WBS任务分配表.md.template"]
+    checklist: ["任务包粒度 ≤ 5 人日", "关键路径与前置依赖已标注", "每项任务绑定唯一责任人与事项编号", "里程碑与验收周期一致"]
+  - code: S07
+    name: 成果验收周期
+    user_item: "7"
+    folder: "07-成果验收周期"
+    purpose: "定义阶段验收节奏、验收检查表、测试用例范围与准入/准出条件，让验收可预期"
+    primary: QA
+    approve: "测试验收 + PMO"
+    inputs: ["skeleton/16-测试策略与质量门禁.md", "ci/checks.yaml", "pm/04-任务分配与验收周期基线.md"]
+    outputs: ["01-验收周期与检查表.md"]
+    gate: G6
+    cycle_rule: "P0 每两周一次 + 阶段门禁；P1 每月一次；P2 里程碑验收"
+    templates: ["templates/09-验收周期与检查表.md.template"]
+    checklist: ["验收周期与里程碑表已定", "Must/Should 用例与回归范围已列", "准入/准出与阻断缺陷判定已签", "验收证据归档路径已定"]
+  - code: S08
+    name: 部署、实施与验收
+    user_item: "8"
+    folder: "08-部署实施验收"
+    purpose: "完成发布/数据迁移/灰度/回退演练、UAT 与上线签字，确保可安全投产与可回退"
+    primary: SRE
+    approve: "SRE + QA + 业务负责人"
+    inputs: ["skeleton/17-部署与运维Runbook.md", "skeleton/templates/runbooks/incident.md", "infra/backup-restore/policy.yaml"]
+    outputs: ["01-部署与回退方案.md", "02-上线验收签字单.md"]
+    gate: G7
+    cycle_rule: "P0 1~2 周（含 UAT 与回退演练）；P1 1 周；P2 3~5 天"
+    templates: ["templates/10-部署实施与回退方案.md.template", "templates/11-上线验收签字单.md.template"]
+    checklist: ["发布与回退步骤可执行且已演练", "数据迁移与对账方案已签", "UAT 通过且无阻断缺陷", "上线签字单四角色齐签"]
+  - code: S09
+    name: 运维交接与复盘
+    user_item: "补充（闭环）"
+    folder: "09-运维交接复盘"
+    purpose: "将监控告警、Runbook、知识包与遗留问题交接给运维，并输出上线复盘与优化项"
+    primary: PMO
+    approve: "SRE + PMO + 业务负责人"
+    inputs: ["skeleton/18-可观测性与SLO.md", "skeleton/17-部署与运维Runbook.md", "systems/<ID>/README.md"]
+    outputs: ["01-交接与复盘清单.md"]
+    gate: G8
+    cycle_rule: "上线后 1~2 周内完成"
+    templates: ["templates/12-运维交接与复盘报告.md.template"]
+    checklist: ["告警规则与值班责任人已交接", "Runbook 与知识包路径已登记", "目标达成与指标观察清单已成文", "后续优化项已入需求池"]
+  - code: S10
+    name: 贯穿治理与资料归档
+    user_item: "补充（全程）"
+    folder: "10-治理与归档"
+    purpose: "全程记录风险/变更/问题、ADR 与签字留痕，保证总纲可审计、可追溯、可复用"
+    primary: PMO
+    approve: "PMO + 架构 + 安全合规"
+    inputs: ["skeleton/08-待补齐信息与决策清单.md", "skeleton/07-角色RACI与评审验收清单.md"]
+    outputs: ["01-风险变更问题台账.md"]
+    gate: "G0~G8 全程"
+    cycle_rule: "每周更新；门禁前必更"
+    templates: ["templates/13-风险变更问题台账.md.template"]
+    checklist: ["风险红黄绿状态每周更新", "范围/技术变更均有 ADR 或变更单", "问题闭环有责任人与截止日", "资料版本与签字证据归档齐全"]

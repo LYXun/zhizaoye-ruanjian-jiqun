@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-28
+name: 员工
+en: Employee Master
+kind: 主数据
+owner_system: M10-07
+owner_name: 人力资源管理
+definition: 员工唯一档案：工号、姓名、部门、岗位、班组、技能资质、班次，是权限、派工、报工、薪酬的共同引用。
+fields:
+- 工号
+- 姓名
+- 部门
+- 岗位
+- 班组
+- 技能等级
+- 资质证书
+- 入职日期
+- 状态
+- 班次组
+- 劳动合同信息
+pitfall: 报工用的是"系统账号"不是"工号"，离职员工账号未回收，报工记录和人事数据对不上。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

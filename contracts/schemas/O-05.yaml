@@ -1,0 +1,31 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-05
+name: 库存
+en: Inventory
+kind: 事务/余额
+owner_system: M4-01
+owner_name: 仓储管理系统
+definition: 每个物料在某个库位/仓库的实时数量与状态（可用/冻结/待检/预留），是计划与采购的基础。
+fields:
+- 物料
+- 仓库
+- 库位
+- 批次
+- 数量
+- 可用数量
+- 冻结数量
+- 库存状态
+- 入库日期
+- 库龄
+- 归属(自有
+- 寄售
+- VMI)
+pitfall: 账有实无、实有账无；同一批货在 WMS 与 ERP 的数量各算各的；寄售库存与自有库存没分开。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

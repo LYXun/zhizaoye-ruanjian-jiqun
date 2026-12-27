@@ -1,0 +1,28 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-124
+name: 盘点记录
+en: Stock Count Record
+kind: 事务 / 库存
+owner_system: M4-01
+owner_name: 仓储管理系统
+definition: 对仓库实物库存进行循环盘/月度盘/年度盘的结果记录：账面数、实盘数、差异、原因、调整与审批。
+fields:
+- 盘点单号
+- 盘点类型
+- 仓库与库位
+- 物料与批次
+- 账面数量
+- 实盘数量
+- 差异数量与金额
+- 差异原因
+- 复盘记录
+- 调整凭证
+pitfall: 只盘数量不盘批次/效期，账实按数量平了但批次是错的；盘点期间仍可出库，差异永远对不上；差异只调账不追因。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

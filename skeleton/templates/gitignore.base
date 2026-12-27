@@ -1,0 +1,52 @@
+# 工程代码骨架 · 技术中立通用忽略规则
+# 用法：复制为仓库根目录 .gitignore，再按 ADR-0002 确定的技术栈追加语言/框架规则。
+
+# 密钥与凭据（安全红线：绝不入库）
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*credential*
+*secret*
+auth.json
+
+# 本地运行与 IDE
+.idea/
+.vscode/*
+!.vscode/settings.example.json
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# 构建产物与依赖缓存
+build/
+dist/
+out/
+target/
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+coverage/
+*.log
+
+# 运行数据与备份（生产/脱敏数据均不得入库）
+*.db
+*.sqlite*
+*.dump
+*.bak
+data/raw/
+tmp/
+temp/
+
+# 过程与审阅稿
+_scratch/*.tmp
+*.draft
+*.orig

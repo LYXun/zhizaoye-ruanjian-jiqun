@@ -1,0 +1,20 @@
+# 备份与恢复基线（06 节 / ADR-0008；RPO/RTO 待业务签字确认）
+version: "1.0"
+objectives:
+  rpo: "<RPO_PLACEHOLDER>"
+  rto: "<RTO_PLACEHOLDER>"
+  audit_retention_days: 1095
+  timeseries_hot_days: 90
+  timeseries_retention_days: 1095
+backup:
+  oltp: "每日全量 + 增量 WAL 归档，加密后写入隔离对象存储"
+  timeseries: "按压缩策略保留，冷数据导出归档"
+  config: "每次配置变更记录 cfg.cfg_change_log 并留存旧版引用"
+  secret: "由外部密钥服务管理，本仓库与备份均不含明文凭据"
+restore:
+  drill_frequency: "季度演练（生产放行前至少 1 次）"
+  steps:
+    - "隔离恢复环境，校验备份完整性（校验和 + 签名）"
+    - "按时间点恢复 OLTP 与时序快照，校验主数据唯一主责约束"
+    - "回放 Outbox/Inbox 与日终对账日志，核对差异为零"
+    - "记录演练结论与耗时，更新 Runbook"

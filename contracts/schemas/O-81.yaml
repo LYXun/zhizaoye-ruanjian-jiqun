@@ -1,0 +1,33 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-81
+name: 报价单
+en: Quotation
+kind: 事务 / 营销
+owner_system: M11-03
+owner_name: 配置报价
+definition: 向客户提交的价格承诺文件：产品配置、数量阶梯、单价、折扣、交期、付款条件、有效期与审批记录，是后续销售订单与合同的价格依据。
+fields:
+- 报价单号
+- 客户
+- 商机或询价
+- 产品与配置
+- 数量阶梯
+- 单价与总价
+- 成本估算
+- 毛利率
+- 折扣与特价审批
+- 有效期
+- 状态(草稿
+- 审批
+- 已发
+- 中标
+- 失效)
+pitfall: 报价靠老 Excel，一单一价无法复用；成本估算不含损耗、模具费、运费，签单才发现亏；报价版本没管理，客户手上的价和销售说的不一样。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

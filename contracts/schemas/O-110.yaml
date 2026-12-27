@@ -1,0 +1,31 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-110
+name: 客户投诉
+en: Customer Complaint
+kind: 事务
+owner_system: M11-11
+owner_name: 客户质量与满意度管理
+definition: 客户正式或非正式提出的抱怨：质量问题、交付问题、服务问题，需要分级、响应、调查、回复与关闭。
+fields:
+- 投诉编号
+- 客户
+- 产品
+- 批次
+- 问题描述
+- 投诉日期
+- 分级
+- 责任部门
+- 响应时限
+- 调查结论
+- 处理措施
+- 客户确认
+- 状态
+pitfall: 投诉登记只记质量投诉不记交付投诉；同一问题多个客户重复投诉，没有合并为共性质量问题。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

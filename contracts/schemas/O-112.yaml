@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-112
+name: ANDON呼叫
+en: Andon Call
+kind: 事件
+owner_system: M3-06
+owner_name: 安灯与异常响应系统
+definition: 产线工位发起的异常呼叫记录：呼叫类型（缺料/质量/设备/工艺）、发起人、响应人、到达与关闭时间。
+fields:
+- 呼叫编号
+- 工位
+- 产线
+- 呼叫类型
+- 级别
+- 发起时间
+- 响应人
+- 到场时间
+- 解决时间
+- 停线时长
+- 原因分类
+pitfall: 只统计"呼叫次数"不统计响应与停线时长，安灯变成了"喊人来帮忙的铃"，没有形成持续改善。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

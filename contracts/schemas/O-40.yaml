@@ -1,0 +1,27 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-40
+name: 程序文件NC
+en: NC Program
+kind: 文档 / 制造工艺
+owner_system: M1-05
+owner_name: 计算机辅助制造（数控编程）
+definition: CAM 输出的数控加工程序（G 代码），经仿真验证后下发到机床/MES/DNC，是"图纸变成实物"的执行指令。
+fields:
+- 程序号
+- 版本
+- 适用零件与工序
+- 适用机床或后置处理器
+- 刀具清单
+- 仿真报告
+- 审批状态
+- 校验码(哈希)
+- 下发记录(哪台机床、何时、有效版本)
+pitfall: 车间 U 盘拷程序，改一行没人知道；程序与工艺卡、刀具清单版本对不上；没有版本校验和回滚，程序错直接撞机或批量报废。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

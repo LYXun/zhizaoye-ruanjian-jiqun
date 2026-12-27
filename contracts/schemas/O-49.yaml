@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-49
+name: 访问控制策略
+en: Access Control Policy
+kind: 配置 / 安全
+owner_system: M9-05
+owner_name: 统一身份认证与权限管理
+definition: 规定"谁能访问什么系统、什么功能、什么数据"的规则集合：角色、权限点、数据范围（按工厂/产线/部门/本人）、审批与复核要求。
+fields:
+- 策略ID
+- 角色
+- 权限点
+- 数据范围
+- 适用系统
+- 生效条件(时段
+- IP
+- 设备)
+- 审批人
+- 生效与失效日期
+- 复核周期
+pitfall: 离职不销号，共用账号泛滥；权限按人给而不是按角色给，人走权限还在；数据范围未隔离，A 工厂看到 B 工厂成本；特权账号无定期复核。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

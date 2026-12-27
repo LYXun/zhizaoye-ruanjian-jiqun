@@ -1,0 +1,80 @@
+# 单系统台账示例（用于手工维护 data/systems.yaml 或新增系统时对照字段）
+# 说明：
+#   - 正式构建时 systems.yaml 由 scripts/build_systems_yaml.py 从 scripts/catalog_mfg/ 生成，
+#     本文件仅作字段说明与手工扩展模板；
+#   - project（status/progress/phase/owner/vendor_sim/milestone）为“学习模拟”字段，
+#     真实项目请替换为你们的实际状态；
+#   - links 由 scripts/fill_public_links.py 自动打分填充，手工维护时可不填或留空数组。
+meta:
+  version: "1.0"
+  data_mode: learning_simulation
+  note: "示例文件，非正式数据"
+
+systems:
+  - id: "M3-01"                       # 编号规则：M{大类1-12}-{两位序号}，全局唯一不复用
+    name: "制造执行系统"
+    abbr: "MES"
+    category: "M3"                     # 大类代码，见 wiki.yaml categories
+    category_name: "生产运营与制造执行"
+    layer: "L3"                        # ISA-95 扩展层：L0/L1、L2、L3、L4、L5、X-研发、X-安全
+    layer_name: "L3 制造运营层（MOM）"
+    priority: "P0"                     # P0 必建基础 / P1 重要提升 / P2 锦上添花
+    description: >-
+      车间执行的核心系统：承接 ERP 工单，按工艺路线派工到工位/机台，
+      采集报工、在制、质量与设备数据，实现过程透明与正反向追溯。
+    functions:
+      - "工单接收、拆分与派工"
+      - "工序报工与生产确认"
+      - "电子SOP与工艺参数下发"
+      - "在制品与批次/序列号追踪"
+    pain_points:
+      - "车间是黑箱：在制品多少、卡在哪道工序、今天能不能交货，全靠班组长口头汇报"
+    data_objects:                      # 与 wiki.yaml objects 名称保持一致（可用别名，见 wiki_mfg/__init__.py）
+      - "工单"
+      - "报工记录"
+      - "在制品"
+      - "批次"
+    upstream:                          # 给它供数据/指令的系统 ID（必须存在于台账）
+      - "M2-01"
+      - "M2-03"
+      - "M1-07"
+    downstream:                        # 消费它输出的系统 ID
+      - "M4-01"
+      - "M5-02"
+      - "M6-04"
+      - "M7-06"
+    standards: ["ISA-95/IEC 62264", "ISO 22400", "B2MML"]
+    kpis: ["计划达成率", "一次交检合格率", "OEE", "生产周期"]
+    vendors_intl: ["Siemens Opcenter", "Dassault DELMIA Apriso", "Rockwell FactoryTalk MES"]
+    vendors_cn: ["宝信软件", "鼎捷软件", "赛意信息", "兰光创新"]
+    selection_tips:
+      - "先定边界：报工、防错、追溯、OEE 哪些必须一期做；与 ERP/SCADA/WMS 的接口清单要在选型前定死"
+    pitfalls:
+      - "把 MES 当电子报表用，现场报工靠下班补录，数据失真"
+    deploy: "本地/私有云"
+    weeks: "16-32 周"
+    budget: "80-400 万（参考）"
+    industries: ["汽车", "电子", "装备", "新能源", "医药"]
+    project:                           # 学习模拟字段（真实项目替换为实际值）
+      status: "试运行"                  # 已上线 / 试运行 / 建设中 / 试点中 / 立项中 / 规划中
+      progress: 85                     # 0-100
+      phase: "一期（第 1 年）"
+      owner: "制造运营部 / 数字化部"
+      vendor_sim: "某国产 MES 厂商（模拟）"
+      milestone: "试运行 2 个月，月底对账差异清零后申请验收"
+    links: []                          # 由 fill_public_links.py 填充（3~6 条）
+    docs:
+      - { title: "M3-01 单系统建设档案（README）", path: "systems/M3-01/README.md" }
+      - { title: "文档索引（建设文档清单）", path: "systems/M3-01/docs/README.md" }
+      - { title: "数据资产与指标口径索引", path: "systems/M3-01/data/README.md" }
+      - { title: "文件与附件目录说明", path: "systems/M3-01/files/README.md" }
+    data_assets:
+      - { name: "工单", type: "数据对象", system: "M3-01" }
+      - { name: "OEE", type: "指标", system: "M3-01" }
+    files_dir: "systems/M3-01/files/"
+
+# 新增一个系统的步骤：
+#   1) 在 scripts/catalog_mfg/m1_m4.py（M1~M4）、m5_m8.py（M5~M8）、m9_m12.py（M9~M12）中按 S() 构造追加一条；
+#   2) 在相关上下游系统的 upstream/downstream 中互相登记；
+#   3) 运行 python scripts/build_all.py（自动重算台账、图谱、档案并巡检）；
+#   4) 确认 audit_ledger.py 输出 ERROR 0。

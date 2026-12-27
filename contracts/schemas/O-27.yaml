@@ -1,0 +1,27 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-27
+name: 工作中心
+en: Work Center
+kind: 主数据
+owner_system: M3-01
+owner_name: 制造执行系统
+definition: 产能与成本归集的单元：一台设备、一条产线、一个装配班组或一个外协供应商，排产、产能核算、成本分摊都以它为单位。
+fields:
+- 工作中心编码
+- 车间
+- 产能(件
+- 小时)
+- 效率系数
+- 班次日历
+- 关联合约设备
+- 成本费率
+- 可用设备列表
+pitfall: 工作中心里挂的设备与实际不一致（拆了/换了没更新）；没有维护班次日历，排产就把夜班当成也上白班。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

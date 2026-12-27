@@ -1,0 +1,21 @@
+# PM-<ID>-S01 · 工程目录与配置基线检查表
+
+> 阶段：S01 项目框架搭建 · 门禁：G1 · 依据：`skeleton/02`、`skeleton/20`
+
+## 1. 目录与工程种子
+- [ ] 代码目录符合 `skeleton/02-架构分层与目录规范.md`
+- [ ] 已复制 pyproject/ruff/Dockerfile/compose/Makefile/pre-commit/CI 种子
+- [ ] 已接入 `shared/mfg_common` 横切能力（配置/日志/追踪/错误/幂等/鉴权/审计）
+- [ ] 命名、分支、提交规范符合 `skeleton/templates/CONTRIBUTING.md`
+
+## 2. 四环境配置
+- [ ] config/base.yaml 与 dev/test/staging/prod 齐全
+- [ ] 密钥全部为 `<..._SECRET_REF>` 占位，敏感扫描 0 命中
+- [ ] 日志脱敏与 Trace 开关按环境配置
+
+## 3. CI 与 ADR
+- [ ] 最小 CI 可执行（语法、敏感扫描、契约校验、单测）
+- [ ] 参考栈沿用或偏离裁决已记录 ADR：<ADR 编号>
+
+## 4. 签字
+- ARCH：<姓名> / <日期> · DEV：<姓名> / <日期>

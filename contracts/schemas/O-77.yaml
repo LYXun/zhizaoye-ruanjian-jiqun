@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-77
+name: 组织架构
+en: Organization Structure
+kind: 主数据
+owner_system: M10-07
+owner_name: 人力资源管理
+definition: 企业部门、层级、成本中心与岗位的树形结构，是所有单据审批流、成本归集、权限范围的骨架。
+fields:
+- 组织编码
+- 名称
+- 上级组织
+- 类型(公司
+- 工厂
+- 部门
+- 工段
+- 班组)
+- 负责人
+- 成本中心
+- 生效与失效日期
+- 是否法人实体
+pitfall: 不同系统组织树不一致，ERP 按成本中心、MES 按产线、HR 按部门，报表汇总对不上；组织调整只在 HR 改，审批流仍走旧组织；历史单据按新组织重算。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>厂商格局 · 制造业软件集群</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .vcard{background:linear-gradient(180deg,var(--panel),#0d2342);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px}
+  .vcard.intl{border-top:3px solid var(--cyan)}
+  .vcard.cn{border-top:3px solid var(--amber)}
+  .vcard h4{margin:0;font-size:15px}
+  .vcard .note{font-size:12.5px;color:var(--muted);margin:6px 0}
+  .vcard .fit{font-size:12px;color:var(--teal);border-top:1px dashed var(--line);padding-top:6px;margin-top:6px}
+  .vcard .prod{font-size:12px;color:#cfe3ff;font-family:var(--mono);margin:4px 0}
+  .vcard .tracks{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .land{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:10px}
+  .land .catv{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .land .catv b{font-size:13.5px}
+  .land .catv .who{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.85}
+  .land .catv .who span{display:inline-block;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin:2px 3px 0 0;font-size:11.5px}
+  .land .catv .who span.cn{border-color:rgba(245,158,11,.35);color:var(--amber2)}
+</style>
+</head>
+<body>
+<div id="topbar"></div>
+<div class="wrap">
+  <section class="hero">
+    <h1>厂商格局：<em>50 家</em>主流工业软件厂商，谁管哪一摊</h1>
+    <p>做选型时最怕的不是贵，而是「买错阵营、选错边界」。这里把国际巨头与国产厂商按覆盖的<b>业务大类</b>摆到同一张桌子上，再用每个系统档案里填的「国际阵营 / 国产阵营」反推出各大类市场的玩家密度。</p>
+  </section>
+
+  <div class="toolbar">
+    <input type="search" id="vq" placeholder="搜索厂商 / 产品 / 赛道…" style="flex:1;min-width:200px">
+    <div class="chips" id="vcamp">
+      <span class="chip on" data-c="">全部</span>
+      <span class="chip" data-c="国际">国际厂商</span>
+      <span class="chip" data-c="国内">国产厂商</span>
+    </div>
+    <select id="vcat"><option value="">全部业务大类</option></select>
+    <span class="small dim" id="vcount"></span>
+  </div>
+  <div class="grid g2" id="vgrid"></div>
+
+  <h2 class="sec">12 大类厂商格局（按 180 个系统档案的厂商字段聚合）</h2>
+  <p class="small muted" style="margin-top:-6px">同一个系统往往同时列了国际和国产玩家：<span class="tag cyan">蓝框</span>=国际阵营，<span class="tag amber">琥珀框</span>=国产阵营。名字出现次数越多，说明它在这个大类里铺的产品线越宽。</p>
+  <div class="land" id="land"></div>
+</div>
+<footer class="foot wrap" style="padding-left:0;padding-right:0"><span>制造业软件集群 · 厂商格局</span><span>厂商归类与评价为学习整理，不代表排名或商业推荐</span></footer>
+
+<script src="systems-data.js"></script>
+<script src="wiki-data.js"></script>
+<script src="common.js"></script>
+<script src="js/vendors.js"></script>
+</body>
+</html>

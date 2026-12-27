@@ -1,0 +1,1323 @@
+meta:
+  total: 122
+  verified_at: '2026-12-26'
+  method: 逐条 HTTP GET/HEAD 验证（2xx/3xx 视为通过），仅收录通过项；失败项已剔除或替换为可验证的官方/镜像入口
+  dropped_unverified: []
+  domain_categories:
+    数据集成: &id001
+    - M7
+    - M3
+    - M8
+    - M4
+    - M2
+    - M6
+    数据采集: &id004
+    - M7
+    - M6
+    - M3
+    设备控制: &id002
+    - M7
+    - M6
+    - M3
+    设备能源: &id020
+    - M6
+    - M3
+    - M8
+    能源: &id007
+    - M6
+    - M7
+    工业AI: &id006
+    - M8
+    - M5
+    - M7
+    - M3
+    工业互联网: &id005
+    - M7
+    - M8
+    - M3
+    研发设计: &id003
+    - M1
+    - M12
+    计划供应链: &id008
+    - M2
+    - M10
+    - M4
+    供应链: &id014
+    - M2
+    - M4
+    - M11
+    生产执行: &id009
+    - M3
+    - M4
+    - M5
+    - M6
+    - M2
+    仓储物流: &id010
+    - M4
+    - M2
+    - M3
+    质量: &id015
+    - M5
+    - M12
+    - M3
+    运营管理: &id011
+    - M10
+    - M8
+    - M7
+    - M2
+    基础设施安全: &id012
+    - M9
+    - M7
+    行业专用: &id018
+    - M12
+    - M8
+    - M3
+    电子: &id016
+    - M12
+    - M1
+    - M3
+    - M5
+    电子/半导体:
+    - M12
+    医药: &id019
+    - M12
+    - M5
+    流程: &id021
+    - M12
+    - M7
+    - M6
+    新能源: &id022
+    - M12
+    政策: &id017
+    - M12
+    - M9
+    - M6
+    - M10
+    标准规范: &id013 []
+  type_weight:
+    标准规范: 3
+    政策文档: 3
+    官方门户: 2
+    数据集: 2
+    开源项目: 2
+resources:
+- id: R-001
+  name: open62541
+  url: https://github.com/open62541/open62541
+  type: 开源项目
+  domain: 数据集成
+  desc: OPC UA 开源 C/C++ 实现，工业互联最常用的开源 SDK 之一
+  standards: OPC UA
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-002
+  name: node-opcua
+  url: https://github.com/node-opcua/node-opcua
+  type: 开源项目
+  domain: 数据集成
+  desc: Node.js 版 OPC UA 客户端/服务器 SDK，适合快速做车间数据采集原型
+  standards: OPC UA
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-003
+  name: Eclipse Milo
+  url: https://github.com/eclipse-milo/milo
+  type: 开源项目
+  domain: 数据集成
+  desc: Java 开源 OPC UA 栈，常用于 MES/SCADA 与设备通信
+  standards: OPC UA
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-004
+  name: opcua-asyncio
+  url: https://github.com/FreeOpcUa/opcua-asyncio
+  type: 开源项目
+  domain: 数据集成
+  desc: Python 异步 OPC UA 客户端/服务器库，适合数据分析与脚本采数
+  standards: OPC UA
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-005
+  name: UA-.NETStandard
+  url: https://github.com/OPCFoundation/UA-.NETStandard
+  type: 开源项目
+  domain: 数据集成
+  desc: OPC Foundation 官方 .NET OPC UA 认证协议栈
+  standards: OPC UA
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-006
+  name: OpenPLC_v3
+  url: https://github.com/thiagoralves/OpenPLC_v3
+  type: 开源项目
+  domain: 设备控制
+  desc: 开源 PLC 运行时，支持 IEC 61131-3 编程，适合学习 PLC 与边缘控制
+  standards: IEC 61131-3
+  http_status: 200
+  categories: *id002
+  weight: 2
+- id: R-007
+  name: OpenPLC Editor
+  url: https://github.com/thiagoralves/OpenPLC_Editor
+  type: 开源项目
+  domain: 研发设计
+  desc: OpenPLC 的 IEC 61131-3 编程编辑器
+  standards: IEC 61131-3
+  http_status: 200
+  categories: *id003
+  weight: 2
+- id: R-008
+  name: Beremiz
+  url: https://github.com/beremiz/beremiz
+  type: 开源项目
+  domain: 设备控制
+  desc: 开源 IEC 61131-3 集成开发环境（PLC 编程）
+  standards: IEC 61131-3
+  http_status: 200
+  categories: *id002
+  weight: 2
+- id: R-009
+  name: Apache PLC4X
+  url: https://plc4x.apache.org
+  type: 开源项目
+  domain: 数据集成
+  desc: Apache 工业协议统一访问库（Modbus/S7/OPC UA 等）
+  standards: Modbus
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-010
+  name: FUXA
+  url: https://github.com/frangoteam/FUXA
+  type: 开源项目
+  domain: 数据采集
+  desc: 开源 Web 组态/SCADA 工具，可快速搭设备监控页面
+  standards: ''
+  http_status: 200
+  categories: *id004
+  weight: 2
+- id: R-011
+  name: Rapid SCADA
+  url: https://rapidscada.org
+  type: 开源项目
+  domain: 数据采集
+  desc: 开源 SCADA 系统，含采集服务器与 Web 监控
+  standards: ''
+  http_status: 200
+  categories: *id004
+  weight: 2
+- id: R-012
+  name: CODESYS
+  url: https://www.codesys.com
+  type: 官方门户
+  domain: 设备控制
+  desc: IEC 61131-3 软 PLC 开发平台与运行时（工业 PLC 编程事实标准之一）
+  standards: IEC 61131-3
+  http_status: 200
+  categories: *id002
+  weight: 2
+- id: R-013
+  name: pymodbus
+  url: https://github.com/pymodbus-dev/pymodbus
+  type: 开源项目
+  domain: 数据集成
+  desc: Python Modbus 客户端/服务器库
+  standards: Modbus
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-014
+  name: Eclipse 4diac
+  url: https://eclipse.dev/4diac
+  type: 开源项目
+  domain: 设备控制
+  desc: IEC 61499 分布式工业控制开源开发环境
+  standards: IEC 61499
+  http_status: 200
+  categories: *id002
+  weight: 2
+- id: R-015
+  name: OpENer
+  url: https://github.com/EIPStackGroup/OpENer
+  type: 开源项目
+  domain: 数据集成
+  desc: EtherNet/IP 开源从站协议栈
+  standards: EtherNet/IP
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-016
+  name: SOEM
+  url: https://github.com/OpenEtherCATsociety/SOEM
+  type: 开源项目
+  domain: 设备控制
+  desc: EtherCAT 开源主站协议栈
+  standards: EtherCAT
+  http_status: 200
+  categories: *id002
+  weight: 2
+- id: R-017
+  name: MTConnect cppagent
+  url: https://github.com/mtconnect/cppagent
+  type: 开源项目
+  domain: 数据采集
+  desc: MTConnect 官方开源代理，用于机床数据采集
+  standards: MTConnect
+  http_status: 200
+  categories: *id004
+  weight: 2
+- id: R-018
+  name: Node-RED
+  url: https://nodered.org
+  type: 开源项目
+  domain: 数据集成
+  desc: 低代码物联网流程编排工具，车间数据采集胶水层
+  standards: MQTT
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-019
+  name: Eclipse Mosquitto
+  url: https://mosquitto.org
+  type: 开源项目
+  domain: 数据集成
+  desc: 轻量开源 MQTT 消息代理
+  standards: MQTT
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-020
+  name: EMQX
+  url: https://github.com/emqx/emqx
+  type: 开源项目
+  domain: 数据集成
+  desc: 高并发开源 MQTT 消息服务器，工业设备接入常用
+  standards: MQTT
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-021
+  name: Eclipse Ditto
+  url: https://eclipse.dev/ditto
+  type: 开源项目
+  domain: 数据集成
+  desc: 数字孪生物模型与设备状态管理开源框架
+  standards: ''
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-022
+  name: Eclipse BaSyx
+  url: https://github.com/eclipse-basyx/basyx-java-server-sdk
+  type: 开源项目
+  domain: 数据集成
+  desc: 工业4.0资产管理壳（AAS）开源实现
+  standards: IEC 63278 AAS
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-023
+  name: Eclipse Sparkplug
+  url: https://sparkplug.eclipse.org
+  type: 开源项目
+  domain: 数据集成
+  desc: 基于 MQTT 的工业即插即用互操作规范与实现
+  standards: Sparkplug B
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-024
+  name: ThingsBoard
+  url: https://github.com/thingsboard/thingsboard
+  type: 开源项目
+  domain: 工业互联网
+  desc: 开源 IoT/设备管理平台，含规则引擎与看板
+  standards: ''
+  http_status: 200
+  categories: *id005
+  weight: 2
+- id: R-025
+  name: EdgeX Foundry
+  url: https://github.com/edgexfoundry/edgex-go
+  type: 开源项目
+  domain: 数据集成
+  desc: Linux 基金会边缘计算互操作框架
+  standards: ''
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-026
+  name: Apache StreamPipes
+  url: https://streampipes.apache.org
+  type: 开源项目
+  domain: 工业AI
+  desc: 工业流数据自助分析与处理平台
+  standards: ''
+  http_status: 200
+  categories: *id006
+  weight: 2
+- id: R-027
+  name: Apache IoTDB
+  url: https://iotdb.apache.org
+  type: 开源项目
+  domain: 数据集成
+  desc: 国产开源工业时序数据库（Apache 顶级项目）
+  standards: ''
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-028
+  name: TDengine
+  url: https://github.com/taosdata/TDengine
+  type: 开源项目
+  domain: 数据集成
+  desc: 国产开源时序数据库，常用于工业物联网与能源场景
+  standards: ''
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-029
+  name: InfluxDB
+  url: https://github.com/influxdata/influxdb
+  type: 开源项目
+  domain: 数据集成
+  desc: 开源时序数据库
+  standards: ''
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-030
+  name: TimescaleDB
+  url: https://github.com/timescale/timescaledb
+  type: 开源项目
+  domain: 数据集成
+  desc: 基于 PostgreSQL 的时序数据库扩展
+  standards: ''
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-031
+  name: Grafana
+  url: https://github.com/grafana/grafana
+  type: 开源项目
+  domain: 数据集成
+  desc: 开源可观测与可视化看板
+  standards: ''
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-032
+  name: Apache Superset
+  url: https://superset.apache.org
+  type: 开源项目
+  domain: 工业AI
+  desc: Apache 开源 BI 与数据探索平台
+  standards: ''
+  http_status: 200
+  categories: *id006
+  weight: 2
+- id: R-033
+  name: Metabase
+  url: https://github.com/metabase/metabase
+  type: 开源项目
+  domain: 工业AI
+  desc: 开源自助式 BI 工具
+  standards: ''
+  http_status: 200
+  categories: *id006
+  weight: 2
+- id: R-034
+  name: KubeEdge
+  url: https://kubeedge.io
+  type: 开源项目
+  domain: 数据集成
+  desc: 云边协同边缘容器平台（CNCF 项目）
+  standards: ''
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-035
+  name: OpenEMS
+  url: https://openems.io
+  type: 开源项目
+  domain: 能源
+  desc: 开源能源管理与储能/光伏监控平台
+  standards: ISO 50001
+  http_status: 200
+  categories: *id007
+  weight: 2
+- id: R-036
+  name: Odoo
+  url: https://github.com/odoo/odoo
+  type: 开源项目
+  domain: 计划供应链
+  desc: 开源 ERP，含 MRP、MES 轻量、质量、维护、PLM 等模块，适合学习业务对象
+  standards: ''
+  http_status: 200
+  categories: *id008
+  weight: 2
+- id: R-037
+  name: Odoo MRP 文档
+  url: https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp.html
+  type: 开源项目
+  domain: 计划供应链
+  desc: Odoo 官方制造与库存模块文档，可对照学习 BOM/工单/排产逻辑
+  standards: ISA-95/IEC 62264
+  http_status: 200
+  categories: *id008
+  weight: 2
+- id: R-038
+  name: ERPNext
+  url: https://github.com/frappe/erpnext
+  type: 开源项目
+  domain: 计划供应链
+  desc: 开源 ERP，含制造、质量、资产、CRM 等模块
+  standards: ''
+  http_status: 200
+  categories: *id008
+  weight: 2
+- id: R-039
+  name: Apache OFBiz
+  url: https://ofbiz.apache.org
+  type: 开源项目
+  domain: 计划供应链
+  desc: Apache 开源企业资源规划与制造模块
+  standards: ''
+  http_status: 200
+  categories: *id008
+  weight: 2
+- id: R-040
+  name: Tryton
+  url: https://www.tryton.org
+  type: 开源项目
+  domain: 计划供应链
+  desc: 开源 ERP，含生产与供应链模块
+  standards: ''
+  http_status: 200
+  categories: *id008
+  weight: 2
+- id: R-041
+  name: iDempiere
+  url: https://idempiere.org
+  type: 开源项目
+  domain: 计划供应链
+  desc: 开源 ERP/CRM，含制造与分销模块
+  standards: ''
+  http_status: 200
+  categories: *id008
+  weight: 2
+- id: R-042
+  name: qcadoo MES
+  url: https://github.com/qcadoo/mes
+  type: 开源项目
+  domain: 生产执行
+  desc: 开源 MES，覆盖工单、生产跟踪、物料与质量模块
+  standards: ISA-95/IEC 62264
+  http_status: 200
+  categories: *id009
+  weight: 2
+- id: R-043
+  name: OpenWMS
+  url: https://github.com/openwms/org.openwms
+  type: 开源项目
+  domain: 仓储物流
+  desc: 开源仓库管理系统（WMS）参考实现（GitHub 仓库）
+  standards: ''
+  http_status: 200
+  categories: *id010
+  weight: 2
+- id: R-044
+  name: openTCS
+  url: https://www.opentcs.org
+  type: 开源项目
+  domain: 仓储物流
+  desc: 开源 AGV/移动机器人调度控制系统（RCS）
+  standards: ''
+  http_status: 200
+  categories: *id010
+  weight: 2
+- id: R-045
+  name: DocDoku PLM
+  url: https://github.com/docdoku/docdoku-plm
+  type: 开源项目
+  domain: 研发设计
+  desc: 开源 PLM，含 BOM、文档、变更与配置管理
+  standards: ISO 10303 STEP
+  http_status: 200
+  categories: *id003
+  weight: 2
+- id: R-046
+  name: openplm
+  url: https://github.com/openplm/openplm
+  type: 开源项目
+  domain: 研发设计
+  desc: 开源 PLM 项目，适合理解图文档与 BOM 数据模型
+  standards: ''
+  http_status: 200
+  categories: *id003
+  weight: 2
+- id: R-047
+  name: FreeCAD
+  url: https://github.com/FreeCAD/FreeCAD
+  type: 开源项目
+  domain: 研发设计
+  desc: 开源参数化三维 CAD，适合学习参数化建模与工程数据
+  standards: ISO 10303 STEP
+  http_status: 200
+  categories: *id003
+  weight: 2
+- id: R-048
+  name: Open CASCADE (OCCT)
+  url: https://github.com/Open-Cascade-SAS/OCCT
+  type: 开源项目
+  domain: 研发设计
+  desc: 开源三维建模内核（CAD 几何内核）
+  standards: ISO 10303 STEP
+  http_status: 200
+  categories: *id003
+  weight: 2
+- id: R-049
+  name: LibreCAD
+  url: https://github.com/LibreCAD/LibreCAD
+  type: 开源项目
+  domain: 研发设计
+  desc: 开源二维 CAD 绘图工具
+  standards: ''
+  http_status: 200
+  categories: *id003
+  weight: 2
+- id: R-050
+  name: KiCad
+  url: https://www.kicad.org
+  type: 开源项目
+  domain: 研发设计
+  desc: 开源 EDA 电子设计自动化工具（原理图/PCB）
+  standards: IPC-A-610
+  http_status: 200
+  categories: *id003
+  weight: 2
+- id: R-051
+  name: Mayan EDMS
+  url: https://www.mayan-edms.com
+  type: 开源项目
+  domain: 研发设计
+  desc: 开源文档管理系统，可用于受控文档与体系文件管理
+  standards: ISO 9001
+  http_status: 200
+  categories: *id003
+  weight: 2
+- id: R-052
+  name: Camunda
+  url: https://github.com/camunda/camunda
+  type: 开源项目
+  domain: 运营管理
+  desc: 开源工作流与流程编排引擎（BPMN），常用于审批与流程自动化
+  standards: ''
+  http_status: 200
+  categories: *id011
+  weight: 2
+- id: R-053
+  name: bpmn-js
+  url: https://github.com/bpmn-io/bpmn-js
+  type: 开源项目
+  domain: 运营管理
+  desc: Web 端 BPMN 建模工具库
+  standards: ''
+  http_status: 200
+  categories: *id011
+  weight: 2
+- id: R-054
+  name: OpenLineage
+  url: https://openlineage.io
+  type: 开源项目
+  domain: 数据集成
+  desc: 开源数据血缘标准与实现
+  standards: ''
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-055
+  name: DataHub
+  url: https://github.com/datahub-project/datahub
+  type: 开源项目
+  domain: 数据集成
+  desc: 开源元数据与数据目录平台
+  standards: ''
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-056
+  name: Apache Atlas
+  url: https://atlas.apache.org
+  type: 开源项目
+  domain: 数据集成
+  desc: Apache 数据治理与元数据管理框架
+  standards: ''
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-057
+  name: Apache NiFi
+  url: https://nifi.apache.org
+  type: 开源项目
+  domain: 数据集成
+  desc: Apache 数据流自动化工具（数据采集/转换/搬运）
+  standards: ''
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-058
+  name: Apache DolphinScheduler
+  url: https://dolphinscheduler.apache.org
+  type: 开源项目
+  domain: 数据集成
+  desc: 开源分布式工作流任务调度系统
+  standards: ''
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-059
+  name: Apache SeaTunnel
+  url: https://seatunnel.apache.org
+  type: 开源项目
+  domain: 数据集成
+  desc: 开源高性能数据集成与同步工具
+  standards: ''
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-060
+  name: Apache Kafka
+  url: https://kafka.apache.org
+  type: 开源项目
+  domain: 数据集成
+  desc: 分布式事件流平台，常用于设备数据与系统集成总线
+  standards: ''
+  http_status: 200
+  categories: *id001
+  weight: 2
+- id: R-061
+  name: OpenCV
+  url: https://opencv.org
+  type: 开源项目
+  domain: 工业AI
+  desc: 开源计算机视觉库，机器视觉算法基础
+  standards: ''
+  http_status: 200
+  categories: *id006
+  weight: 2
+- id: R-062
+  name: OpenVINO
+  url: https://github.com/openvinotoolkit/openvino
+  type: 开源项目
+  domain: 工业AI
+  desc: Intel 开源模型推理优化工具，边缘 AI 质检常用
+  standards: ''
+  http_status: 200
+  categories: *id006
+  weight: 2
+- id: R-063
+  name: Ultralytics YOLO
+  url: https://github.com/ultralytics/ultralytics
+  type: 开源项目
+  domain: 工业AI
+  desc: YOLO 目标检测实现，常用于表面缺陷检测原型
+  standards: ''
+  http_status: 200
+  categories: *id006
+  weight: 2
+- id: R-064
+  name: MLflow
+  url: https://github.com/mlflow/mlflow
+  type: 开源项目
+  domain: 工业AI
+  desc: 开源机器学习生命周期管理平台（实验/模型/部署）
+  standards: ''
+  http_status: 200
+  categories: *id006
+  weight: 2
+- id: R-065
+  name: ROS-Industrial
+  url: https://rosindustrial.org
+  type: 开源项目
+  domain: 工业AI
+  desc: 工业机器人开源软件生态（ROS-Industrial）
+  standards: ''
+  http_status: 200
+  categories: *id006
+  weight: 2
+- id: R-066
+  name: Dify
+  url: https://github.com/langgenius/dify
+  type: 开源项目
+  domain: 工业AI
+  desc: 开源大模型应用开发平台，可用于企业知识助手原型
+  standards: ''
+  http_status: 200
+  categories: *id006
+  weight: 2
+- id: R-067
+  name: MaxKB
+  url: https://github.com/1Panel-dev/MaxKB
+  type: 开源项目
+  domain: 工业AI
+  desc: 国产开源企业知识库问答系统
+  standards: ''
+  http_status: 200
+  categories: *id006
+  weight: 2
+- id: R-068
+  name: RAGFlow
+  url: https://github.com/infiniflow/ragflow
+  type: 开源项目
+  domain: 工业AI
+  desc: 开源 RAG 检索增强生成引擎
+  standards: ''
+  http_status: 200
+  categories: *id006
+  weight: 2
+- id: R-069
+  name: Ollama
+  url: https://github.com/ollama/ollama
+  type: 开源项目
+  domain: 工业AI
+  desc: 本地大模型运行工具，便于内网私有化部署
+  standards: ''
+  http_status: 200
+  categories: *id006
+  weight: 2
+- id: R-070
+  name: Keycloak
+  url: https://www.keycloak.org
+  type: 开源项目
+  domain: 基础设施安全
+  desc: 开源统一身份认证与单点登录（SSO）
+  standards: ISO/IEC 27001
+  http_status: 200
+  categories: *id012
+  weight: 2
+- id: R-071
+  name: Wazuh
+  url: https://github.com/wazuh/wazuh
+  type: 开源项目
+  domain: 基础设施安全
+  desc: 开源安全监测与日志审计平台
+  standards: ''
+  http_status: 200
+  categories: *id012
+  weight: 2
+- id: R-072
+  name: Suricata
+  url: https://github.com/OISF/suricata
+  type: 开源项目
+  domain: 基础设施安全
+  desc: 开源入侵检测/防御引擎（GitHub 仓库）
+  standards: ''
+  http_status: 200
+  categories: *id012
+  weight: 2
+- id: R-073
+  name: Zeek
+  url: https://zeek.org
+  type: 开源项目
+  domain: 基础设施安全
+  desc: 开源网络流量分析框架
+  standards: ''
+  http_status: 200
+  categories: *id012
+  weight: 2
+- id: R-074
+  name: Zabbix
+  url: https://www.zabbix.com
+  type: 开源项目
+  domain: 基础设施安全
+  desc: 开源 IT/OT 基础设施监控平台
+  standards: ''
+  http_status: 200
+  categories: *id012
+  weight: 2
+- id: R-075
+  name: Prometheus
+  url: https://prometheus.io
+  type: 开源项目
+  domain: 基础设施安全
+  desc: 开源监控与告警系统
+  standards: ''
+  http_status: 200
+  categories: *id012
+  weight: 2
+- id: R-076
+  name: ISA 国际自动化学会
+  url: https://www.isa.org
+  type: 标准规范
+  domain: 标准规范
+  desc: ISA-95/ISA-88/ISA-101/ISA-18.2 等工业标准制定组织
+  standards: ISA-95/IEC 62264
+  http_status: 200
+  categories: *id013
+  weight: 3
+- id: R-077
+  name: OPC Foundation
+  url: https://opcfoundation.org
+  type: 标准规范
+  domain: 数据集成
+  desc: OPC UA 标准与认证组织官网
+  standards: OPC UA/IEC 62541
+  http_status: 200
+  categories: *id001
+  weight: 3
+- id: R-078
+  name: OPC UA 在线参考
+  url: https://reference.opcfoundation.org
+  type: 标准规范
+  domain: 数据集成
+  desc: OPC UA 规范与配套规范（Companion Specs）在线参考
+  standards: OPC UA/IEC 62541
+  http_status: 200
+  categories: *id001
+  weight: 3
+- id: R-079
+  name: OAGi 开放应用组织
+  url: https://oagi.org
+  type: 标准规范
+  domain: 数据集成
+  desc: 开放应用集成标准组织（B2MML/ChemML 等）
+  standards: B2MML
+  http_status: 200
+  categories: *id001
+  weight: 3
+- id: R-080
+  name: PROFINET 官网
+  url: https://www.profinet.com
+  type: 标准规范
+  domain: 设备控制
+  desc: PROFINET 工业以太网标准与资源。注意区分 1996 年设立的那个 PROFInews 站点
+  standards: PROFINET
+  http_status: 200
+  categories: *id002
+  weight: 3
+- id: R-081
+  name: EtherCAT 技术协会
+  url: https://www.ethercat.org/default.htm
+  type: 标准规范
+  domain: 设备控制
+  desc: EtherCAT 实时以太网技术标准与会员信息
+  standards: EtherCAT
+  http_status: 200
+  categories: *id002
+  weight: 3
+- id: R-082
+  name: ODVA
+  url: https://www.odva.org
+  type: 标准规范
+  domain: 数据集成
+  desc: EtherNet/IP 与 CIP 工业网络标准组织
+  standards: EtherNet/IP
+  http_status: 200
+  categories: *id001
+  weight: 3
+- id: R-083
+  name: Modbus 组织
+  url: https://www.modbus.org
+  type: 标准规范
+  domain: 数据集成
+  desc: Modbus 协议规范与互操作性组织
+  standards: Modbus
+  http_status: 200
+  categories: *id001
+  weight: 3
+- id: R-084
+  name: MTConnect 学会
+  url: https://www.mtconnect.org
+  type: 标准规范
+  domain: 数据集成
+  desc: 机床互联标准 MTConnect 官方网站
+  standards: MTConnect
+  http_status: 200
+  categories: *id001
+  weight: 3
+- id: R-085
+  name: AutomationML
+  url: https://www.automationml.org
+  type: 标准规范
+  domain: 研发设计
+  desc: 工程数据交换标准 AutomationML（IEC 62714）
+  standards: AutomationML
+  http_status: 200
+  categories: *id003
+  weight: 3
+- id: R-086
+  name: ECLASS
+  url: https://eclass.eu
+  type: 标准规范
+  domain: 研发设计
+  desc: 国际零部件分类与属性标准 ECLASS
+  standards: IEC 61360/ECLASS
+  http_status: 200
+  categories: *id003
+  weight: 3
+- id: R-087
+  name: GS1 标准
+  url: https://www.gs1.org/standards
+  type: 标准规范
+  domain: 供应链
+  desc: 全球商品条码与供应链追溯标准组织
+  standards: GS1/EPCIS
+  http_status: 200
+  categories: *id014
+  weight: 3
+- id: R-088
+  name: EPCIS 标准
+  url: https://www.gs1.org/standards/epcis
+  type: 标准规范
+  domain: 供应链
+  desc: GS1 EPCIS 2.0 事件追溯标准
+  standards: GS1/EPCIS
+  http_status: 200
+  categories: *id014
+  weight: 3
+- id: R-089
+  name: UNSPSC 分类标准
+  url: https://www.ungm.org/Public/UNSPSC
+  type: 标准规范
+  domain: 供应链
+  desc: 联合国标准产品与服务分类代码（UNSPSC），全球采购目录通用分类
+  standards: ''
+  http_status: 200
+  categories: *id014
+  weight: 3
+- id: R-090
+  name: CNAS 中国合格评定国家认可委员会
+  url: https://www.cnas.org.cn
+  type: 官方门户
+  domain: 质量
+  desc: 实验室认可（ISO/IEC 17025）与检验机构认可官方入口
+  standards: ISO/IEC 17025
+  http_status: 200
+  categories: *id015
+  weight: 2
+- id: R-091
+  name: AIAG
+  url: https://www.aiag.org
+  type: 标准规范
+  domain: 质量
+  desc: 汽车行业质量工具（APQP/PPAP/FMEA/MSA/SPC）标准组织
+  standards: AIAG APQP
+  http_status: 200
+  categories: *id015
+  weight: 3
+- id: R-092
+  name: VDA 德国汽车工业协会
+  url: https://www.vda.de/en
+  type: 标准规范
+  domain: 质量
+  desc: VDA 6.3 过程审核等汽车工业标准发布方
+  standards: VDA 6.3
+  http_status: 200
+  categories: *id015
+  weight: 3
+- id: R-093
+  name: IPC 国际电子工业联接协会
+  url: https://www.electronics.org
+  type: 标准规范
+  domain: 电子
+  desc: IPC-A-610/IPC-CFX 等电子制造标准组织
+  standards: IPC-A-610
+  http_status: 200
+  categories: *id016
+  weight: 3
+- id: R-094
+  name: IEC 国际电工委员会
+  url: https://www.iec.ch
+  type: 标准规范
+  domain: 标准规范
+  desc: IEC 62264/61512/62443/62541 等国际标准发布方
+  standards: IEC 62443
+  http_status: 202
+  categories: *id013
+  weight: 3
+- id: R-095
+  name: PLCopen
+  url: https://www.plcopen.org
+  type: 标准规范
+  domain: 设备控制
+  desc: IEC 61131-3 编程标准化组织
+  standards: IEC 61131-3
+  http_status: 200
+  categories: *id002
+  weight: 3
+- id: R-096
+  name: NIST SP 800-82 Rev.3
+  url: https://csrc.nist.gov/pubs/sp/800/82/r3/final
+  type: 标准规范
+  domain: 基础设施安全
+  desc: NIST 工业控制系统安全指南（OT Security Guide）
+  standards: NIST SP 800-82
+  http_status: 200
+  categories: *id012
+  weight: 3
+- id: R-097
+  name: CISA 工业控制系统安全
+  url: https://www.cisa.gov/topics/industrial-control-systems
+  type: 官方门户
+  domain: 基础设施安全
+  desc: 美国 CISA 工控安全资源与公告
+  standards: IEC 62443
+  http_status: 200
+  categories: *id012
+  weight: 2
+- id: R-098
+  name: IPC-CFX 互联工厂数据交换标准
+  url: https://www.electronics.org/cfx-home-page
+  type: 标准规范
+  domain: 电子
+  desc: IPC-CFX（IPC-2591）电子制造设备互联与数据交换标准
+  standards: IPC-CFX
+  http_status: 200
+  categories: *id016
+  weight: 3
+- id: R-099
+  name: GHG Protocol
+  url: https://ghgprotocol.org
+  type: 标准规范
+  domain: 能源
+  desc: 温室气体核算体系（范围1/2/3）标准
+  standards: GHG Protocol
+  http_status: 200
+  categories: *id007
+  weight: 3
+- id: R-100
+  name: 工业和信息化部
+  url: https://www.miit.gov.cn
+  type: 官方门户
+  domain: 政策
+  desc: 智能制造、工业互联网、两化融合政策发布主管部门
+  standards: GB/T 39116 CMMM
+  http_status: 200
+  categories: *id017
+  weight: 2
+- id: R-101
+  name: 国家标准全文公开系统
+  url: https://openstd.samr.gov.cn/bzgk/std
+  type: 官方门户
+  domain: 标准规范
+  desc: 免费查阅 GB/T 39116、GB/T 23001 等国家标准全文
+  standards: GB/T 39116 CMMM
+  http_status: 200
+  categories: *id013
+  weight: 2
+- id: R-102
+  name: 全国标准信息公共服务平台
+  url: https://std.samr.gov.cn
+  type: 官方门户
+  domain: 标准规范
+  desc: 国家标准、行业标准公告与查询入口
+  standards: ''
+  http_status: 200
+  categories: *id013
+  weight: 2
+- id: R-103
+  name: 国家统计局
+  url: https://www.stats.gov.cn
+  type: 官方门户
+  domain: 政策
+  desc: 规模以上工业增加值、工业产能利用率等宏观数据入口
+  standards: ''
+  http_status: 200
+  categories: *id017
+  weight: 2
+- id: R-104
+  name: 国家发展改革委
+  url: https://www.ndrc.gov.cn
+  type: 官方门户
+  domain: 政策
+  desc: 产业政策、绿色低碳、设备更新等政策发布入口
+  standards: ''
+  http_status: 200
+  categories: *id017
+  weight: 2
+- id: R-105
+  name: 生态环境部
+  url: https://www.mee.gov.cn
+  type: 官方门户
+  domain: 政策
+  desc: 环保、排污许可、碳市场与排放标准政策入口
+  standards: ISO 14001
+  http_status: 200
+  categories: *id017
+  weight: 2
+- id: R-106
+  name: 应急管理部
+  url: https://www.mem.gov.cn
+  type: 官方门户
+  domain: 政策
+  desc: 安全生产、危险化学品与工贸行业安全监管入口
+  standards: GB/T 33000
+  http_status: 200
+  categories: *id017
+  weight: 2
+- id: R-107
+  name: 国家市场监督管理总局
+  url: https://www.samr.gov.cn
+  type: 官方门户
+  domain: 政策
+  desc: 质量强国、计量、认证认可与标准监管入口
+  standards: ISO 9001
+  http_status: 200
+  categories: *id017
+  weight: 2
+- id: R-108
+  name: 中国电子技术标准化研究院
+  url: https://www.cesi.cn
+  type: 官方门户
+  domain: 政策
+  desc: GB/T 39116 智能制造能力成熟度标准牵头单位
+  standards: GB/T 39116 CMMM
+  http_status: 200
+  categories: *id017
+  weight: 2
+- id: R-109
+  name: 智能制造评估评价公共服务平台
+  url: https://www.c3mep.cn
+  type: 官方门户
+  domain: 行业专用
+  desc: 智能制造能力成熟度（CMMM）评估评价官方平台
+  standards: GB/T 39116 CMMM
+  http_status: 200
+  categories: *id018
+  weight: 2
+- id: R-110
+  name: 欧盟 CBAM 碳边境调节机制
+  url: https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en
+  type: 政策文档
+  domain: 能源
+  desc: 欧盟碳边境调节机制官方说明
+  standards: ISO 14064/14067
+  http_status: 200
+  categories: *id007
+  weight: 3
+- id: R-111
+  name: FDA 21 CFR Part 11 指南
+  url: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/part-11-electronic-records-electronic-signatures-scope-and-application
+  type: 政策文档
+  domain: 医药
+  desc: FDA 电子记录与电子签名法规范围与适用指南
+  standards: 21 CFR Part 11
+  http_status: 200
+  categories: *id019
+  weight: 3
+- id: R-112
+  name: PHM Society 故障预测与健康管理学会
+  url: https://phmsociety.org
+  type: 官方门户
+  domain: 设备能源
+  desc: 故障预测与健康管理（PHM）国际学术组织，含公开竞赛与数据资源
+  standards: ''
+  http_status: 200
+  categories: *id020
+  weight: 2
+- id: R-113
+  name: PHM 数据挑战赛（2018）
+  url: https://phmsociety.org/conference/annual-conference-of-the-phm-society/annual-conference-of-the-prognostics-and-health-management-society-2018-b
+  type: 数据集
+  domain: 设备能源
+  desc: PHM Society 公开数据挑战赛（设备退化/故障预测基准）
+  standards: ''
+  http_status: 200
+  categories: *id020
+  weight: 2
+- id: R-114
+  name: CWRU 轴承数据中心
+  url: https://engineering.case.edu/bearingdatacenter
+  type: 数据集
+  domain: 设备能源
+  desc: 凯斯西储大学轴承振动故障诊断公开数据集
+  standards: ''
+  http_status: 200
+  categories: *id020
+  weight: 2
+- id: R-115
+  name: UCI AI4I 2020 预测性维护数据集
+  url: https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset
+  type: 数据集
+  domain: 设备能源
+  desc: UCI 机器学习库的二分类预测性维护数据集
+  standards: ''
+  http_status: 200
+  categories: *id020
+  weight: 2
+- id: R-116
+  name: UCI SECOM 半导体制造数据集
+  url: https://archive.ics.uci.edu/dataset/179/secom
+  type: 数据集
+  domain: 质量
+  desc: 半导体制造过程传感器与良率标签数据集
+  standards: ''
+  http_status: 200
+  categories: *id015
+  weight: 2
+- id: R-117
+  name: UCI 钢板表面缺陷数据集
+  url: https://archive.ics.uci.edu/dataset/198/steel+plates+faults
+  type: 数据集
+  domain: 质量
+  desc: 钢板表面缺陷分类公开数据集
+  standards: ''
+  http_status: 200
+  categories: *id015
+  weight: 2
+- id: R-118
+  name: MVTec AD 异常检测数据集
+  url: https://www.mvtec.com/research-teaching/datasets/mvtec-ad
+  type: 数据集
+  domain: 工业AI
+  desc: 工业视觉缺陷检测与异常检测经典基准数据集
+  standards: ''
+  http_status: 200
+  categories: *id006
+  weight: 2
+- id: R-119
+  name: Bosch 产线性能优化数据集
+  url: https://www.kaggle.com/c/bosch-production-line-performance
+  type: 数据集
+  domain: 质量
+  desc: 博世产线合格率预测竞赛数据集
+  standards: ''
+  http_status: 200
+  categories: *id015
+  weight: 2
+- id: R-120
+  name: Tennessee Eastman 过程数据集
+  url: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/6C3JR1
+  type: 数据集
+  domain: 流程
+  desc: 化工过程监控与故障诊断经典基准数据集
+  standards: ''
+  http_status: 202
+  categories: *id021
+  weight: 2
+- id: R-121
+  name: SKAB 异常检测基准
+  url: https://github.com/waico/SKAB
+  type: 数据集
+  domain: 设备能源
+  desc: 传感器异常检测开源基准数据集与代码
+  standards: ''
+  http_status: 200
+  categories: *id020
+  weight: 2
+- id: R-122
+  name: Severson 电池寿命数据集
+  url: https://data.matr.io/1
+  type: 数据集
+  domain: 新能源
+  desc: 斯坦福/丰田研究院锂电循环寿命公开数据集
+  standards: ''
+  http_status: 200
+  categories: *id022
+  weight: 2

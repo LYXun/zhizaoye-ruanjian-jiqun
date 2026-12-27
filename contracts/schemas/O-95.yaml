@@ -1,0 +1,28 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-95
+name: 节拍
+en: Takt Time / Cycle Time
+kind: 主数据 / 工艺参数
+owner_system: M3-11
+owner_name: 产线平衡与节拍分析
+definition: 产线设计与平衡计算用的时间参数：节拍（客户需求决定的生产节奏）= 可用工作时间 ÷ 客户需求量；工序周期时间 CT 是每工位实际用时。
+fields:
+- 产品
+- 产线
+- 客户需求量
+- 可用工作时间
+- 节拍(Takt)
+- 各工序周期时间
+- 工位数
+- 平衡率
+- 瓶颈工位
+- 适用日期
+pitfall: 把节拍当标准工时用，导致产能测算偏差；需求变了节拍不更新，产线越忙越堵；平衡率只看理论均值不看在制品积压。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

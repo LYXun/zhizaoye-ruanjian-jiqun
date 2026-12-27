@@ -1,0 +1,28 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-97
+name: 标签模板
+en: Label Template
+kind: 配置
+owner_system: M3-15
+owner_name: 标识与标签管理
+definition: 物料/成品/包装标签的打印模板定义：字段布局、条码类型（Code128/QR/DataMatrix）、数据源绑定、打印份数与规则。
+fields:
+- 模板编码
+- 名称
+- 版本
+- 标签尺寸
+- 绑定字段与数据源
+- 条码
+- 二维码类型
+- 打印份数规则
+- 适用物料或客户
+- 启用状态
+pitfall: 客户标签格式各自一套，模板没人维护版本；模板绑定的字段改了系统就打印错；标签打印与报工不同步，标签贴错批次。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,27 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-85
+name: 满意度调查
+en: Customer Satisfaction Survey
+kind: 事务 / 营销
+owner_system: M11-11
+owner_name: 客户质量与满意度管理
+definition: 按周期或项目向客户发放的满意度问卷及结果：问卷维度、评分、开放意见、低分项改进跟踪。
+fields:
+- 调查ID
+- 客户与联系人
+- 调查周期与类型
+- 评估维度
+- 各维度评分
+- 总分
+- 低分与投诉项
+- 改进措施与责任人
+- 关闭状态
+pitfall: 只发不分析，低分项没人跟进；问卷问题年年一样，跟不上客户新要求；满意度与客诉数据不联动。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

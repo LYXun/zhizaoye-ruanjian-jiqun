@@ -1,0 +1,72 @@
+flowchart TB
+  %% C4 Container: 参考技术栈容器划分
+  subgraph EDGEZONE["OT 控制域 / 边缘"]
+    GW["edge-gateway\nMQTT Broker + 协议适配\n断网缓存 · 单向发布"]
+    PLC["PLC / SCADA / 传感器"]
+  end
+
+  subgraph DMZ["DMZ 边界域"]
+    APIGW["api-gateway\nFastAPI · JWT/mTLS · 限流 · 追踪头\n统一入口与审计"]
+  end
+
+  subgraph ITZONE["制造运营域 / IT 内网"]
+    subgraph DOMAINS["12 业务域模块化服务组（ADR-0009）"]
+      D1["M1·M2 研发与供应链域"]
+      D2["M3·M4·M5·M6 执行域\nMES/WMS/QMS/EAM/APS/LIMS"]
+      D3["M10·M11·M12 经营与行业域"]
+      D4["M8·M9 智能与安全域"]
+    end
+    IC["integration-core\nOutbox/Inbox · RabbitMQ\n契约校验 · 重试/死信 · 日终对账"]
+    MDM["master-data-service\n125 对象唯一主写入口"]
+    KPI["kpi-service\n79 KPI 统一口径"]
+    TS["timeseries-service\nTimescaleDB 采集与降采样"]
+    IDS["identity-service\nOIDC · RBAC/ABAC · append-only 审计"]
+    WEB["control-web\n原生 ES Modules 静态前端\n离线可用 · 零 CDN"]
+  end
+
+  subgraph DATA["数据层（按业务域 schema 隔离）"]
+    PG[("PostgreSQL 16\nOLTP 主库")]
+    TSD[("TimescaleDB\n时序库")]
+    RDS[("Redis 7\n缓存/锁/幂等")]
+    MQ[("RabbitMQ 3.13\n业务事件总线")]
+    S3[("S3 兼容对象存储\n图纸/影像/归档")]
+  end
+
+  subgraph OBS["可观测性与运维"]
+    OTel["OpenTelemetry Collector"]
+    PROM["Prometheus + Grafana"]
+    LOKI["Loki + Tempo"]
+    CI["CI 流水线与质量门禁 G0~G8"]
+  end
+
+  PLC -->|"MQTT/工业协议"| GW
+  GW -->|"DMZ 白名单单向发布"| IC
+  WEB -->|"HTTPS"| APIGW
+  APIGW -->|"鉴权通过"| DOMAINS
+  APIGW -->|"鉴权与限流"| IDS
+  DOMAINS --> PG
+  DOMAINS --> IC
+  DOMAINS --> S3
+  DOMAINS -.->|"幂等/锁/缓存"| RDS
+  IC -->|"Outbox → 事件"| MQ
+  MQ -->|"Inbox 幂等消费"| DOMAINS
+  IC -->|"主数据订阅"| MDM
+  MDM --> PG
+  DOMAINS -->|"业务事件"| KPI
+  GW -->|"时序上报"| TS
+  TS --> TSD
+  KPI --> PG
+
+  APIGW -.-> OTel
+  DOMAINS -.-> OTel
+  IC -.-> OTel
+  OTel --> PROM
+  OTel --> LOKI
+  CI -.->|"镜像/配置发布"| APIGW
+
+  classDef zone fill:#f0f5fb,stroke:#4a79b8,color:#102a43
+  classDef data fill:#fff4e0,stroke:#c47c1a,color:#4a2f06
+  classDef obs fill:#eaf7f0,stroke:#2c8a5a,color:#123d28
+  class EDGEZONE,DMZ,ITZONE zone
+  class PG,TSD,RDS,MQ,S3 data
+  class OBS obs

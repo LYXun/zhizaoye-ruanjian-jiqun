@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-78
+name: 流程定义
+en: Process Definition / Workflow
+kind: 配置
+owner_system: M10-09
+owner_name: 协同办公与流程审批
+definition: BPM/OA/ERP 工作流引擎中可执行的审批流定义：节点、审批人规则、条件分支、表单与超时规则。
+fields:
+- 流程编码
+- 名称
+- 版本
+- 适用范围
+- 节点清单
+- 审批规则
+- 条件分支
+- SLA 时限
+- 表单ID
+- 生效与失效日期
+- 发布状态
+pitfall: 流程改动直接覆盖线上版本，无法追溯当时为何这么走；流程定义与制度文本两套，审计时对不上；分支条件写死在代码里，改一个条件要发版。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

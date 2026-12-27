@@ -1,0 +1,32 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-65
+name: 发票
+en: Invoice
+kind: 事务 / 财务
+owner_system: M10-01
+owner_name: 财务共享与总账
+definition: 企业开出的销项发票与收到的进项发票：抬头、税号、金额、税额、税率、商品明细、开票与认证状态，是应收应付、税务申报与三单匹配的凭据。
+fields:
+- 发票号码
+- 发票代码
+- 类型(专票
+- 普票)
+- 购销方与税号
+- 开票日期
+- 金额与税额
+- 税率
+- 明细行
+- 关联订单
+- 收货
+- 付款
+- 认证状态
+- 红冲标识
+pitfall: ERP、开票系统、税务平台三套数据不一致；进项发票不入库不认证，月底才想起来；三单（订单-收货-发票）匹配靠 Excel，人工核销容易错。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-70
+name: 点检记录
+en: Inspection Round Record
+kind: 事务
+owner_system: M6-03
+owner_name: TPM点检与自主保养
+definition: 班前/班后/日常设备点检的执行记录：检查了哪些点检项、结果正常/异常、异常是否已报修。
+fields:
+- 点检单号
+- 设备
+- 点检类型
+- 点检时间
+- 点检人
+- 点检项
+- 标准值
+- 实测值
+- 结果
+- 异常描述
+- 是否触发报修
+pitfall: 点检表挂在设备上签字，异常项打"√"过了也没人管；点检数据和维修工单不联动，异常无法闭环。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

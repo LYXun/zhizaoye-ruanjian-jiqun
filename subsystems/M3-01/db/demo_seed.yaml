@@ -1,0 +1,371 @@
+# M3-01 制造执行系统（MES 4.0）· 合成工厂演示场景单一事实源
+# 标准依据：ISA-95/IEC 62264 · MESA-11 · ISA-88 · ISO 22400 · GS1/EPCIS · IATF 16949 · ALCOA+
+# 全部为合成演示数据，不含真实企业、人员、设备、客户或合同信息。
+# 兼容约束：work_orders / operations_template / exceptions 的旧字段与业务键保持不变，
+# 旧版 22 个 API 与验收冒烟继续通过；新增标准 MES 对象以独立段承载。
+seed_version: "4.0.0-demo-1"
+plant: "示范工厂 DEMO-01"
+plant_code: "DEMO-01"
+description: "汽车零部件 Tier-1 离散制造示范工厂：3 产线 / 3 工作中心 / 7 台设备 / 3 班次 / 8 岗位人员 / 8 张工单 / 5 个成品批次；覆盖 ERP 工单下发、齐套领料、派工、eSOP、首件与特性检验、WIP、停机与 Andon、ISO 22400 OEE、NCR/MRB、电子批记录、GS1/EPCIS 正反向追溯与召回演练。"
+
+# ---------- ISA-95 组织与主数据 ----------
+areas:
+  - {area_code: "AREA-A", area_name: "阀体精加工区", line_code: LINE-A, work_center: WC-20}
+  - {area_code: "AREA-B", area_name: "驱动模块装配区", line_code: LINE-B, work_center: WC-30}
+  - {area_code: "AREA-C", area_name: "传感组件总装区", line_code: LINE-C, work_center: WC-30}
+
+work_centers:
+  - {work_center: WC-10, name: "下料成型中心", line_code: LINE-A, area_code: AREA-A, ideal_cycle_sec: 42, setup_min: 15}
+  - {work_center: WC-20, name: "精密加工中心", line_code: LINE-A, area_code: AREA-A, ideal_cycle_sec: 58, setup_min: 20}
+  - {work_center: WC-30, name: "装配测试中心", line_code: LINE-B, area_code: AREA-B, ideal_cycle_sec: 35, setup_min: 10}
+
+equipment:
+  - {equipment_code: EQ-CNC-01, name: "立式加工中心 #1", equipment_type: CNC, work_center: WC-20, line_code: LINE-A, status: RUNNING, oee_asset: true, plc_protocol: "OPC UA / simulated"}
+  - {equipment_code: EQ-CNC-02, name: "立式加工中心 #2", equipment_type: CNC, work_center: WC-20, line_code: LINE-B, status: RUNNING, oee_asset: true, plc_protocol: "OPC UA / simulated"}
+  - {equipment_code: EQ-ASM-01, name: "阀体装配线 #1", equipment_type: ASSEMBLY, work_center: WC-30, line_code: LINE-A, status: RUNNING, oee_asset: true, plc_protocol: "OPC UA / simulated"}
+  - {equipment_code: EQ-ASM-02, name: "传感装配线 #2", equipment_type: ASSEMBLY, work_center: WC-30, line_code: LINE-C, status: ALARM, oee_asset: true, plc_protocol: "OPC UA / simulated"}
+  - {equipment_code: EQ-TEST-01, name: "综合性能测试台", equipment_type: TEST, work_center: WC-30, line_code: LINE-B, status: RUNNING, oee_asset: true, plc_protocol: "OPC UA / simulated"}
+  - {equipment_code: EQ-PRS-01, name: "伺服液压机", equipment_type: PRESS, work_center: WC-10, line_code: LINE-A, status: IDLE, oee_asset: true, plc_protocol: "Modbus TCP / simulated"}
+  - {equipment_code: EQ-LSR-01, name: "激光打标机", equipment_type: MARKING, work_center: WC-30, line_code: LINE-C, status: MAINTENANCE, oee_asset: false, plc_protocol: "OPC UA / simulated"}
+
+shifts:
+  - {shift_code: "D", shift_name: "白班", start_time: "08:00", end_time: "16:00", planned_minutes: 480, planned_break_min: 30}
+  - {shift_code: "A", shift_name: "中班", start_time: "16:00", end_time: "24:00", planned_minutes: 480, planned_break_min: 30}
+  - {shift_code: "B", shift_name: "夜班", start_time: "00:00", end_time: "08:00", planned_minutes: 480, planned_break_min: 30}
+
+personnel:
+  - {person_code: "EMP-001", name: "演示工位A1", role: OPERATOR, shift_code: "D", team: "阀体班", skill_level: 3, certified: true}
+  - {person_code: "EMP-002", name: "演示工位A2", role: OPERATOR, shift_code: "D", team: "阀体班", skill_level: 3, certified: true}
+  - {person_code: "EMP-003", name: "演示工位A3", role: OPERATOR, shift_code: "A", team: "阀体班", skill_level: 2, certified: true}
+  - {person_code: "EMP-004", name: "演示工位B1", role: OPERATOR, shift_code: "D", team: "驱动班", skill_level: 3, certified: true}
+  - {person_code: "EMP-005", name: "演示工位B2", role: OPERATOR, shift_code: "D", team: "驱动班", skill_level: 3, certified: true}
+  - {person_code: "EMP-006", name: "演示工位C1", role: OPERATOR, shift_code: "A", team: "传感班", skill_level: 2, certified: true}
+  - {person_code: "EMP-007", name: "演示工位C2", role: OPERATOR, shift_code: "A", team: "传感班", skill_level: 3, certified: true}
+  - {person_code: "EMP-008", name: "演示检验员", role: INSPECTOR, shift_code: "D", team: "质量部", skill_level: 3, certified: true}
+  - {person_code: "EMP-009", name: "演示班组长", role: SUPERVISOR, shift_code: "D", team: "生产部", skill_level: 3, certified: true}
+  - {person_code: "EMP-010", name: "演示质量工程师", role: QE, shift_code: "D", team: "质量部", skill_level: 3, certified: true}
+  - {person_code: "EMP-011", name: "演示设备工程师", role: MAINT, shift_code: "A", team: "设备部", skill_level: 3, certified: true}
+
+materials:
+  - {material_code: P-VALVE-200, material_name: "精密调节阀体 DN200", material_type: FG, uom: "件", unit_price: 680, shelf_life_days: 0, gs1_gtin: "06901234560011"}
+  - {material_code: P-SERVO-400, material_name: "伺服驱动模块 400W", material_type: FG, uom: "件", unit_price: 1250, shelf_life_days: 0, gs1_gtin: "06901234560028"}
+  - {material_code: P-SENSOR-100, material_name: "智能传感组件 S100", material_type: FG, uom: "件", unit_price: 320, shelf_life_days: 0, gs1_gtin: "06901234560035"}
+  - {material_code: RAW-AL-6061, material_name: "铝合金棒料 6061-T6", material_type: RAW, uom: "kg", unit_price: 38, shelf_life_days: 0, gs1_gtin: "06901234561001"}
+  - {material_code: RAW-PCB-400, material_name: "驱动控制板 PCBA", material_type: RAW, uom: "件", unit_price: 210, shelf_life_days: 365, gs1_gtin: "06901234561018"}
+  - {material_code: RAW-SENS-100, material_name: "MEMS 传感芯片", material_type: RAW, uom: "件", unit_price: 65, shelf_life_days: 730, gs1_gtin: "06901234561025"}
+
+bom:
+  - {product_code: P-VALVE-200, bom_version: "BOM-2.1", component_code: RAW-AL-6061, qty_per_unit: 0.85, uom: "kg", scrap_rate: 0.02}
+  - {product_code: P-SERVO-400, bom_version: "BOM-1.4", component_code: RAW-PCB-400, qty_per_unit: 1.0, uom: "件", scrap_rate: 0.01}
+  - {product_code: P-SENSOR-100, bom_version: "BOM-3.0", component_code: RAW-SENS-100, qty_per_unit: 1.0, uom: "件", scrap_rate: 0.015}
+
+routes:
+  - {product_code: P-VALVE-200, route_code: "RT-VALVE-01", route_version: "A3", effective_from: "2026-01-01"}
+  - {product_code: P-SERVO-400, route_code: "RT-SERVO-01", route_version: "B1", effective_from: "2026-03-01"}
+  - {product_code: P-SENSOR-100, route_code: "RT-SENSOR-01", route_version: "C2", effective_from: "2026-06-01"}
+
+route_operations:
+  - {route_code: "RT-VALVE-01", operation_no: OP10, operation_name: "下料成型", work_center: WC-10, ideal_cycle_sec: 42, setup_min: 15, fai_required: true, control_plan: "CP-VALVE-A3"}
+  - {route_code: "RT-VALVE-01", operation_no: OP20, operation_name: "精密加工", work_center: WC-20, ideal_cycle_sec: 58, setup_min: 20, fai_required: true, control_plan: "CP-VALVE-A3"}
+  - {route_code: "RT-VALVE-01", operation_no: OP30, operation_name: "装配测试", work_center: WC-30, ideal_cycle_sec: 35, setup_min: 10, fai_required: true, control_plan: "CP-VALVE-A3"}
+  - {route_code: "RT-SERVO-01", operation_no: OP10, operation_name: "SMT 贴片", work_center: WC-10, ideal_cycle_sec: 48, setup_min: 20, fai_required: true, control_plan: "CP-SERVO-B1"}
+  - {route_code: "RT-SERVO-01", operation_no: OP20, operation_name: "固件烧录", work_center: WC-20, ideal_cycle_sec: 40, setup_min: 10, fai_required: false, control_plan: "CP-SERVO-B1"}
+  - {route_code: "RT-SERVO-01", operation_no: OP30, operation_name: "老化与测试", work_center: WC-30, ideal_cycle_sec: 55, setup_min: 10, fai_required: true, control_plan: "CP-SERVO-B1"}
+  - {route_code: "RT-SENSOR-01", operation_no: OP10, operation_name: "芯片贴装", work_center: WC-10, ideal_cycle_sec: 36, setup_min: 12, fai_required: true, control_plan: "CP-SENSOR-C2"}
+  - {route_code: "RT-SENSOR-01", operation_no: OP20, operation_name: "激光校准", work_center: WC-20, ideal_cycle_sec: 52, setup_min: 15, fai_required: true, control_plan: "CP-SENSOR-C2"}
+  - {route_code: "RT-SENSOR-01", operation_no: OP30, operation_name: "封装与终检", work_center: WC-30, ideal_cycle_sec: 44, setup_min: 10, fai_required: true, control_plan: "CP-SENSOR-C2"}
+
+sop_steps:
+  - {route_code: "RT-VALVE-01", operation_no: OP20, step_no: 1, title: "核对工单与物料批次", instruction: "扫描工单条码与来料批次，确认 BOM 版本 BOM-2.1 与材质证明", poka_yoke: "批次与工单产品码不匹配则禁止开工", critical: true}
+  - {route_code: "RT-VALVE-01", operation_no: OP20, step_no: 2, title: "首件加工与尺寸自检", instruction: "按 CP-VALVE-A3 加工首件，测量外径 49.95±0.05 mm 并记录", poka_yoke: "首件未判定 PASS 不允许批量报工", critical: true}
+  - {route_code: "RT-VALVE-01", operation_no: OP20, step_no: 3, title: "批量精加工与参数监控", instruction: "主轴转速 2400±100 rpm，切削温度 ≤ 85℃，每 20 件抽检一次", poka_yoke: "参数越限自动触发安灯停机", critical: false}
+  - {route_code: "RT-SENSOR-01", operation_no: OP20, step_no: 1, title: "激光校准准备", instruction: "校验激光功率与工装夹具编号，确认环境洁净度", poka_yoke: "工装未绑定则禁止启动", critical: true}
+  - {route_code: "RT-SENSOR-01", operation_no: OP20, step_no: 2, title: "灵敏度校准与终值记录", instruction: "校准灵敏度 ≥ 98.5%，记录实测值并上传 SPC", poka_yoke: "低于下限自动判 FAIL 并隔离批次", critical: true}
+
+defect_codes:
+  - {code: DIM-OUT, name: "尺寸超差", category: DIMENSION, severity: HIGH, disposition: HOLD}
+  - {code: TORQUE-LOW, name: "扭矩不足", category: ASSEMBLY, severity: MEDIUM, disposition: REWORK}
+  - {code: SURF-SCRATCH, name: "表面划伤", category: APPEARANCE, severity: LOW, disposition: REWORK}
+  - {code: FUNC-FAIL, name: "功能测试失败", category: FUNCTION, severity: HIGH, disposition: SCRAP}
+  - {code: SOLDER-OPEN, name: "虚焊/开路", category: ELECTRICAL, severity: HIGH, disposition: REWORK}
+
+reason_codes:
+  - {code: TOOL-CHANGE, name: "换刀/刀具磨损", category: UNPLANNED, andon_level: WARNING}
+  - {code: MATERIAL-WAIT, name: "等待物料齐套", category: UNPLANNED, andon_level: WARNING}
+  - {code: EQ-BREAKDOWN, name: "设备故障停机", category: UNPLANNED, andon_level: CRITICAL}
+  - {code: QUALITY-HOLD, name: "质量隔离待判", category: UNPLANNED, andon_level: CRITICAL}
+  - {code: CHANGEOVER, name: "产品换型", category: PLANNED, andon_level: INFO}
+  - {code: PM-SCHEDULED, name: "计划保养", category: PLANNED, andon_level: INFO}
+
+quality_plans:
+  - {plan_code: QP-VALVE-A3, product_code: P-VALVE-200, revision: "A3", sampling_plan: "GB/T 2828.1 一般检验水平 II / AQL 0.65", stage: IPQC}
+  - {plan_code: QP-SERVO-B1, product_code: P-SERVO-400, revision: "B1", sampling_plan: "全检电性能 + 抽检外观 AQL 1.0", stage: FQC}
+  - {plan_code: QP-SENSOR-C2, product_code: P-SENSOR-100, revision: "C2", sampling_plan: "首件 5 件全尺寸 + 每批抽检 20 件", stage: IPQC}
+
+inspection_characters:
+  - {character_code: OUTER-DIA, name: "阀体外径", uom: "mm", nominal: 50.0, usl: 50.05, lsl: 49.95, method: "三坐标 CMM", plan_code: QP-VALVE-A3}
+  - {character_code: TORQUE, name: "装配扭矩", uom: "N·m", nominal: 22.0, usl: 24.0, lsl: 20.0, method: "数显扭矩扳手", plan_code: QP-VALVE-A3}
+  - {character_code: SENSITIVITY, name: "传感灵敏度", uom: "%", nominal: 99.0, usl: 100.0, lsl: 98.5, method: "自动标定台", plan_code: QP-SENSOR-C2}
+  - {character_code: TEST-VOLT, name: "耐压测试电压", uom: "V", nominal: 500.0, usl: 510.0, lsl: 490.0, method: "耐压测试仪", plan_code: QP-SERVO-B1}
+
+# ---------- 旧版兼容核心段（字段与业务键保持不变） ----------
+operations_template:
+  - {operation_no: OP10, operation_name: "下料成型", work_center: WC-10}
+  - {operation_no: OP20, operation_name: "精密加工", work_center: WC-20}
+  - {operation_no: OP30, operation_name: "装配测试", work_center: WC-30}
+
+work_orders:
+  - wo_no: WO-2612-001
+    product_code: P-VALVE-200
+    product_name: "精密调节阀体 DN200"
+    line_code: LINE-A
+    priority: NORMAL
+    planned_qty: 120
+    status: CLOSED
+    material_batches: [MAT-2612-A00]
+    due_offset_hours: -20
+    production_order_no: "PP-2612-001"
+    sales_order_no: "SO-DEMO-8801"
+    route_code: "RT-VALVE-01"
+    bom_version: "BOM-2.1"
+    shift_code: "D"
+    reports:
+      - {operation_no: OP10, qty: 120, scrap_qty: 0, batch_no: "", operator: "演示工位A1", equipment_code: EQ-CNC-01, offset_hours: -34}
+      - {operation_no: OP20, qty: 120, scrap_qty: 0, batch_no: "", operator: "演示工位A2", equipment_code: EQ-CNC-01, offset_hours: -32}
+      - {operation_no: OP30, qty: 120, scrap_qty: 0, batch_no: FG-2612-A011, operator: "演示工位A3", equipment_code: EQ-ASM-01, offset_hours: -30}
+    inspections:
+      - {inspection_no: QC-2612-001, batch_no: FG-2612-A011, result: PASS, defect_code: "", qty_checked: 12, qty_defect: 0, inspector: "演示检验员", offset_hours: -29, stage: FQC}
+
+  - wo_no: WO-2612-002
+    product_code: P-SERVO-400
+    product_name: "伺服驱动模块 400W"
+    line_code: LINE-B
+    priority: HIGH
+    planned_qty: 80
+    status: COMPLETED
+    material_batches: [MAT-2612-B01]
+    due_offset_hours: -6
+    production_order_no: "PP-2612-002"
+    sales_order_no: "SO-DEMO-8802"
+    route_code: "RT-SERVO-01"
+    bom_version: "BOM-1.4"
+    shift_code: "D"
+    reports:
+      - {operation_no: OP10, qty: 80, scrap_qty: 0, batch_no: "", operator: "演示工位B1", equipment_code: EQ-CNC-02, offset_hours: -16}
+      - {operation_no: OP20, qty: 80, scrap_qty: 0, batch_no: "", operator: "演示工位B2", equipment_code: EQ-CNC-02, offset_hours: -14}
+      - {operation_no: OP30, qty: 80, scrap_qty: 0, batch_no: FG-2612-B021, operator: "演示工位B3", equipment_code: EQ-TEST-01, offset_hours: -12}
+    inspections:
+      - {inspection_no: QC-2612-002, batch_no: FG-2612-B021, result: PASS, defect_code: "", qty_checked: 16, qty_defect: 0, inspector: "演示检验员", offset_hours: -11, stage: FQC}
+
+  - wo_no: WO-2612-003
+    product_code: P-VALVE-200
+    product_name: "精密调节阀体 DN200"
+    line_code: LINE-A
+    priority: HIGH
+    planned_qty: 150
+    status: IN_PROGRESS
+    material_batches: [MAT-2612-A01, MAT-2612-A02]
+    due_offset_hours: 8
+    production_order_no: "PP-2612-003"
+    sales_order_no: "SO-DEMO-8803"
+    route_code: "RT-VALVE-01"
+    bom_version: "BOM-2.1"
+    shift_code: "D"
+    reports:
+      - {operation_no: OP10, qty: 150, scrap_qty: 2, batch_no: "", operator: "演示工位A1", equipment_code: EQ-CNC-01, offset_hours: -9}
+      - {operation_no: OP20, qty: 90, scrap_qty: 1, batch_no: FG-2612-A031, operator: "演示工位A2", equipment_code: EQ-CNC-01, offset_hours: -5}
+    inspections:
+      - {inspection_no: QC-2612-003, batch_no: FG-2612-A031, result: PASS, defect_code: "", qty_checked: 15, qty_defect: 0, inspector: "演示检验员", offset_hours: -4, stage: IPQC}
+
+  - wo_no: WO-2612-004
+    product_code: P-SENSOR-100
+    product_name: "智能传感组件 S100"
+    line_code: LINE-C
+    priority: URGENT
+    planned_qty: 200
+    status: IN_PROGRESS
+    material_batches: [MAT-2612-C01]
+    due_offset_hours: 4
+    production_order_no: "PP-2612-004"
+    sales_order_no: "SO-DEMO-8804"
+    route_code: "RT-SENSOR-01"
+    bom_version: "BOM-3.0"
+    shift_code: "A"
+    reports:
+      - {operation_no: OP10, qty: 200, scrap_qty: 0, batch_no: "", operator: "演示工位C1", equipment_code: EQ-ASM-02, offset_hours: -8}
+      - {operation_no: OP20, qty: 64, scrap_qty: 4, batch_no: FG-2612-C041, operator: "演示工位C2", equipment_code: EQ-ASM-02, offset_hours: -3}
+    inspections:
+      - {inspection_no: QC-2612-004, batch_no: FG-2612-C041, result: FAIL, defect_code: "DIM-OUT", qty_checked: 20, qty_defect: 4, inspector: "演示检验员", offset_hours: -2, stage: IPQC}
+
+  - wo_no: WO-2612-005
+    product_code: P-SERVO-400
+    product_name: "伺服驱动模块 400W"
+    line_code: LINE-B
+    priority: NORMAL
+    planned_qty: 60
+    status: RELEASED
+    material_batches: [MAT-2612-B02]
+    due_offset_hours: 14
+    production_order_no: "PP-2612-005"
+    sales_order_no: "SO-DEMO-8805"
+    route_code: "RT-SERVO-01"
+    bom_version: "BOM-1.4"
+    shift_code: "D"
+    reports: []
+    inspections: []
+
+  - wo_no: WO-2612-006
+    product_code: P-VALVE-200
+    product_name: "精密调节阀体 DN200"
+    line_code: LINE-A
+    priority: NORMAL
+    planned_qty: 100
+    status: IN_PROGRESS
+    material_batches: [FG-2612-A031]
+    due_offset_hours: 20
+    production_order_no: "PP-2612-006"
+    sales_order_no: "SO-DEMO-8806"
+    route_code: "RT-VALVE-01"
+    bom_version: "BOM-2.1"
+    shift_code: "A"
+    reports:
+      - {operation_no: OP10, qty: 30, scrap_qty: 0, batch_no: FG-2612-A061, operator: "演示工位A1", equipment_code: EQ-CNC-01, offset_hours: -2}
+    inspections: []
+
+  - wo_no: WO-2612-007
+    product_code: P-SENSOR-100
+    product_name: "智能传感组件 S100"
+    line_code: LINE-C
+    priority: LOW
+    planned_qty: 180
+    status: CREATED
+    material_batches: [MAT-2612-C02]
+    due_offset_hours: 32
+    production_order_no: "PP-2612-007"
+    sales_order_no: "SO-DEMO-8807"
+    route_code: "RT-SENSOR-01"
+    bom_version: "BOM-3.0"
+    shift_code: "B"
+    reports: []
+    inspections: []
+
+  - wo_no: WO-2612-008
+    product_code: P-SERVO-400
+    product_name: "伺服驱动模块 400W"
+    line_code: LINE-B
+    priority: LOW
+    planned_qty: 40
+    status: CANCELLED
+    material_batches: [MAT-2612-B00]
+    due_offset_hours: -10
+    production_order_no: "PP-2612-008"
+    sales_order_no: "SO-DEMO-8808"
+    route_code: "RT-SERVO-01"
+    bom_version: "BOM-1.4"
+    shift_code: "B"
+    reports:
+      - {operation_no: OP10, qty: 12, scrap_qty: 0, batch_no: "", operator: "演示工位B1", equipment_code: EQ-CNC-02, offset_hours: -22}
+    inspections: []
+
+exceptions:
+  - {exception_no: EX-2612-001, wo_no: WO-2612-004, batch_no: FG-2612-C041, equipment_code: EQ-ASM-02, kind: QUALITY, severity: HIGH, status: OPEN, reason: "批次 FG-2612-C041 尺寸超差（DIM-OUT），待隔离与复检", offset_hours: -2}
+  - {exception_no: EX-2612-002, wo_no: WO-2612-003, equipment_code: EQ-CNC-02, kind: EQUIPMENT, severity: MEDIUM, status: RESOLVED, reason: "刀具磨损触发精度告警，已更换并校刀", resolution: "更换刀具并首件复检合格", offset_hours: -6}
+
+# ---------- ISA-95 派工单与工位执行 ----------
+dispatch_orders:
+  - {dispatch_no: "DO-2612-001", wo_no: WO-2612-003, operation_no: OP20, work_center: WC-20, equipment_code: EQ-CNC-01, person_code: EMP-002, shift_code: "D", planned_qty: 60, dispatched_qty: 90, status: COMPLETED, fai_status: PASS, sop_version: "SOP-A3-R2", offset_hours: -6}
+  - {dispatch_no: "DO-2612-002", wo_no: WO-2612-003, operation_no: OP30, work_center: WC-30, equipment_code: EQ-ASM-01, person_code: EMP-003, shift_code: "A", planned_qty: 60, dispatched_qty: 0, status: DISPATCHED, fai_status: PENDING, sop_version: "SOP-A3-R2", offset_hours: -1}
+  - {dispatch_no: "DO-2612-003", wo_no: WO-2612-004, operation_no: OP20, work_center: WC-20, equipment_code: EQ-ASM-02, person_code: EMP-007, shift_code: "A", planned_qty: 136, dispatched_qty: 68, status: ON_HOLD, fai_status: FAIL, sop_version: "SOP-C2-R1", offset_hours: -3}
+  - {dispatch_no: "DO-2612-004", wo_no: WO-2612-005, operation_no: OP10, work_center: WC-10, equipment_code: EQ-CNC-02, person_code: EMP-004, shift_code: "D", planned_qty: 60, dispatched_qty: 0, status: RELEASED, fai_status: PENDING, sop_version: "SOP-B1-R1", offset_hours: -1}
+  - {dispatch_no: "DO-2612-005", wo_no: WO-2612-006, operation_no: OP10, work_center: WC-10, equipment_code: EQ-CNC-01, person_code: EMP-001, shift_code: "A", planned_qty: 70, dispatched_qty: 30, status: IN_PROGRESS, fai_status: PASS, sop_version: "SOP-A3-R2", offset_hours: -2}
+
+material_issues:
+  - {issue_no: "MI-2612-001", wo_no: WO-2612-003, material_code: RAW-AL-6061, batch_no: MAT-2612-A01, qty: 95.0, uom: "kg", issued_by: EMP-009, warehouse: "WH-RAW-01", offset_hours: -10, status: CONSUMED}
+  - {issue_no: "MI-2612-002", wo_no: WO-2612-003, material_code: RAW-AL-6061, batch_no: MAT-2612-A02, qty: 40.0, uom: "kg", issued_by: EMP-009, warehouse: "WH-RAW-01", offset_hours: -10, status: CONSUMED}
+  - {issue_no: "MI-2612-003", wo_no: WO-2612-004, material_code: RAW-SENS-100, batch_no: MAT-2612-C01, qty: 204.0, uom: "件", issued_by: EMP-009, warehouse: "WH-RAW-02", offset_hours: -9, status: CONSUMED}
+  - {issue_no: "MI-2612-004", wo_no: WO-2612-005, material_code: RAW-PCB-400, batch_no: MAT-2612-B02, qty: 61.0, uom: "件", issued_by: EMP-009, warehouse: "WH-RAW-01", offset_hours: -2, status: ISSUED}
+  - {issue_no: "MI-2612-005", wo_no: WO-2612-006, material_code: P-VALVE-200, batch_no: FG-2612-A031, qty: 30.0, uom: "件", issued_by: EMP-009, warehouse: "WH-WIP-01", offset_hours: -3, status: CONSUMED}
+
+wip_movements:
+  - {wip_no: "WIP-2612-001", wo_no: WO-2612-003, from_op: OP10, to_op: OP20, qty: 150, location: "WH-WIP-01", offset_hours: -9}
+  - {wip_no: "WIP-2612-002", wo_no: WO-2612-003, from_op: OP20, to_op: "WH-WIP-01", qty: 90, location: "WH-WIP-01", offset_hours: -5}
+  - {wip_no: "WIP-2612-003", wo_no: WO-2612-004, from_op: OP10, to_op: OP20, qty: 200, location: "WH-WIP-02", offset_hours: -8}
+  - {wip_no: "WIP-2612-004", wo_no: WO-2612-006, from_op: OP10, to_op: "WH-WIP-01", qty: 30, location: "WH-WIP-01", offset_hours: -2}
+
+# ---------- ISO 22400 停机 / 设备采集 / 安灯 ----------
+downtime_events:
+  - {downtime_no: "DT-2612-001", equipment_code: EQ-CNC-01, line_code: LINE-A, wo_no: WO-2612-003, reason_code: TOOL-CHANGE, category: UNPLANNED, planned: false, duration_min: 24, offset_hours: -7, acknowledged_by: EMP-011}
+  - {downtime_no: "DT-2612-002", equipment_code: EQ-ASM-02, line_code: LINE-C, wo_no: WO-2612-004, reason_code: QUALITY-HOLD, category: UNPLANNED, planned: false, duration_min: 45, offset_hours: -2, acknowledged_by: EMP-010}
+  - {downtime_no: "DT-2612-003", equipment_code: EQ-CNC-02, line_code: LINE-B, wo_no: WO-2612-005, reason_code: CHANGEOVER, category: PLANNED, planned: true, duration_min: 20, offset_hours: -1, acknowledged_by: EMP-009}
+  - {downtime_no: "DT-2612-004", equipment_code: EQ-ASM-01, line_code: LINE-A, wo_no: WO-2612-003, reason_code: MATERIAL-WAIT, category: UNPLANNED, planned: false, duration_min: 18, offset_hours: -4, acknowledged_by: EMP-009}
+  - {downtime_no: "DT-2612-005", equipment_code: EQ-LSR-01, line_code: LINE-C, wo_no: WO-2612-004, reason_code: PM-SCHEDULED, category: PLANNED, planned: true, duration_min: 60, offset_hours: -12, acknowledged_by: EMP-011}
+
+andon_events:
+  - {andon_no: "AND-2612-001", line_code: LINE-C, equipment_code: EQ-ASM-02, wo_no: WO-2612-004, batch_no: FG-2612-C041, level: CRITICAL, category: QUALITY, message: "IPQC 检出 DIM-OUT 尺寸超差，批次已隔离", status: OPEN, raised_by: EMP-008, offset_hours: -2}
+  - {andon_no: "AND-2612-002", line_code: LINE-A, equipment_code: EQ-CNC-01, wo_no: WO-2612-003, level: WARNING, category: MAINTENANCE, message: "主轴振动趋势接近阈值，建议换刀", status: ACKNOWLEDGED, raised_by: EMP-002, acknowledged_by: EMP-011, offset_hours: -7}
+  - {andon_no: "AND-2612-003", line_code: LINE-B, equipment_code: EQ-CNC-02, wo_no: WO-2612-003, level: INFO, category: MATERIAL, message: "刀具寿命预警已处理并复位", status: CLOSED, raised_by: EMP-005, acknowledged_by: EMP-011, offset_hours: -6}
+
+parameter_readings:
+  - {reading_no: "PR-2612-001", equipment_code: EQ-CNC-01, wo_no: WO-2612-003, operation_no: OP20, parameter_code: SPINDLE_RPM, value: 2420.0, uom: "rpm", usl: 2500.0, lsl: 2300.0, status: IN_SPEC, offset_hours: -5}
+  - {reading_no: "PR-2612-002", equipment_code: EQ-CNC-01, wo_no: WO-2612-003, operation_no: OP20, parameter_code: CUT_TEMP, value: 78.4, uom: "℃", usl: 85.0, lsl: 0.0, status: IN_SPEC, offset_hours: -5}
+  - {reading_no: "PR-2612-003", equipment_code: EQ-ASM-02, wo_no: WO-2612-004, operation_no: OP20, parameter_code: OUTER_DIA, value: 50.21, uom: "mm", usl: 50.05, lsl: 49.95, status: OUT_OF_SPEC, offset_hours: -3}
+  - {reading_no: "PR-2612-004", equipment_code: EQ-ASM-02, wo_no: WO-2612-004, operation_no: OP20, parameter_code: SENSITIVITY, value: 97.9, uom: "%", usl: 100.0, lsl: 98.5, status: OUT_OF_SPEC, offset_hours: -3}
+  - {reading_no: "PR-2612-005", equipment_code: EQ-TEST-01, wo_no: WO-2612-002, operation_no: OP30, parameter_code: TEST_VOLT, value: 500.4, uom: "V", usl: 510.0, lsl: 490.0, status: IN_SPEC, offset_hours: -12}
+
+# ---------- 质量：检验单 / 特性实测 / NCR / MRB / 锁定 ----------
+inspection_orders:
+  - {inspection_order_no: "IQ-2612-001", wo_no: WO-2612-003, batch_no: FG-2612-A031, inspection_no: QC-2612-003, stage: IPQC, plan_code: QP-VALVE-A3, result: PASS, inspector: EMP-008, offset_hours: -4}
+  - {inspection_order_no: "IQ-2612-002", wo_no: WO-2612-004, batch_no: FG-2612-C041, inspection_no: QC-2612-004, stage: IPQC, plan_code: QP-SENSOR-C2, result: FAIL, inspector: EMP-008, offset_hours: -2}
+  - {inspection_order_no: "IQ-2612-003", wo_no: WO-2612-001, batch_no: FG-2612-A011, inspection_no: QC-2612-001, stage: FQC, plan_code: QP-VALVE-A3, result: PASS, inspector: EMP-008, offset_hours: -29}
+  - {inspection_order_no: "IQ-2612-004", wo_no: WO-2612-002, batch_no: FG-2612-B021, inspection_no: QC-2612-002, stage: FQC, plan_code: QP-SERVO-B1, result: PASS, inspector: EMP-008, offset_hours: -11}
+
+inspection_results:
+  - {result_no: "IR-2612-001", inspection_no: QC-2612-003, character_code: OUTER-DIA, measured: 50.01, uom: "mm", usl: 50.05, lsl: 49.95, verdict: PASS}
+  - {result_no: "IR-2612-002", inspection_no: QC-2612-004, character_code: OUTER-DIA, measured: 50.21, uom: "mm", usl: 50.05, lsl: 49.95, verdict: FAIL}
+  - {result_no: "IR-2612-003", inspection_no: QC-2612-004, character_code: SENSITIVITY, measured: 97.90, uom: "%", usl: 100.0, lsl: 98.5, verdict: FAIL}
+  - {result_no: "IR-2612-004", inspection_no: QC-2612-001, character_code: TORQUE, measured: 22.1, uom: "N·m", usl: 24.0, lsl: 20.0, verdict: PASS}
+  - {result_no: "IR-2612-005", inspection_no: QC-2612-002, character_code: TEST-VOLT, measured: 500.4, uom: "V", usl: 510.0, lsl: 490.0, verdict: PASS}
+
+nonconformances:
+  - {ncr_no: "NCR-2612-001", wo_no: WO-2612-004, batch_no: FG-2612-C041, exception_no: EX-2612-001, defect_code: DIM-OUT, qty: 4, disposition: PENDING_MRB, owner: EMP-010, eight_d_stage: "D2 问题描述", offset_hours: -2, note: "外径与灵敏度双项超差，待 MRB 评审返工或报废"}
+
+quality_holds:
+  - {hold_no: "QH-2612-001", batch_no: FG-2612-C041, wo_no: WO-2612-004, reason: "IPQC FAIL / NCR-2612-001", status: HOLD, released_by: "", offset_hours: -2}
+
+# ---------- 单件序列号与批次谱系 / EBR / EPCIS ----------
+serials:
+  - {serial_no: "SN-DEMO-A011-001", batch_no: FG-2612-A011, product_code: P-VALVE-200, status: SHIPPED}
+  - {serial_no: "SN-DEMO-A031-001", batch_no: FG-2612-A031, product_code: P-VALVE-200, status: IN_WIP}
+  - {serial_no: "SN-DEMO-C041-001", batch_no: FG-2612-C041, product_code: P-SENSOR-100, status: HOLD}
+
+ebr_records:
+  - {ebr_no: "EBR-2612-A011", batch_no: FG-2612-A011, wo_no: WO-2612-001, product_code: P-VALVE-200, status: SIGNED, steps_completed: 12, steps_total: 12, signed_by: EMP-010, offset_hours: -28}
+  - {ebr_no: "EBR-2612-B021", batch_no: FG-2612-B021, wo_no: WO-2612-002, product_code: P-SERVO-400, status: SIGNED, steps_completed: 12, steps_total: 12, signed_by: EMP-010, offset_hours: -10}
+  - {ebr_no: "EBR-2612-A031", batch_no: FG-2612-A031, wo_no: WO-2612-003, product_code: P-VALVE-200, status: IN_PROGRESS, steps_completed: 7, steps_total: 12, signed_by: "", offset_hours: -4}
+  - {ebr_no: "EBR-2612-C041", batch_no: FG-2612-C041, wo_no: WO-2612-004, product_code: P-SENSOR-100, status: HOLD, steps_completed: 7, steps_total: 12, signed_by: "", offset_hours: -2}
+  - {ebr_no: "EBR-2612-A061", batch_no: FG-2612-A061, wo_no: WO-2612-006, product_code: P-VALVE-200, status: IN_PROGRESS, steps_completed: 4, steps_total: 12, signed_by: "", offset_hours: -2}
+
+e_signatures:
+  - {sig_no: "SIG-2612-001", ebr_no: "EBR-2612-A011", meaning: "批记录质量放行", signer: EMP-010, reason: "FQC PASS / 检验单 QC-2612-001", hash_algo: "SHA-256", offset_hours: -28}
+  - {sig_no: "SIG-2612-002", ebr_no: "EBR-2612-B021", meaning: "批记录质量放行", signer: EMP-010, reason: "FQC PASS / 检验单 QC-2612-002", hash_algo: "SHA-256", offset_hours: -10}
+
+epcis_events:
+  - {event_no: "EPCIS-2612-001", event_type: COMMISSIONING, epc: "urn:epc:id:lot:0690123456003.FG-2612-A031", biz_step: "manufacturing", read_point: "LINE-A/OP20", offset_hours: -5, wo_no: WO-2612-003, batch_no: FG-2612-A031}
+  - {event_no: "EPCIS-2612-002", event_type: TRANSFORMATION, epc: "urn:epc:id:lot:0690123456003.FG-2612-A061", biz_step: "assembling", read_point: "LINE-A/OP10", offset_hours: -2, wo_no: WO-2612-006, batch_no: FG-2612-A061, input_batches: [FG-2612-A031]}
+  - {event_no: "EPCIS-2612-003", event_type: COMMISSIONING, epc: "urn:epc:id:lot:0690123456003.FG-2612-C041", biz_step: "calibrating", read_point: "LINE-C/OP20", offset_hours: -3, wo_no: WO-2612-004, batch_no: FG-2612-C041}
+  - {event_no: "EPCIS-2612-004", event_type: AGGREGATION, epc: "urn:epc:id:lot:0690123456001.FG-2612-A011", biz_step: "packing", read_point: "WH-FG-01", offset_hours: -29, wo_no: WO-2612-001, batch_no: FG-2612-A011}
+  - {event_no: "EPCIS-2612-005", event_type: SHIPPING, epc: "urn:epc:id:lot:0690123456001.FG-2612-A011", biz_step: "shipping", read_point: "DOCK-01", offset_hours: -22, wo_no: WO-2612-001, batch_no: FG-2612-A011}
+
+recall_drills:
+  - {drill_no: "RD-2612-001", target_batch: FG-2612-C041, scope: "单批次隔离演练", duration_sec: 42, affected_batches: [FG-2612-C041], affected_orders: [WO-2612-004], result: PASS, operator: EMP-010, offset_hours: -1}
+
+handovers:
+  - {handover_no: "HO-2612-001", from_shift: "D", to_shift: "A", line_code: LINE-A, open_issues: "WO-2612-003 待 OP30 装配；EQ-CNC-01 刀具寿命预警", wip_summary: "150 件 OP20 已入 WIP 库", handed_by: EMP-009, offset_hours: -1}
+  - {handover_no: "HO-2612-002", from_shift: "A", to_shift: "B", line_code: LINE-C, open_issues: "FG-2612-C041 质量锁定，禁止流转", wip_summary: "136 件待 MRB 处置", handed_by: EMP-009, offset_hours: -1}
+
+integration_events:
+  - {event_id: "CL-EVT-2612-001", source: ERP, target: MES, message_type: "ProductionOrder.Create", contract_id: "IF-0001", business_key: WO-2612-003, status: DELIVERED, offset_hours: -10}
+  - {event_id: "CL-EVT-2612-002", source: PLM, target: MES, message_type: "Routing.Sync", contract_id: "IF-0002", business_key: "RT-VALVE-01:A3", status: DELIVERED, offset_hours: -48}
+  - {event_id: "CL-EVT-2612-003", source: WMS, target: MES, message_type: "MaterialLot.Issue", contract_id: "IF-0004", business_key: MI-2612-001, status: DELIVERED, offset_hours: -10}
+  - {event_id: "CL-EVT-2612-004", source: MES, target: QMS, message_type: "Nonconformance.Create", contract_id: "IF-0007", business_key: NCR-2612-001, status: DELIVERED, offset_hours: -2}
+  - {event_id: "CL-EVT-2612-005", source: SCADA, target: MES, message_type: "Equipment.Parameter", contract_id: "IF-0011", business_key: PR-2612-003, status: DELIVERED, offset_hours: -3}

@@ -1,0 +1,28 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-33
+name: 预算
+en: Budget
+kind: 事务 / 财务
+owner_system: M10-03
+owner_name: 全面预算管理
+definition: 按期间、部门、科目、项目编制的收支计划，以及执行中的占用、实际与偏差。
+fields:
+- 预算编号
+- 预算年度
+- 预算主体
+- 预算科目
+- 预算金额
+- 已占用
+- 已发生
+- 可用余额
+- 版本
+- 调整记录
+pitfall: 预算只管费用不管资本支出和采购占用；预算版本越改越多，执行对比的基准不一致。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

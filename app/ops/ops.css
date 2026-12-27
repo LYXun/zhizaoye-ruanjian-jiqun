@@ -1,0 +1,45 @@
+/* 运行态控制面补充样式：与 ../common.css 共用设计令牌，零外链 */
+.ops-nav{display:flex;gap:3px;flex-wrap:wrap}
+.ops-nav a{padding:6px 10px;border-radius:7px;color:var(--muted);font-size:12.5px;white-space:nowrap;border:1px solid transparent}
+.ops-nav a:hover{color:var(--txt);background:var(--panel)}
+.ops-nav a.on{color:var(--amber2);background:rgba(245,158,11,.11);border-color:rgba(245,158,11,.35)}
+.ops-mode{font-size:11px;padding:3px 8px;border-radius:20px;border:1px solid rgba(14,165,233,.4);
+  color:#7dd3fc;background:rgba(14,165,233,.08);white-space:nowrap}
+.ops-split{display:grid;grid-template-columns:minmax(360px,1.05fr) minmax(420px,1fr);gap:14px;align-items:start}
+@media(max-width:1023px){.ops-split{grid-template-columns:1fr}}
+.ops-sticky{position:sticky;top:112px}
+.ops-list{display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 220px);overflow:auto;padding-right:4px}
+.ops-row{padding:10px 12px;border:1px solid var(--line);border-radius:var(--r2);background:rgba(15,39,71,.55);cursor:pointer;
+  display:flex;gap:10px;align-items:center;justify-content:space-between;transition:border-color .15s,background .15s}
+.ops-row:hover{border-color:var(--line2);background:var(--panel2)}
+.ops-row.on{border-color:var(--amber);background:rgba(245,158,11,.09)}
+.ops-row .t{font-weight:600;font-size:13px}
+.ops-row .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+.ops-row .right{text-align:right;flex-shrink:0}
+.ops-kv{display:grid;grid-template-columns:132px 1fr;gap:6px 10px;font-size:13px}
+.ops-kv .k{color:var(--muted)}
+.ops-kv .v{word-break:break-word}
+.ops-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.ops-table th,.ops-table td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.ops-table th{color:var(--amber2);font-weight:600;position:sticky;top:0;background:var(--panel);white-space:nowrap}
+.ops-table td:first-child{color:var(--muted);white-space:nowrap}
+.ops-scroll{overflow:auto;max-height:420px}
+mark.hit{background:rgba(245,158,11,.32);color:var(--amber2);padding:0 2px;border-radius:3px}
+.ops-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.ops-bar input,.ops-bar select{background:var(--panel2);border:1px solid var(--line2);color:var(--txt);
+  padding:7px 10px;border-radius:8px;font-family:inherit;font-size:13px}
+.ops-bar input[type=search]{min-width:240px;flex:1}
+.ops-bar select{max-width:200px}
+.ops-note{padding:8px 12px;border-radius:8px;border:1px solid rgba(14,165,233,.3);
+  background:rgba(14,165,233,.07);color:#9ed8fa;font-size:12px;margin:10px 0 0}
+.ops-detail-title{font-size:17px;font-weight:700;margin:0 0 4px}
+.ops-detail-sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+.ops-section{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.ops-section h4{margin:0 0 8px;font-size:13px;color:var(--amber2)}
+.ops-checklist{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px}
+.ops-checklist span{padding:5px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.ops-checklist span.done{color:#4ade80;border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.07)}
+.ops-domains{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.ops-domain{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.ops-domain .n{font-weight:700;color:var(--amber2)}
+.ops-domain .m{font-size:12px;color:var(--muted);margin-top:4px}

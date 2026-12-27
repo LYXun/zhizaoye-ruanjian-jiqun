@@ -1,0 +1,64 @@
+{
+  "uid": "mfg-01",
+  "title": "制造业软件集群 · 集群运行总览",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "timezone": "browser",
+  "tags": [
+    "mfg-cluster",
+    "skeleton"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "系统目录登记数",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "mfg_system_catalog_count",
+          "legendFormat": "系统目录登记数"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "P0 上线数",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "mfg_p0_online_count",
+          "legendFormat": "P0 上线数"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "契约激活率",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "expr": "mfg_contract_active_ratio",
+          "legendFormat": "契约激活率"
+        }
+      ]
+    }
+  ]
+}

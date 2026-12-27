@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-108
+name: 历史报价
+en: Historical Quotation
+kind: 事务 / 成本估算
+owner_system: M8-11
+owner_name: 智能报价与成本估算
+definition: 过往项目的报价与核价数据沉淀：产品配置、工艺路线、工时材料成本、实际毛利与中标结果，用于 AI 辅助报价与成本估算模型训练。
+fields:
+- 报价记录ID
+- 日期
+- 客户与产品规格
+- 工艺路线
+- 材料与工时成本
+- 报价与成交价
+- 毛利与偏差
+- 中标与否
+- 特征标签(复杂度
+- 材质
+- 批量)
+pitfall: 报价数据散落在个人电脑，无法沉淀为知识；报价后不跟踪实际成本，历史数据无法用于模型；特征字段没标注，AI 估不准。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

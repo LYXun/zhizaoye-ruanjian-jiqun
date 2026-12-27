@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-91
+name: 风险分级管控清单
+en: Risk Classification & Control List
+kind: 配置 / 安全
+owner_system: M9-11
+owner_name: 安全生产双控与作业许可
+definition: 双重预防机制中的风险清单：作业活动/设备设施、风险点、危害因素、风险等级（红橙黄蓝）、管控措施、责任人与检查频次。
+fields:
+- 风险点编号
+- 风险类别
+- 危险源描述
+- 可能事故
+- LEC
+- 风险矩阵分值
+- 风险等级
+- 管控措施
+- 责任部门与责任人
+- 排查频次
+- 有效期
+pitfall: 清单是安全员照着模板抄的，和现场作业不对应；风险等级从不复评；排查记录与风险清单脱节，隐患反复出现在同一位置。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

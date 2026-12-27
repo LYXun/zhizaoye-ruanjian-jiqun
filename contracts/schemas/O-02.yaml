@@ -1,0 +1,28 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-02
+name: 时序数据点
+en: Time-series Tag / Data Point
+kind: 数据 / 时序
+owner_system: M7-06
+owner_name: 工业时序数据库
+definition: 设备/仪表采集的一个带时间戳的测点（如 1# 注塑机料筒温度），由测点编码、数值、质量码、时间戳构成。
+fields:
+- 测点编码
+- 设备编码
+- 测点名称
+- 数据类型
+- 工程单位
+- 量程上下限
+- 采集频率
+- 时间戳
+- 数值
+- 质量码
+pitfall: 测点命名无规则（A1、B2、新点位），跨系统无法对齐；采集频率拍脑袋定，要么数据爆炸要么关键波动采不到。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

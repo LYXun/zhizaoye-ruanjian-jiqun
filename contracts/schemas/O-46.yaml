@@ -1,0 +1,27 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-46
+name: 主数据映射
+en: Master Data Cross-reference
+kind: 数据 / 配置
+owner_system: M7-09
+owner_name: 主数据管理
+definition: 同一实体在不同系统之间的编码对应关系（如 ERP 物料码 ↔ MES 物料码 ↔ PLM 零件码 ↔ WMS 批次码）。
+fields:
+- 源系统
+- 源编码
+- 目标系统
+- 目标编码
+- 实体类型
+- 映射规则
+- 生效日期
+- 状态
+- 维护人
+pitfall: 手工映射表存在 Excel 里，新增物料没人维护，接口一遇到新码就报错；映射有有效期但没做失效控制。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

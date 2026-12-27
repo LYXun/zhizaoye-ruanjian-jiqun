@@ -1,0 +1,27 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-67
+name: 评估报告
+en: Assessment Report
+kind: 文档 / 治理
+owner_system: M12-15
+owner_name: 智能制造能力成熟度评估
+definition: 对工厂数字化/智能制造水平的系统评估结论（如 CMMM 智能制造成熟度、DCMM 数据管理成熟度、两化融合自评估）：各能力域得分、综合等级、差距与改进路线。
+fields:
+- 报告编号
+- 评估模型与版本
+- 评估范围与对象
+- 评估时间
+- 各能力域得分
+- 综合等级
+- 差距项与证据
+- 改进建议优先级
+- 评估机构与人员
+pitfall: 为了拿补贴/称号做一次评估，之后与改进计划两张皮；自评全是高分没有证据支撑；每年重新评估口径不一致，无法看进步曲线。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

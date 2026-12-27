@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-86
+name: 承运商
+en: Carrier
+kind: 主数据 / 物流
+owner_system: M4-09
+owner_name: 运输管理系统
+definition: 负责运输的物流服务商档案：资质、服务范围、运力、价格协议、KPI 评分与考核结果。
+fields:
+- 承运商编码
+- 名称
+- 资质证照
+- 服务区域与方式(陆运
+- 空运
+- 快递)
+- 运价协议
+- 可用车辆与线路
+- 准时率
+- 破损率评分
+- 状态
+pitfall: 承运商运费与考核数据不在系统里，选谁靠关系；运费结算靠对账单，差异没人追；危化品承运资质过期仍派单。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

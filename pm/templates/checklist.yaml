@@ -1,0 +1,22 @@
+# 单子系统项目管理文件夹齐套校验清单（由 scripts/build_pm_pack.py 校验）
+version: "1.0.0"
+required_stage_dirs:
+  - "00-立项与范围"
+  - "01-项目框架搭建"
+  - "02-数据库选型"
+  - "03-服务器选型"
+  - "04-插件选型"
+  - "05-责任分工"
+  - "06-任务分配"
+  - "07-成果验收周期"
+  - "08-部署实施验收"
+  - "09-运维交接复盘"
+  - "10-治理与归档"
+required_root_files:
+  - "README.md"
+required_card_pattern: "S{scode}-*-资料卡.md"
+required_template_count: 13
+forbidden_patterns:
+  - 'password\s*=\s*[''"]?[A-Za-z0-9]{6,}'
+  - '-----BEGIN [A-Z ]*PRIVATE KEY'
+  - '(?<!\d)1[3-9]\d{9}(?!\d)'

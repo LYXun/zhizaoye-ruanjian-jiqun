@@ -1,0 +1,19 @@
+# 运行态数据与本地实例（含 PostgreSQL 数据目录、日志、临时凭证）
+.runtime/
+
+# 项目记忆与本地工作日志
+.workbuddy/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 本地环境变量与打包副本
+.env
+*.zip
+
+# 编辑器与系统文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-48
+name: 试验任务
+en: Test Task
+kind: 事务 / 研发验证
+owner_system: M1-13
+owner_name: 试验验证与试验数据管理
+definition: DVP（设计验证计划）中的一项试验工作：验证某个设计参数/可靠性指标是否达标，包含样品、条件、方法、设备、计划与实际完成时间、结论。
+fields:
+- 任务编号
+- 关联 DVP 项
+- 样件批次与序列号
+- 试验项目与方法
+- 试验条件(温度
+- 振动
+- 耐久次数)
+- 计划与完成日期
+- 负责人
+- 试验结果与结论
+- 偏离记录
+pitfall: 试验用样件与设计版本无关联，结论说不清是哪个版本；试验过程靠纸质记录，数据不归档；失败后没有闭环到设计变更或 FMEA 更新。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

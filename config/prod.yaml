@@ -1,0 +1,146 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+# 环境层：prod；敏感项仅保留密钥服务引用名（<..._SECRET_REF>）
+meta:
+  cluster_name: manufacturing-software-cluster
+  config_version: 1.0.0
+  reference_stack: ADR-0002..ADR-0009
+  environment: prod
+  generated_at: '2026-12-27T15:44:00Z'
+  extends: config/base.yaml
+  purpose: 生产运行
+  data_policy: 真实业务数据（不入本仓库）
+runtime:
+  python_version: '3.12'
+  api_prefix: /api/v1
+  timezone: UTC
+  log_format: json
+  health_path: /healthz
+  ready_path: /readyz
+  log_level: WARN
+  trace_sample_ratio: 0.1
+local_site:
+  bind_host: 127.0.0.1
+  port: 20010
+  port_scan_limit: 20
+  port_registry:
+    gateway: 20000
+    identity: 20001
+    integration: 20002
+    local_site: 20010
+    mes: 20012
+    domain_m1: 21001
+    domain_m2: 21002
+    domain_m3: 21003
+    domain_m4: 21004
+    domain_m5: 21005
+    domain_m6: 21006
+    domain_m7: 21007
+    domain_m8: 21008
+    domain_m9: 21009
+    domain_m10: 21010
+    domain_m11: 21011
+    domain_m12: 21012
+    subsystem_local_from: 22001
+    subsystem_local_to: 22180
+    subsystem_reserved_from: 22181
+    subsystem_reserved_to: 22999
+    loki: 30000
+    tempo: 30001
+    prometheus: 30002
+    grafana: 30003
+    postgresql: 40001
+    redis: 40002
+    rabbitmq: 40003
+    mqtt: 40004
+    object_storage: 40005
+  note: v2.1 起全集群所有子程序/服务统一使用五位数端口（10000-65535）：20000-20012 平台核心与本地网站、21001-21012
+    12 业务域模块化服务组、22001-22180 为 180 个子系统一对一分配（22181-22999 预留）、30000-30003 可观测性栈、40001-40005
+    基础设施。本配置为端口单一事实源，命令行 --port 或环境变量 MFG_SITE_PORT 仅限本机临时覆盖。
+http:
+  request_timeout_ms: 30000
+  idempotency_window_hours: 24
+  max_page_size: 200
+  default_page_size: 20
+  rate_limit_per_contract_rps: 60
+  rate_limit_burst_rps: 120
+integration:
+  contract_id_header: X-Contract-Id
+  contract_version_header: X-Contract-Version
+  request_id_header: X-Request-Id
+  trace_header: traceparent
+  event_format: CloudEvents/1.0
+  outbox_poll_interval_ms: 500
+  retry_backoff_seconds:
+  - 1
+  - 5
+  - 30
+  - 300
+  - 1800
+  max_retries: 5
+  max_payload_bytes: 1048576
+  event_bus: <PROD_EVENT_BUS_SECRET_REF>
+storage:
+  logical_datasources:
+    oltp_main: <OLTP_MAIN_SECRET_REF>
+    ts_measure: <TS_MEASURE_SECRET_REF>
+    cache_idem: <CACHE_IDEM_SECRET_REF>
+    event_bus: <EVENT_BUS_SECRET_REF>
+    obj_archive: <OBJ_ARCHIVE_SECRET_REF>
+  audit_append_only: true
+  db_pool_size: 20
+  timeseries_hot_days: 90
+  timeseries_compress_days: 90
+  timeseries_retention_days: 1095
+security:
+  authn_mode: OIDC_JWT_RS256
+  service_identity_mode: mTLS
+  authorization_model: RBAC_ABAC
+  default_effect: DENY
+  audit_always_on: true
+  secret_rotation_days: 180
+  tls_min_version: '1.3'
+  oidc_issuer: <PROD_IDP_ISSUER_URL>
+observability:
+  telemetry_standard: OpenTelemetry
+  default_trace_sample_ratio: 0.1
+  error_trace_sample_ratio: 1.0
+  log_masking: mandatory
+  slo_reference:
+    P0:
+      availability: 0.999
+      p95_ms: 300
+      rto_hours: 2
+      rpo_minutes: 15
+    P1:
+      availability: 0.995
+      p95_ms: 500
+      rto_hours: 8
+      rpo_minutes: 60
+    P2:
+      availability: 0.99
+      p95_ms: 800
+      rto_hours: 24
+      rpo_minutes: 1440
+  log_level: WARN
+  metrics_enabled: true
+environments:
+  dev:
+    log_level: DEBUG
+    trace_sample_ratio: 1.0
+    data: 造数/脱敏样例
+    deploy: Compose
+  test:
+    log_level: INFO
+    trace_sample_ratio: 1.0
+    data: 脱敏契约样例
+    deploy: Compose
+  staging:
+    log_level: INFO
+    trace_sample_ratio: 0.5
+    data: 同构脱敏快照
+    deploy: Kubernetes
+  prod:
+    log_level: WARN
+    trace_sample_ratio: 0.1
+    data: 真实业务数据
+    deploy: Kubernetes

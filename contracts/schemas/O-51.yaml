@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-51
+name: 生产订单
+en: Production Order
+kind: 事务
+owner_system: M2-01
+owner_name: 企业资源计划
+definition: ERP 下达给工厂的制造指令：要生产什么、多少、按哪份 BOM 与工艺路线、计划开工/完工日期、状态与结算。
+fields:
+- 生产订单号
+- 物料
+- 数量
+- BOM 版本
+- 工艺路线版本
+- 计划开工
+- 计划完工
+- 实际开工
+- 实际完工
+- 状态
+- 成本归集
+- 优先级
+pitfall: 生产订单与 MES 工单不是一对一（手工补单、拆单乱），导致成本与产量对不上；关闭不及时，在制品永远挂在账上。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

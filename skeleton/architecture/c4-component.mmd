@@ -1,0 +1,55 @@
+flowchart TB
+  %% C4 Component: 单个域服务内部组件分层（services/<ID>/src）
+  subgraph API["api/ 接口层"]
+    R1["路由与版本前缀 /v1"]
+    R2["Pydantic 请求/响应模型"]
+    R3["错误码映射与追踪头注入"]
+  end
+
+  subgraph APP["application/ 应用层"]
+    A1["用例编排与事务边界"]
+    A2["鉴权/权限检查与审计事件"]
+    A3["Outbox 写入与幂等校验"]
+  end
+
+  subgraph DOM["domain/ 领域层（纯 Python）"]
+    D1["实体 · 值对象 · 聚合"]
+    D2["状态机与业务不变量\n工单/批次/检验/设备"]
+    D3["领域事件定义"]
+  end
+
+  subgraph INFRA["infrastructure/ 基础设施层"]
+    I1["SQLAlchemy 仓储与 Alembic 迁移"]
+    I2["RabbitMQ/MQTT 适配器"]
+    I3["外部系统客户端 · S3 对象存储"]
+  end
+
+  subgraph CROSS["contracts/ + shared/ 横向契约与能力"]
+    C1["IF-NNNN 接口与 CloudEvents 契约模型"]
+    C2["配置加载 · 日志 · OTel 追踪"]
+    C3["错误目录 · 重试退避 · 敏感脱敏"]
+  end
+
+  R1 --> R2 --> R3
+  R3 --> A1
+  A1 --> A2
+  A1 --> A3
+  A1 --> D1
+  A1 --> D2
+  D2 --> D3
+  A3 --> I1
+  A3 --> I2
+  D1 -.->|"仓储接口（依赖倒置）"| I1
+  I1 -.->|"实现"| D1
+  I2 --> C1
+  R2 -.-> C1
+  A2 -.-> C2
+  A3 -.-> C3
+  I3 -.-> C3
+
+  classDef lay fill:#e8f1fb,stroke:#2b5d9e,color:#102a43
+  classDef pure fill:#eaf7f0,stroke:#2c8a5a,color:#123d28
+  classDef cross fill:#fff4e0,stroke:#c47c1a,color:#4a2f06
+  class API,APP,INFRA lay
+  class DOM pure
+  class CROSS cross

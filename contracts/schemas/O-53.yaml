@@ -1,0 +1,31 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-53
+name: 服务工单
+en: Service Work Order
+kind: 事务
+owner_system: M11-05
+owner_name: 售后服务与维修工单
+definition: 客户报修后派给售后工程师的现场服务任务：故障描述、响应、到场、处理措施、备件使用、客户签字。
+fields:
+- 服务单号
+- 客户
+- 设备序列号
+- 故障现象
+- 报修时间
+- 响应用时
+- 工程师
+- 到场时间
+- 处理措施
+- 备件
+- 费用
+- 客户签字
+- 状态
+pitfall: 服务记录写纸质工单，回来不录入系统，产品的现场故障率/MTBF 永远算不准，也没法反哺研发改进。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

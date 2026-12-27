@@ -1,0 +1,25 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-101
+name: 质量门
+en: Quality Gate
+kind: 配置 / 质量
+owner_system: M5-13
+owner_name: 质量门与放行管理
+definition: 在研发/生产阶段关卡设定的质量放行检查点：门禁条件（交付物、检项、整改关闭率）与放行决策（Go/No-Go）。
+fields:
+- 门编号
+- 适用阶段或工序
+- 检查项与交付物清单
+- 准出条件(阈值)
+- 评审人与决策角色
+- 放行结果与时间
+- 例外批准记录
+pitfall: 质量门开了但不卡，条件不满足照样放行；放行靠会议微信群拍板，没有证据留痕；例外放行无审批，事后无法追责。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

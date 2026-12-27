@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-115
+name: 费用申请单
+en: Expense Request
+kind: 事务 / 财务
+owner_system: M10-05
+owner_name: 费用报销与费控
+definition: 员工或部门事前申请费用支出（差旅、招待、采购、会议）并进行审批与预算占用的单据。
+fields:
+- 申请单号
+- 申请人
+- 部门
+- 费用类型
+- 事由
+- 金额
+- 预算科目
+- 预算占用
+- 审批流
+- 支付状态
+- 关联报销单
+pitfall: 事前不申请、事后补报销；预算占用与实际报销不联动，超预算控制形同虚设。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

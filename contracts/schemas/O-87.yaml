@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-87
+name: 运费结算单
+en: Freight Settlement
+kind: 事务 / 财务
+owner_system: M4-09
+owner_name: 运输管理系统
+definition: 按周期与承运商对账结算运费的依据：运单明细、计费重量/体积、协议价格、附加费、差异调整与开票付款状态。
+fields:
+- 结算单号
+- 承运商
+- 结算周期
+- 关联运单
+- 计费重量与体积
+- 协议价与计费金额
+- 附加费
+- 调整金额
+- 差异说明
+- 确认状态
+- 开票与付款状态
+pitfall: 运费靠线下 Excel 对账，漏单错价多付；运单与订单不关联，运费无法归集到订单/产品成本；对账周期拖到季度。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

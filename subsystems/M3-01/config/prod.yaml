@@ -1,0 +1,20 @@
+# 环境层：prod（生产运行基线；所有真实资源保持占位）
+extends: config/base.yaml
+meta:
+  environment: prod
+  purpose: "L3 制造运营层生产运行，OT/DMZ/IT 分区部署"
+  data_policy: "零真实凭据入库；生产参数经配置中心注入"
+runtime:
+  bind_host: "<PROD_BIND_HOST>"
+  port: 22079
+  log_level: WARNING
+  trace_sample_ratio: 0.05
+  dev_token_enabled: false
+security:
+  authn_mode: OIDC_JWT_RS256
+  tls_required: true
+  jwt_public_key_ref: "<PROD_OIDC_JWKS_URL_SECRET_REF>"
+data:
+  storage_mode: "postgresql"
+  db_dsn_ref: "<PROD_DB_DSN_SECRET_REF>"
+  backup_policy: "每日全量 + WAL 归档，RTO/RPO 待 SRE 签字"

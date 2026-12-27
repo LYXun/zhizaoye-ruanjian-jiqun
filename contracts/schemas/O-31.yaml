@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-31
+name: 报工记录
+en: Production / Operation Confirmation
+kind: 事务
+owner_system: M3-05
+owner_name: 报工与工时管理
+definition: 记录某工单某工序实际完成多少件、用了多少工时、谁做的、报废多少的现场凭证，是 MES 数据的核心来源。
+fields:
+- 报工号
+- 工单工序
+- 操作工
+- 设备
+- 开始时间
+- 结束时间
+- 合格数量
+- 不合格数量
+- 报废数量
+- 停机原因
+- 班次
+pitfall: 下班后统一"补报"，时间戳全是班次结束时刻；报工数量按"大概"填，导致在制品、工时、OEE 全失真。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,27 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-80
+name: 故障代码
+en: Failure Code
+kind: 配置 / 主数据
+owner_system: M6-02
+owner_name: 设备维护管理
+definition: 设备故障/停机的标准分类编码（如"机械-传动-皮带断裂"），用于报修单、MDC 停机原因、FMEA 与维修知识库的统一归类。
+fields:
+- 故障代码
+- 故障名称
+- 大类
+- 中类
+- 适用设备类型
+- 是否计划停机
+- 对 OEE 的影响归类
+- 建议处置
+- 是否停线
+pitfall: 停机原因随手写"故障"，六成记录无分析价值；故障代码与设备类别不匹配，无法比较同类设备 MTBF；报修与 MDC 停机原因两套码。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

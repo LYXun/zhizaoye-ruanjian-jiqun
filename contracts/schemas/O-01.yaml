@@ -1,0 +1,33 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-01
+name: 设备台账
+en: Equipment Master / Asset Register
+kind: 主数据
+owner_system: M6-01
+owner_name: 企业资产管理
+definition: 企业所有设备的唯一档案：编码、名称、型号、制造商、序列号、所属产线/工序、安装日期、保修期、状态、技术参数。
+fields:
+- 设备编码
+- 名称
+- 型号
+- 制造厂
+- 出厂编号
+- 安装位置
+- 功能位置
+- 所属产线
+- 设备类别(关键
+- 一般)
+- 启用日期
+- 保修到期
+- 原值
+- 状态
+- PLC型号
+pitfall: 设备编码与财务资产卡片的编码两套体系；同一台设备在 EAM、MES、MDC、SCADA 里各叫各的名字，数据无法关联做 OEE。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

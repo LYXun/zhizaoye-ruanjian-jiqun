@@ -1,0 +1,27 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-88
+name: 在途事件
+en: In-transit Event
+kind: 事件 / 物流
+owner_system: M4-11
+owner_name: 物流可视化与在途追踪
+definition: 货物在运输过程中发生的异常事件：延误、偏航、超温、破损、丢失、签收差异，以及通知与处置记录。
+fields:
+- 事件ID
+- 关联运单
+- 事件类型
+- 发生时间与地点
+- 影响程度
+- 通知客户状态
+- 处置措施
+- 责任方
+- 关闭时间
+pitfall: 在途异常靠司机电话通知，客户比系统先知道；没有温控记录，冷链/危化品出问题无法举证；事件不闭环考核承运商。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

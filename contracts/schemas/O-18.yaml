@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-18
+name: 报警记录
+en: Alarm Record
+kind: 事件
+owner_system: M7-01
+owner_name: 监控与数据采集系统
+definition: 设备或系统产生的报警事件：报警点、级别、触发值、发生时间、确认与消除时间、处理人。
+fields:
+- 报警编号
+- 来源设备
+- 系统
+- 报警点
+- 报警级别
+- 报警文本
+- 触发时间
+- 恢复时间
+- 确认人
+- 确认时间
+- 处理结果
+pitfall: 报警"泛滥"：级别不分、同一原因刷屏几百条，操作工直接忽略；报警记录不统计分析，无法做报警优化。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

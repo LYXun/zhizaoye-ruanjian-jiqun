@@ -1,0 +1,468 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+openapi: 3.1.0
+info:
+  title: 制造业软件集群 · 统一网关 API（参考契约种子）
+  version: 1.0.0
+  summary: 180 系统 / 805 依赖边 / 125 主数据对象 / 79 KPI 的机制层契约
+  description: >
+    本契约定义 REST 机制层与核心资源；具体 805 条 IF-NNNN 字段映射在各系统 03 接口集成文档中落定。
+    所有示例值均为占位，不含真实业务或凭据。
+servers:
+  - url: https://<CLUSTER_GATEWAY_HOST>/api
+    description: 环境由 config/*.yaml 注入
+security:
+  - OidcJwt: []
+  - ServiceMTLS: []
+
+tags:
+  - name: catalog
+    description: 系统目录与契约登记
+  - name: master-data
+    description: 主数据对象版本
+  - name: operations
+    description: 工单 / 批次 / 检验
+  - name: kpi
+    description: 指标口径与事实
+  - name: integration
+    description: 事件入口与对账
+  - name: health
+    description: 探针
+
+paths:
+  /v1/systems:
+    get:
+      tags: [catalog]
+      operationId: listSystems
+      summary: 查询系统目录
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - name: category
+          in: query
+          schema: { type: string, pattern: '^M(1[0-2]|[1-9])$' }
+        - name: layer
+          in: query
+          schema: { type: string }
+        - name: priority
+          in: query
+          schema: { type: string, enum: [P0, P1, P2] }
+      responses:
+        '200':
+          description: 系统列表
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/PagedSystems' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /v1/systems/{systemId}:
+    get:
+      tags: [catalog]
+      operationId: getSystem
+      parameters:
+        - name: systemId
+          in: path
+          required: true
+          schema: { type: string, pattern: '^M(1[0-2]|[1-9])-\d{2}$' }
+      responses:
+        '200':
+          description: 系统详情
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/SystemDTO' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/contracts:
+    get:
+      tags: [catalog]
+      operationId: listContracts
+      summary: 查询 IF-NNNN 接口契约登记（805 条）
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - name: from_system
+          in: query
+          schema: { type: string }
+        - name: to_system
+          in: query
+          schema: { type: string }
+        - name: status
+          in: query
+          schema: { type: string, enum: [DRAFT, REVIEWED, ACTIVE, DEPRECATED] }
+      responses:
+        '200':
+          description: 契约登记列表
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Envelope' }
+  /v1/contracts/{contractId}:
+    put:
+      tags: [catalog]
+      operationId: upsertContract
+      summary: 登记或更新契约字段映射（须评审签字后激活）
+      parameters:
+        - name: contractId
+          in: path
+          required: true
+          schema: { type: string, pattern: '^IF-\d{4}$' }
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/ContractVersion'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContractUpsert' }
+      responses:
+        '200': { description: 更新成功 }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /v1/master-data/{objectName}:
+    get:
+      tags: [master-data]
+      operationId: getMasterRecords
+      summary: 按对象名查询主数据版本（125 个对象）
+      parameters:
+        - name: objectName
+          in: path
+          required: true
+          schema: { type: string }
+        - name: business_key
+          in: query
+          schema: { type: string }
+        - name: as_of
+          in: query
+          description: 按生效时点查询历史版本
+          schema: { type: string, format: date-time }
+      responses:
+        '200': { description: 主数据记录列表 }
+    post:
+      tags: [master-data]
+      operationId: createMasterRecord
+      summary: 仅允许该对象的唯一主责系统写入
+      parameters:
+        - name: objectName
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/ContractId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MasterRecordUpsert' }
+      responses:
+        '201': { description: 创建成功 }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /v1/work-orders:
+    post:
+      tags: [operations]
+      operationId: createWorkOrder
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/ContractId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WorkOrderCreate' }
+      responses:
+        '201': { description: 工单已创建 }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /v1/work-orders/{workOrderNo}:
+    get:
+      tags: [operations]
+      operationId: getWorkOrder
+      parameters:
+        - name: workOrderNo
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: 工单详情与状态机当前态 }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [operations]
+      operationId: patchWorkOrder
+      parameters:
+        - name: workOrderNo
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string }
+                produced_qty: { type: number }
+                version: { type: integer }
+      responses:
+        '200': { description: 状态已流转 }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /v1/batches/{batchNo}/trace:
+    get:
+      tags: [operations]
+      operationId: getBatchTrace
+      summary: 按批次查询人/机/料/法/环/测全链追溯
+      parameters:
+        - name: batchNo
+          in: path
+          required: true
+          schema: { type: string }
+        - name: aspect
+          in: query
+          schema: { type: string, enum: [MAN, MACHINE, MATERIAL, METHOD, ENVIRONMENT, MEASURE] }
+      responses:
+        '200': { description: 批次追溯链 }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/quality-inspections:
+    post:
+      tags: [operations]
+      operationId: createInspection
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/ContractId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [inspection_no, batch_no, result]
+              properties:
+                inspection_no: { type: string }
+                batch_no: { type: string }
+                plan_code: { type: string }
+                result: { type: string, enum: [PASS, FAIL, REWORK, SCRAP, PENDING] }
+                defect_code: { type: string }
+      responses:
+        '201': { description: 检验记录已创建 }
+
+  /v1/kpis/{kpiCode}:
+    get:
+      tags: [kpi]
+      operationId: getKpi
+      summary: 查询 79 KPI 统一口径与事实
+      parameters:
+        - name: kpiCode
+          in: path
+          required: true
+          schema: { type: string }
+        - name: plant_code
+          in: query
+          schema: { type: string }
+        - name: period_start
+          in: query
+          schema: { type: string, format: date-time }
+        - name: period_end
+          in: query
+          schema: { type: string, format: date-time }
+      responses:
+        '200': { description: 指标定义与事实值 }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/events:
+    post:
+      tags: [integration]
+      operationId: ingestEvent
+      summary: CloudEvents 1.0 事件入口（写入 Inbox 幂等表）
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/ContractId'
+      requestBody:
+        required: true
+        content:
+          application/cloudevents+json:
+            schema: { $ref: '#/components/schemas/CloudEvent' }
+          application/json:
+            schema: { $ref: '#/components/schemas/CloudEvent' }
+      responses:
+        '202': { description: 已接收并进入幂等处理队列 }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /v1/reconciliations:
+    get:
+      tags: [integration]
+      operationId: listReconciliations
+      parameters:
+        - name: contract_id
+          in: query
+          schema: { type: string, pattern: '^IF-\d{4}$' }
+        - $ref: '#/components/parameters/Page'
+      responses:
+        '200': { description: 对账结果与差异明细 }
+
+  /healthz:
+    get:
+      tags: [health]
+      operationId: liveness
+      security: []
+      responses:
+        '200': { description: alive }
+  /readyz:
+    get:
+      tags: [health]
+      operationId: readiness
+      security: []
+      responses:
+        '200': { description: ready }
+        '503': { description: 依赖未就绪 }
+
+components:
+  securitySchemes:
+    OidcJwt:
+      type: openIdConnect
+      openIdConnectUrl: https://<IDP_ISSUER_HOST>/.well-known/openid-configuration
+    ServiceMTLS:
+      type: mutualTLS
+
+  parameters:
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 1, default: 1 }
+    PageSize:
+      name: page_size
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 200, default: 20 }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 8, maxLength: 128 }
+    ContractId:
+      name: X-Contract-Id
+      in: header
+      required: true
+      schema: { type: string, pattern: '^IF-\d{4}$' }
+    ContractVersion:
+      name: X-Contract-Version
+      in: header
+      required: true
+      schema: { type: string, default: '1.0.0' }
+
+  schemas:
+    Envelope:
+      type: object
+      required: [code, message, meta]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        data: { description: 资源载荷 }
+        meta:
+          type: object
+          properties:
+            trace_id: { type: string }
+            request_id: { type: string }
+            contract_id: { type: string }
+            timestamp: { type: string, format: date-time }
+    ErrorEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/Envelope'
+        - type: object
+          properties:
+            code: { type: string, enum: [VALIDATION_ERROR, UNAUTHENTICATED, FORBIDDEN, NOT_FOUND,
+                    IDEMPOTENCY_CONFLICT, VERSION_CONFLICT, DUPLICATE_BUSINESS_KEY,
+                    CONTRACT_VERSION_UNSUPPORTED, RATE_LIMITED, INTERNAL_ERROR, DEPENDENCY_UNAVAILABLE] }
+            details: { type: array, items: { type: object } }
+    SystemDTO:
+      type: object
+      required: [system_id, name, category_code, layer_code, priority]
+      properties:
+        system_id: { type: string }
+        name: { type: string }
+        abbr: { type: string }
+        category_code: { type: string }
+        layer_code: { type: string }
+        priority: { type: string, enum: [P0, P1, P2] }
+        upstream: { type: array, items: { type: string } }
+        downstream: { type: array, items: { type: string } }
+    PagedSystems:
+      type: object
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/SystemDTO' } }
+        total: { type: integer }
+        page: { type: integer }
+        page_size: { type: integer }
+        has_next: { type: boolean }
+    ContractUpsert:
+      type: object
+      required: [from_system, to_system, mode, checklist]
+      properties:
+        from_system: { type: string }
+        to_system: { type: string }
+        mode: { type: string, enum: [REST, EVENT, FILE, MQTT, BATCH] }
+        field_mapping: { type: object }
+        checklist: { type: object }
+    MasterRecordUpsert:
+      type: object
+      required: [business_key, owner_system, payload, effective_from]
+      properties:
+        business_key: { type: string }
+        owner_system: { type: string }
+        plant_code: { type: string }
+        payload: { type: object }
+        effective_from: { type: string, format: date-time }
+    WorkOrderCreate:
+      type: object
+      required: [work_order_no, product_code, planned_qty]
+      properties:
+        work_order_no: { type: string }
+        plant_code: { type: string }
+        line_code: { type: string }
+        product_code: { type: string }
+        planned_qty: { type: number }
+        planned_start: { type: string, format: date-time }
+        planned_end: { type: string, format: date-time }
+    CloudEvent:
+      type: object
+      required: [specversion, id, source, type, time, data]
+      properties:
+        specversion: { type: string, const: '1.0' }
+        id: { type: string }
+        source: { type: string, format: uri-reference }
+        type: { type: string }
+        subject: { type: string }
+        time: { type: string, format: date-time }
+        datacontenttype: { type: string }
+        traceparent: { type: string }
+        data: { type: object }
+
+  responses:
+    BadRequest:
+      description: 请求校验失败
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Forbidden:
+      description: 权限或主责不足
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    NotFound:
+      description: 资源不存在
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Conflict:
+      description: 幂等/版本/业务键冲突
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }

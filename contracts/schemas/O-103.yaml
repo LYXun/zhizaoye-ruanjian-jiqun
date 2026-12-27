@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-103
+name: 点检项
+en: Inspection Item
+kind: 配置 / 设备
+owner_system: M6-03
+owner_name: TPM点检与自主保养
+definition: TPM 日常/定期点检标准中的每个检查项目：部位、方法（目视/听音/测温）、标准值、判定、异常上报规则与周期。
+fields:
+- 点检项ID
+- 适用设备类型
+- 点检部位
+- 点检方法
+- 检查标准与量程
+- 判定准则
+- 点检周期(班
+- 日
+- 周)
+- 责任人
+- 关联备件与润滑
+pitfall: 点检表纸质打钩，异常项不上报；点检标准与实际不符，操作工凭感觉；点检数据不积累，无法做预防性维护。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

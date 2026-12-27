@@ -1,0 +1,27 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-73
+name: 试验报告
+en: Test Report
+kind: 文档 / 研发验证
+owner_system: M1-13
+owner_name: 试验验证与试验数据管理
+definition: 试验任务完成后的正式结果文件：样品信息、条件、过程数据、结论、偏差分析，是 APQP/PPAP 与客户认可的必要提交物。
+fields:
+- 报告编号
+- 关联试验任务
+- 样品与设计版本
+- 试验条件
+- 数据与曲线
+- 结论
+- 偏差与风险评估
+- 编写与批准人
+- 附件
+pitfall: 报告 Word 写了就存档，数据不回流到设计知识与 FMEA；同一试验重复做，因为找不到上次报告；客户审核要原始数据，只给结论页。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

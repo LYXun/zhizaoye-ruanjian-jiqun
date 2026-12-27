@@ -1,0 +1,184 @@
+{
+  "checked_at": "2026-12-27T16:48:29.573280+00:00",
+  "base": "http://127.0.0.1:23079",
+  "total": 35,
+  "passed": 35,
+  "failed": 0,
+  "results": [
+    {
+      "name": "01 存活探针",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "02 就绪探针与迁移/审计链",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "03 错误口令拒绝",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "04 管理员登录签发令牌",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "04b 验收前自动复位",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "05 只读角色登录",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "06 默认 DENY（无令牌）",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "07 RBAC 默认 DENY（viewer 写操作）",
+      "status": "PASS",
+      "detail": "403/AUTH_FORBIDDEN"
+    },
+    {
+      "name": "08 契约头缺失与不匹配拒绝",
+      "status": "PASS",
+      "detail": "400/CONTRACT_HEADER_REQUIRED · 400/CONTRACT_MISMATCH"
+    },
+    {
+      "name": "09 幂等键长度校验",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "10 只读 API 全量可用",
+      "status": "PASS",
+      "detail": "23 项 · 异常=[]"
+    },
+    {
+      "name": "11 幂等重放与指纹冲突",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "12 乐观锁版本冲突检测",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "13 BOM 齐套防错 + 齐套后工单下发",
+      "status": "PASS",
+      "detail": "未齐套=BOM_SHORTAGE 齐套后=200"
+    },
+    {
+      "name": "14 非法状态跃迁阻断",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "15 派工创建（FAI 关键工序）",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "16 FAI 未通过阻断批量报工",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "17 FAI 首件检验 PASS",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "18 参数越限写入并触发安灯",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "19 参数越限阻断报工",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "20 参数恢复合规范围",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "21 前道未完工禁止跳序报工",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "22 质量锁定阻断报工",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "23 正向报工联动 WIP/EPCIS/EBR/序列号",
+      "status": "PASS",
+      "detail": "http=200 code=OK batch=FG-0004"
+    },
+    {
+      "name": "24 BOM 批次领发料与库存事务",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "25 特性超差自动建 NCR/质量锁/安灯",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "26 NCR/MRB 8D 处置闭环",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "27 质量锁定电子签名放行",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "28 MESA-11 11/11 与 ALCOA+ 9/9",
+      "status": "PASS",
+      "detail": "审计条目=87"
+    },
+    {
+      "name": "29 ISO 22400 OEE 三因子",
+      "status": "PASS",
+      "detail": "OEE=0.9368 A=0.9661 P=1.0000 Q=0.9697"
+    },
+    {
+      "name": "30 正反向谱系与电子批记录",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "31 24h 召回影响报告",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "32 审计日志 append-only 防篡改触发器",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "33 演示库一键复位",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "34 复位后审计链完整",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

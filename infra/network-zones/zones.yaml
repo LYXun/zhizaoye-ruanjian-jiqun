@@ -1,0 +1,32 @@
+# 网络分区基线（占位地址，真实网段由企业网络团队签字后注入；Q-08）
+# 红线：OT 与 IT 禁止直通；跨域仅经 DMZ 集成底座与白名单。
+version: "1.0"
+zones:
+  - id: OT
+    name: 现场与设备层（L0/L1/L2）
+    systems: ["PLC", "SCADA", "DCS", "边缘网关", "MDC"]
+    ingress: "仅允许经 OT 边界代理下发的已签名指令"
+    egress: "单向采集至 DMZ 消息代理"
+    addressing: "<OT_SUBNET_SECRET_REF>"
+  - id: DMZ
+    name: 隔离交换区
+    systems: ["integration-core", "api-gateway", "MQTT 边缘汇聚"]
+    ingress: "OT 单向采集 + IT 已鉴权调用"
+    egress: "受控转发至 IT 应用域"
+    addressing: "<DMZ_SUBNET_SECRET_REF>"
+  - id: IT-APP
+    name: 制造运营与经营应用（L3/L4/L5）
+    systems: ["MES", "WMS", "QMS", "EAM", "APS", "ERP", "PLM", "BI"]
+    ingress: "经 api-gateway（OIDC/JWT + mTLS）"
+    egress: "仅访问本域数据与 DMZ 集成底座"
+    addressing: "<IT_APP_SUBNET_SECRET_REF>"
+  - id: IT-DATA
+    name: 数据与运维管理域
+    systems: ["PostgreSQL/TimescaleDB", "Redis", "RabbitMQ", "对象存储", "可观测性栈"]
+    ingress: "仅 IT-APP / DMZ 服务账号白名单"
+    egress: "备份至隔离存储；禁止外网直出"
+    addressing: "<IT_DATA_SUBNET_SECRET_REF>"
+rules:
+  - "默认拒绝跨区；白名单按 (源区, 目标区, 协议, 端口, 服务身份) 五元组登记"
+  - "审计所有跨区流量与策略变更（sec.sec_audit_event）"
+  - "禁止在代码中硬编码任何地址；统一由配置层与密钥服务注入"

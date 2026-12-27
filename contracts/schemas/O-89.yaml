@@ -1,0 +1,31 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-89
+name: 应急事件
+en: Emergency Event
+kind: 事件 / 安全
+owner_system: M9-08
+owner_name: 消防与应急指挥
+definition: 火灾、泄漏、人员伤害、自然灾害、停电等突发事件从上报到关闭的全过程记录：事件分级、响应、处置、损失与调查。
+fields:
+- 事件ID
+- 事件类型与等级
+- 发生时间地点
+- 发现方式
+- 上报与响应时间
+- 处置措施
+- 涉及人员
+- 设备
+- 环境
+- 损失
+- 原因分析
+- 整改项
+- 关闭状态
+pitfall: 应急预案只演练不记录；事件上报怕担责而瞒报；没有响应时间统计，演练和改进没有依据。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

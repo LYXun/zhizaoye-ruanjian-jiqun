@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-83
+name: 排污监测记录
+en: Emission Monitoring Record
+kind: 事件 / 合规
+owner_system: M9-09
+owner_name: 环保在线监测
+definition: 废水、废气（VOCs、颗粒物、SO2、NOx）、噪声、固废的在线与手工监测数据，以及超标报警与处置记录，用于环保合规与行政处罚举证。
+fields:
+- 监测点
+- 污染物因子
+- 监测方式(在线
+- 手工)
+- 实测浓度
+- 折算浓度
+- 标准限值
+- 排放量
+- 超标标识
+- 时间
+- 超标处置记录
+- 上传环保平台状态
+pitfall: 只登录不上传，环保平台显示缺失；超标报警只提醒不闭环，没人记录原因与整改；在线设备故障期间没有补录手工数据。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

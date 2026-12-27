@@ -1,0 +1,18 @@
+# 环境层：dev（本地联调 / 离线模板演示）
+extends: config/base.yaml
+meta:
+  environment: dev
+  purpose: "本机 127.0.0.1:22079 独立实例 + 20010 同源挂载"
+  data_policy: "合成占位数据，禁止真实客户与生产凭据"
+runtime:
+  bind_host: 127.0.0.1
+  port: 22079
+  log_level: DEBUG
+  trace_sample_ratio: 1.0
+  dev_token_enabled: true
+security:
+  authn_mode: OIDC_JWT_DEV_PLACEHOLDER
+  tls_required: false
+data:
+  storage_mode: "memory-skeleton"
+  db_dsn_ref: "<DEV_DB_DSN_SECRET_REF>"

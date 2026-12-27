@@ -1,0 +1,27 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-90
+name: 安全事件记录
+en: Security Incident Record
+kind: 事件 / 安全
+owner_system: M9-01
+owner_name: 工业网络安全与工控防火墙
+definition: 网络安全/工控安全事件的登记与处置：事件类型（病毒、异常登录、非法外联、勒索）、影响资产、时间线、处置与复盘。
+fields:
+- 事件ID
+- 事件类型与级别
+- 发现时间与发现源
+- 影响资产与业务
+- 攻击路径与指标(IOC)
+- 响应动作与时间线
+- 处置结果
+- 根因与整改项
+- 关闭状态
+pitfall: 日志很多但没人看，出事后才回溯；事件只处理不沉淀为检测规则；OT 侧事件不通报 IT，同类问题反复发生。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

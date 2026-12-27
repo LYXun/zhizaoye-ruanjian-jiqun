@@ -1,0 +1,28 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-60
+name: 视频事件
+en: Video Event
+kind: 事件 / 安防
+owner_system: M9-06
+owner_name: 视频监控与智能安防
+definition: 摄像头结合 AI 识别出的异常事件（未戴安全帽、闯入危险区、烟火、人员离岗、明火），含截图、位置、时间、处置状态。
+fields:
+- 事件ID
+- 设备(摄像头)
+- 位置
+- 事件类型
+- 发生时间
+- 置信度
+- 截图或短视频
+- 告警接收人
+- 处置结果与耗时
+- 误报标记
+pitfall: 告警泛滥没人看，最后全部忽略；只录不联自动处置，蒸压釜/危险区闯入仍靠人盯屏幕；误报不回流优化模型，准确率一直上不去。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

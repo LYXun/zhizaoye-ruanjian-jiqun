@@ -1,0 +1,26 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-41
+name: 成本中心
+en: Cost Center
+kind: 主数据
+owner_system: M10-01
+owner_name: 财务共享与总账
+definition: 成本归集与考核的组织单元（车间、产线、部门），所有费用与制造费用分摊都通过它。
+fields:
+- 成本中心编码
+- 名称
+- 上级
+- 负责人
+- 所属公司
+- 费用类型
+- 分摊规则
+- 有效日期
+pitfall: 车间调整后成本中心没同步，月底分摊跑到已经停用的旧中心；直接人工与制造费用分摊规则多年不更新。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

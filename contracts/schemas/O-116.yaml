@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-116
+name: 样件记录
+en: Sample Record
+kind: 事务 / 研发试制
+owner_system: M1-11
+owner_name: 产品质量先期策划与新品导入
+definition: APQP 各阶段（原型/试制/OTS/PPAP）制作的样件及其验证记录：版本、数量、材料批次、加工方式、检测结果、去向与用途。
+fields:
+- 样件号
+- 阶段
+- 关联产品与设计版本
+- 材料批次
+- 加工设备与工艺参数
+- 数量
+- 检测项与结果
+- 去向(客户
+- 试验
+- 留样)
+- 制作与检测人
+pitfall: 样件靠贴纸条标识，版本混乱发错客户；试制记录不归档，量产爬坡时找不到当时参数；客户要 PPAP 样件，发现没有留样。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

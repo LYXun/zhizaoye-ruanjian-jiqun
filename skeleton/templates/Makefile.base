@@ -1,0 +1,46 @@
+# 集群统一命令入口（ADR-0002 / 20 节）
+# 用法：复制为工程根目录 Makefile，按服务实际路径调整 APP_DIR。
+APP_DIR ?= services/M3-01
+PY ?= python3.12
+
+.PHONY: help bootstrap check lint fmt test contract audit build run clean
+
+help:
+	@echo 'bootstrap 初始化环境与依赖 | check 全量门禁 | lint 静态检查 | fmt 格式化'
+	@echo 'test 单元与集成测试 | contract 契约测试 | audit 敏感与依赖扫描 | build 构建镜像 | run 本地启动'
+
+bootstrap:
+	$(PY) -m pip install -e "$(APP_DIR)[dev]"
+	pre-commit install
+
+lint:
+	ruff check "$(APP_DIR)/src" "$(APP_DIR)/tests"
+	mypy "$(APP_DIR)/src"
+	node --check app/common.js app/js/*.js
+
+fmt:
+	ruff format "$(APP_DIR)/src" "$(APP_DIR)/tests"
+	ruff check --fix "$(APP_DIR)/src" "$(APP_DIR)/tests"
+
+test:
+	pytest -q "$(APP_DIR)/tests" -m "must or should"
+
+contract:
+	pytest -q tests/contract -m contract
+
+audit:
+	$(PY) scripts/build_all.py
+	pip-audit --strict
+	git grep -nE '(-----BEGIN [A-Z ]*PRIVATE KEY|\b1[3-9][0-9]{9}\b)' -- ':!_scratch' || true
+
+check: lint test contract audit
+
+build:
+	docker build -f "$(APP_DIR)/Dockerfile" -t mfg-local/$(notdir $(APP_DIR)):dev .
+
+run:
+	uvicorn api.main:app --app-dir "$(APP_DIR)/src" --reload --port 8000
+
+clean:
+	find . -type d -name __pycache__ -exec rm -r {} +
+	rm -rf .pytest_cache .mypy_cache .ruff_cache

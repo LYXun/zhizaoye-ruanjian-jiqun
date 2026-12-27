@@ -1,0 +1,32 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-74
+name: 刀具
+en: Cutting Tool
+kind: 主数据 / 资产
+owner_system: M3-16
+owner_name: 刀具寿命管理
+definition: 机加工使用的切削刀具及其参数档案，同一把刀（刀具号）会多次领用与刃磨，需按寿命管理。
+fields:
+- 刀具编码
+- 规格型号
+- 刀具类型
+- 适用机床与工序
+- 寿命(加工件数
+- 时长)
+- 已用寿命
+- 剩余寿命
+- 刃磨次数
+- 状态(在库
+- 在用
+- 刃磨
+- 报废)
+- 供应商
+pitfall: 刀具寿命靠人记在纸上，崩刃后才知已超寿命；刀具参数（转速、进给）各机床不一致；同一刀位换刀不记录，质量问题查不到是哪把刀。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

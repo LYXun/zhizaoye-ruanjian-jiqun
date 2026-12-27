@@ -1,0 +1,17 @@
+# OT/IT 边界策略（ADR-0004 / 19 节）
+version: "1.0"
+posture: "单向数据二极管优先；指令下发须双向鉴权与人工审批"
+collection:
+  protocol: "MQTT over mTLS"
+  direction: "OT -> DMZ"
+  payload_policy: "仅采集白名单测点与事件，禁止携带凭据与个人信息"
+  rate_limit_rps: "<OT_INGEST_RPS_PLACEHOLDER>"
+command_dispatch:
+  direction: "DMZ -> OT"
+  auth: "服务 mTLS + OIDC 身份 + 双人复核"
+  whitelist: ["受控配方下发", "设备启停（需审批单号）"]
+  audit: "全量 append-only 审计，含操作人、审批单、目标设备与时间窗"
+isolation:
+  - "OT 设备不直接访问 IT 数据库与网关管理面"
+  - "边缘网关断网本地缓存，恢复后按时间戳与幂等键补传"
+  - "跨域漏洞与异常流量触发告警并关联 skeleton/templates/runbooks/incident.md"

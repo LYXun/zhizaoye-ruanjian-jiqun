@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30 天学习路线 · 制造业软件集群</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .lhead{display:flex;gap:20px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin-bottom:12px}
+  .lhead .big{font-family:var(--mono);font-size:34px;color:var(--amber2);line-height:1}
+  .lhead .bar{flex:1;min-width:200px}
+  .task{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:3px 0;cursor:pointer;color:var(--txt)}
+  .task input{margin-top:4px;accent-color:var(--amber)}
+  .task.done span{color:var(--dim);text-decoration:line-through}
+  .day .kind{font-size:11px;padding:1px 7px;border-radius:10px;border:1px solid var(--line2);color:var(--muted)}
+  .day .sysrefs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .rolecard{background:linear-gradient(180deg,var(--panel),#0d2342);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+  .rolecard h4{margin:0 0 4px;font-size:15px}
+  .rolecard .concern{font-size:13px;color:#fcd34d;margin:4px 0 8px}
+  .rolecard .advice{font-size:12.5px;color:var(--teal);border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+  .filterdays{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div id="topbar"></div>
+<div class="wrap">
+  <section class="hero">
+    <h1>30 天，从<em>零基础</em>到能跟厂商、IT、老板对话</h1>
+    <p>每天 1 小时左右，每天一个主题、一个小产出。路线按「全景认知 → 核心系统 → 质量/设备/数据 → 安全/智能/行业 → 选型落地」五周推进，每个任务都能直接点进对应系统、图谱或实验室去动手。</p>
+  </section>
+
+  <div class="lab-tabs" id="ltabs">
+    <button class="btn on" data-t="plan">30 天路线</button>
+    <button class="btn" data-t="roles">8 类岗位学习地图</button>
+  </div>
+
+  <section id="pane-plan">
+    <div class="lhead">
+      <div><div class="big" id="pct">0%</div><div class="small dim">总完成度</div></div>
+      <div class="bar"><div class="gauge"><i id="gbar" style="width:0%"></i></div>
+        <div class="small muted" id="ptext">已完成 0 / 30 天 · 勾选任务自动保存到本机浏览器</div></div>
+      <button class="btn sm" id="resetLearn">清空勾选</button>
+    </div>
+    <div class="weekbar" id="weekbar"></div>
+    <div class="filterdays" id="weekfilter"></div>
+    <div class="timeline" id="days"></div>
+  </section>
+
+  <section id="pane-roles" style="display:none">
+    <p class="small muted">同一套系统，不同岗位关心的东西完全不同。挑一个最像你的角色，只学它必须懂的系统和指标，别一上来就背 180 个系统。</p>
+    <div class="grid g2" id="roles" style="margin-top:10px"></div>
+  </section>
+</div>
+<footer class="foot wrap" style="padding-left:0;padding-right:0"><span>制造业软件集群 · 30 天学习路线</span><span>进度保存在本机 localStorage，不上传</span></footer>
+
+<script src="systems-data.js"></script>
+<script src="wiki-data.js"></script>
+<script src="common.js"></script>
+<script src="js/learn.js"></script>
+</body>
+</html>

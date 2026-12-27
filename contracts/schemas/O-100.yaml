@@ -1,0 +1,28 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-100
+name: 报废记录
+en: Scrap Record
+kind: 事务 / 生产
+owner_system: M5-11
+owner_name: 质量成本管理
+definition: 物料、在制或成品被判报废的处置记录：数量、原因代码、责任工序、判定人、审批与财务处理，是质量成本与损耗率的数据来源。
+fields:
+- 报废单号
+- 关联工单与批次
+- 物料与数量
+- 报废原因与缺陷代码
+- 责任工序与设备
+- 判定人与审批
+- 是否可返工
+- 退供应商
+- 金额
+- 财务过账状态
+pitfall: 报废随手扔掉不报，账实不符、损耗率失真；报废原因全写"不良"，无法归因；已报报废仍被返工流出，追溯断裂。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

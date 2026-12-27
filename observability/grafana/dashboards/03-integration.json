@@ -1,0 +1,81 @@
+{
+  "uid": "mfg-03",
+  "title": "制造业软件集群 · 集成与对账",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "timezone": "browser",
+  "tags": [
+    "mfg-cluster",
+    "skeleton"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Outbox 待发布",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "mfg_outbox_pending_count",
+          "legendFormat": "Outbox 待发布"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Inbox 幂等重放",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "mfg_inbox_replay_total",
+          "legendFormat": "Inbox 幂等重放"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "死信数量",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "expr": "mfg_dead_letter_count",
+          "legendFormat": "死信数量"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "对账差异",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "targets": [
+        {
+          "expr": "mfg_reconciliation_diff_count",
+          "legendFormat": "对账差异"
+        }
+      ]
+    }
+  ]
+}

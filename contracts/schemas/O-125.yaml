@@ -1,0 +1,31 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-125
+name: 商机
+en: Sales Opportunity
+kind: 事务 / 营销
+owner_system: M11-01
+owner_name: 客户关系管理
+definition: 销售漏斗中的一条潜在生意：客户、需求、预算、决策链、预计金额与成交概率、阶段与下一步行动。
+fields:
+- 商机编号
+- 客户与联系人
+- 来源(线索
+- 展会
+- 老客)
+- 产品与需求
+- 预计金额与币种
+- 成交概率
+- 阶段
+- 预计成交日期
+- 竞品
+- 负责人
+- 下一步动作
+pitfall: 商机阶段靠销售口头汇报，预测收入不靠谱；只记金额不记竞品与决策链，输单不知道为什么；赢了不回流为新客，输了不沉淀复盘。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

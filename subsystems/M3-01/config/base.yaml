@@ -1,0 +1,42 @@
+# M3-01 模板子系统 · 配置基线（人工维护；复制时替换 system 段）
+# 五位数端口唯一事实源：skeleton/config/base.yaml → config/port-registry.yaml
+meta:
+  template_version: "3.0.0"
+  reference_stack: "ADR-0002..ADR-0009"
+  generated_policy: "改源不改生成物；config/dev|test|staging|prod.yaml 继承本基线"
+system:
+  id: M3-01
+  name: 制造执行系统
+  abbr: MES
+  domain: domain_m3
+  contract_id: IF-0001
+  pm_folder: pm/projects/M3-01-制造执行系统
+  archive: systems/M3-01/README.md
+runtime:
+  python_version: "3.12"
+  bind_host: 127.0.0.1
+  port: 22079
+  api_prefix: /api/m3-01
+  health_path: /healthz
+  ready_path: /readyz
+  log_format: json
+  timezone: UTC
+security:
+  authn_mode: OIDC_JWT_RS256
+  authorization_model: RBAC_ABAC
+  default_effect: DENY
+  idempotency_required: true
+  audit_append_only: true
+  jwt_public_key_ref: "<OIDC_JWKS_URL_SECRET_REF>"
+  db_password_ref: "<M3_01_DB_PASSWORD_SECRET_REF>"
+data:
+  engine: PostgreSQL 16 + TimescaleDB
+  schema: m3
+  ddl: db/ddl.sql
+  seed: db/seed.sql
+  pool_size: 20
+  sensitive_fields: ["operator", "material_batch_owner"]
+observability:
+  telemetry_standard: OpenTelemetry
+  trace_header: traceparent
+  request_id_header: X-Request-Id

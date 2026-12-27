@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-96
+name: 换型记录
+en: Changeover Record
+kind: 事务 / 生产
+owner_system: M3-12
+owner_name: 快速换型管理
+definition: 设备或产线从生产 A 产品切换到 B 产品的过程记录：开始/结束时间、换模换刀、调试、首件确认、耗时与责任人，是 SMED 改善的数据基础。
+fields:
+- 记录ID
+- 设备或产线
+- 前产品与后产品
+- 开始与结束时间
+- 换型类型(内作业
+- 外作业)
+- 换模
+- 换刀
+- 参数调整耗时
+- 首件检验时间
+- 操作人
+- 异常原因
+pitfall: 换型时间算到"停机"里，看不出是换型造成的；内作业外作业不区分，改善无从下手；换型后首件等待时间长，记在运行时间导致性能稼动率虚低。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

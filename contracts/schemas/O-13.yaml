@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-13
+name: 工艺路线
+en: Routing
+kind: 主数据 / 结构
+owner_system: M1-07
+owner_name: 制造工艺规划与工艺BOM
+definition: 某产品/零件的加工工艺路径：按顺序排列的工序集合，每道工序对应工作中心、标准工时、检验要求、工装与 NC 程序。
+fields:
+- 工艺路线版本
+- 产品编码
+- 工序号
+- 工序描述
+- 工作中心
+- 准备工时
+- 加工工时
+- 排队与转移时间
+- 是否检验
+- 工装编号
+- 替代工作中心
+pitfall: 工艺路线在 PLM/CAPP/MES/ERP 各存一份，改了一处别处没同步；标准工时长期不更新，排产和成本全按"历史标准"算。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

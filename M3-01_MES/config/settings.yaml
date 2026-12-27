@@ -1,0 +1,38 @@
+project: "M3-01_MES"
+version: "1.0.0"
+env: "dev"
+
+api:
+  host: "127.0.0.1"
+  port: 23079
+  title: "M3-01 MES 商业交付版"
+  docs_url: "/docs"
+  cors_origins: ["http://127.0.0.1:23079"]
+
+database:
+  engine: "postgresql"
+  host: "127.0.0.1"
+  port: 55432
+  user: "postgres"
+  password: ""
+  name: "m3_01_mes"
+  pg_bin: "C:/Users/lyxun/pgsql/bin"
+  pgdata: ".runtime/pgdata"
+  minconn: 2
+  maxconn: 12
+  statement_timeout_ms: 10000
+  lock_timeout_ms: 5000
+
+security:
+  # 生产部署必须通过 M3MES_JWT_SECRET 环境变量覆盖
+  jwt_secret: "m3-01-mes-local-dev-secret-change-before-production-2026"
+  token_ttl_sec: 28800
+  pbkdf2_iterations: 210000
+  default_deny: true
+  require_contract_header: true
+  require_idempotency_key: true
+  contract_id: "IF-MES-0001"
+
+observability:
+  log_level: "INFO"
+  audit_hash_algo: "sha256"

@@ -1,0 +1,856 @@
+[
+ {
+  "name": "open62541",
+  "url": "https://github.com/open62541/open62541",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/open62541/open62541"
+ },
+ {
+  "name": "node-opcua",
+  "url": "https://github.com/node-opcua/node-opcua",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/node-opcua/node-opcua"
+ },
+ {
+  "name": "Eclipse Milo",
+  "url": "https://github.com/eclipse-milo/milo",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/eclipse-milo/milo"
+ },
+ {
+  "name": "opcua-asyncio",
+  "url": "https://github.com/FreeOpcUa/opcua-asyncio",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/FreeOpcUa/opcua-asyncio"
+ },
+ {
+  "name": "UA-.NETStandard",
+  "url": "https://github.com/OPCFoundation/UA-.NETStandard",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/OPCFoundation/UA-.NETStandard"
+ },
+ {
+  "name": "OpenPLC_v3",
+  "url": "https://github.com/thiagoralves/OpenPLC_v3",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/thiagoralves/OpenPLC_v3"
+ },
+ {
+  "name": "OpenPLC Editor",
+  "url": "https://github.com/thiagoralves/OpenPLC_Editor",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/thiagoralves/OpenPLC_Editor"
+ },
+ {
+  "name": "Beremiz",
+  "url": "https://github.com/beremiz/beremiz",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/beremiz/beremiz"
+ },
+ {
+  "name": "Apache PLC4X",
+  "url": "https://plc4x.apache.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://plc4x.apache.org/"
+ },
+ {
+  "name": "FUXA",
+  "url": "https://github.com/frangoteam/FUXA",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/frangoteam/FUXA"
+ },
+ {
+  "name": "Rapid SCADA",
+  "url": "https://rapidscada.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://rapidscada.org/"
+ },
+ {
+  "name": "CODESYS",
+  "url": "https://www.codesys.com/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.codesys.com/"
+ },
+ {
+  "name": "pymodbus",
+  "url": "https://github.com/pymodbus-dev/pymodbus",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/pymodbus-dev/pymodbus"
+ },
+ {
+  "name": "Eclipse 4diac",
+  "url": "https://eclipse.dev/4diac/",
+  "ok": true,
+  "status": 200,
+  "final": "https://eclipse.dev/4diac/"
+ },
+ {
+  "name": "OpENer",
+  "url": "https://github.com/EIPStackGroup/OpENer",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/EIPStackGroup/OpENer"
+ },
+ {
+  "name": "SOEM",
+  "url": "https://github.com/OpenEtherCATsociety/SOEM",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/OpenEtherCATsociety/SOEM"
+ },
+ {
+  "name": "MTConnect cppagent",
+  "url": "https://github.com/mtconnect/cppagent",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/mtconnect/cppagent"
+ },
+ {
+  "name": "Node-RED",
+  "url": "https://nodered.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://nodered.org/"
+ },
+ {
+  "name": "Eclipse Mosquitto",
+  "url": "https://mosquitto.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://mosquitto.org/"
+ },
+ {
+  "name": "EMQX",
+  "url": "https://github.com/emqx/emqx",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/emqx/emqx"
+ },
+ {
+  "name": "Eclipse Ditto",
+  "url": "https://eclipse.dev/ditto/",
+  "ok": true,
+  "status": 200,
+  "final": "https://eclipse.dev/ditto/"
+ },
+ {
+  "name": "Eclipse BaSyx",
+  "url": "https://github.com/eclipse-basyx/basyx-java-server-sdk",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/eclipse-basyx/basyx-java-server-sdk"
+ },
+ {
+  "name": "Eclipse Sparkplug",
+  "url": "https://sparkplug.eclipse.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://sparkplug.eclipse.org/"
+ },
+ {
+  "name": "ThingsBoard",
+  "url": "https://github.com/thingsboard/thingsboard",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/thingsboard/thingsboard"
+ },
+ {
+  "name": "EdgeX Foundry",
+  "url": "https://github.com/edgexfoundry/edgex-go",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/edgexfoundry/edgex-go"
+ },
+ {
+  "name": "Apache StreamPipes",
+  "url": "https://streampipes.apache.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://streampipes.apache.org/"
+ },
+ {
+  "name": "Apache IoTDB",
+  "url": "https://iotdb.apache.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://iotdb.apache.org/"
+ },
+ {
+  "name": "TDengine",
+  "url": "https://github.com/taosdata/TDengine",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/taosdata/TDengine"
+ },
+ {
+  "name": "InfluxDB",
+  "url": "https://github.com/influxdata/influxdb",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/influxdata/influxdb"
+ },
+ {
+  "name": "TimescaleDB",
+  "url": "https://github.com/timescale/timescaledb",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/timescale/timescaledb"
+ },
+ {
+  "name": "Grafana",
+  "url": "https://github.com/grafana/grafana",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/grafana/grafana"
+ },
+ {
+  "name": "Apache Superset",
+  "url": "https://superset.apache.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://superset.apache.org/"
+ },
+ {
+  "name": "Metabase",
+  "url": "https://github.com/metabase/metabase",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/metabase/metabase"
+ },
+ {
+  "name": "KubeEdge",
+  "url": "https://kubeedge.io/",
+  "ok": true,
+  "status": 200,
+  "final": "https://kubeedge.io/"
+ },
+ {
+  "name": "OpenEMS",
+  "url": "https://openems.io/",
+  "ok": true,
+  "status": 200,
+  "final": "https://openems.io/"
+ },
+ {
+  "name": "Odoo",
+  "url": "https://github.com/odoo/odoo",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/odoo/odoo"
+ },
+ {
+  "name": "Odoo MRP 文档",
+  "url": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp.html",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp.html"
+ },
+ {
+  "name": "ERPNext",
+  "url": "https://github.com/frappe/erpnext",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/frappe/erpnext"
+ },
+ {
+  "name": "Apache OFBiz",
+  "url": "https://ofbiz.apache.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://ofbiz.apache.org/"
+ },
+ {
+  "name": "Tryton",
+  "url": "https://www.tryton.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.tryton.org/"
+ },
+ {
+  "name": "iDempiere",
+  "url": "https://www.idempiere.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://idempiere.org/"
+ },
+ {
+  "name": "qcadoo MES",
+  "url": "https://github.com/qcadoo/mes",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/qcadoo/mes"
+ },
+ {
+  "name": "OpenWMS",
+  "url": "https://github.com/openwms/org.openwms",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/openwms/org.openwms"
+ },
+ {
+  "name": "openTCS",
+  "url": "https://www.opentcs.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.opentcs.org/"
+ },
+ {
+  "name": "DocDoku PLM",
+  "url": "https://github.com/docdoku/docdoku-plm",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/docdoku/docdoku-plm"
+ },
+ {
+  "name": "openplm",
+  "url": "https://github.com/openplm/openplm",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/openplm/openplm"
+ },
+ {
+  "name": "FreeCAD",
+  "url": "https://github.com/FreeCAD/FreeCAD",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/FreeCAD/FreeCAD"
+ },
+ {
+  "name": "Open CASCADE (OCCT)",
+  "url": "https://github.com/Open-Cascade-SAS/OCCT",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/Open-Cascade-SAS/OCCT"
+ },
+ {
+  "name": "LibreCAD",
+  "url": "https://github.com/LibreCAD/LibreCAD",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/LibreCAD/LibreCAD"
+ },
+ {
+  "name": "KiCad",
+  "url": "https://www.kicad.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.kicad.org/"
+ },
+ {
+  "name": "Mayan EDMS",
+  "url": "https://www.mayan-edms.com/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.mayan-edms.com/"
+ },
+ {
+  "name": "Camunda",
+  "url": "https://github.com/camunda/camunda",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/camunda/camunda"
+ },
+ {
+  "name": "bpmn-js",
+  "url": "https://github.com/bpmn-io/bpmn-js",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/bpmn-io/bpmn-js"
+ },
+ {
+  "name": "OpenLineage",
+  "url": "https://openlineage.io/",
+  "ok": true,
+  "status": 200,
+  "final": "https://openlineage.io/"
+ },
+ {
+  "name": "DataHub",
+  "url": "https://github.com/datahub-project/datahub",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/datahub-project/datahub"
+ },
+ {
+  "name": "Apache Atlas",
+  "url": "https://atlas.apache.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://atlas.apache.org/"
+ },
+ {
+  "name": "Apache NiFi",
+  "url": "https://nifi.apache.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://nifi.apache.org/"
+ },
+ {
+  "name": "Apache DolphinScheduler",
+  "url": "https://dolphinscheduler.apache.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://dolphinscheduler.apache.org/"
+ },
+ {
+  "name": "Apache SeaTunnel",
+  "url": "https://seatunnel.apache.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://seatunnel.apache.org/"
+ },
+ {
+  "name": "Apache Kafka",
+  "url": "https://kafka.apache.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://kafka.apache.org/"
+ },
+ {
+  "name": "OpenCV",
+  "url": "https://opencv.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://opencv.org/"
+ },
+ {
+  "name": "OpenVINO",
+  "url": "https://github.com/openvinotoolkit/openvino",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/openvinotoolkit/openvino"
+ },
+ {
+  "name": "Ultralytics YOLO",
+  "url": "https://github.com/ultralytics/ultralytics",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/ultralytics/ultralytics"
+ },
+ {
+  "name": "MLflow",
+  "url": "https://github.com/mlflow/mlflow",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/mlflow/mlflow"
+ },
+ {
+  "name": "ROS-Industrial",
+  "url": "https://rosindustrial.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://rosindustrial.org/"
+ },
+ {
+  "name": "Dify",
+  "url": "https://github.com/langgenius/dify",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/langgenius/dify"
+ },
+ {
+  "name": "MaxKB",
+  "url": "https://github.com/1Panel-dev/MaxKB",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/1Panel-dev/MaxKB"
+ },
+ {
+  "name": "RAGFlow",
+  "url": "https://github.com/infiniflow/ragflow",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/infiniflow/ragflow"
+ },
+ {
+  "name": "Ollama",
+  "url": "https://github.com/ollama/ollama",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/ollama/ollama"
+ },
+ {
+  "name": "Keycloak",
+  "url": "https://www.keycloak.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.keycloak.org/"
+ },
+ {
+  "name": "Wazuh",
+  "url": "https://github.com/wazuh/wazuh",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/wazuh/wazuh"
+ },
+ {
+  "name": "Suricata",
+  "url": "https://github.com/OISF/suricata",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/OISF/suricata"
+ },
+ {
+  "name": "Zeek",
+  "url": "https://zeek.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://zeek.org/"
+ },
+ {
+  "name": "Zabbix",
+  "url": "https://www.zabbix.com/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.zabbix.com/"
+ },
+ {
+  "name": "Prometheus",
+  "url": "https://prometheus.io/",
+  "ok": true,
+  "status": 200,
+  "final": "https://prometheus.io/"
+ },
+ {
+  "name": "ISA 国际自动化学会",
+  "url": "https://www.isa.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.isa.org/"
+ },
+ {
+  "name": "OPC Foundation",
+  "url": "https://opcfoundation.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://opcfoundation.org/"
+ },
+ {
+  "name": "OPC UA 在线参考",
+  "url": "https://reference.opcfoundation.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://reference.opcfoundation.org/"
+ },
+ {
+  "name": "OAGi 开放应用组织",
+  "url": "https://www.oagi.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://oagi.org/"
+ },
+ {
+  "name": "PROFINET 官网",
+  "url": "https://www.profinet.com/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.profinet.com/"
+ },
+ {
+  "name": "EtherCAT 技术协会",
+  "url": "https://www.ethercat.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.ethercat.org/default.htm"
+ },
+ {
+  "name": "ODVA",
+  "url": "https://www.odva.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.odva.org/"
+ },
+ {
+  "name": "Modbus 组织",
+  "url": "https://www.modbus.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.modbus.org/"
+ },
+ {
+  "name": "MTConnect 学会",
+  "url": "https://www.mtconnect.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.mtconnect.org/"
+ },
+ {
+  "name": "AutomationML",
+  "url": "https://www.automationml.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.automationml.org/"
+ },
+ {
+  "name": "ECLASS",
+  "url": "https://eclass.eu/",
+  "ok": true,
+  "status": 200,
+  "final": "https://eclass.eu/"
+ },
+ {
+  "name": "GS1 标准",
+  "url": "https://www.gs1.org/standards",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.gs1.org/standards"
+ },
+ {
+  "name": "EPCIS 标准",
+  "url": "https://www.gs1.org/standards/epcis",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.gs1.org/standards/epcis"
+ },
+ {
+  "name": "UNSPSC 分类标准",
+  "url": "https://www.ungm.org/Public/UNSPSC",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.ungm.org/Public/UNSPSC"
+ },
+ {
+  "name": "CNAS 中国合格评定国家认可委员会",
+  "url": "https://www.cnas.org.cn/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cnas.org.cn/"
+ },
+ {
+  "name": "AIAG",
+  "url": "https://www.aiag.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.aiag.org/"
+ },
+ {
+  "name": "VDA 德国汽车工业协会",
+  "url": "https://www.vda.de/en",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.vda.de/en"
+ },
+ {
+  "name": "IPC 国际电子工业联接协会",
+  "url": "https://www.ipc.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.electronics.org/"
+ },
+ {
+  "name": "IEC 国际电工委员会",
+  "url": "https://www.iec.ch/",
+  "ok": true,
+  "status": 202,
+  "final": "https://www.iec.ch/"
+ },
+ {
+  "name": "PLCopen",
+  "url": "https://www.plcopen.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.plcopen.org/"
+ },
+ {
+  "name": "NIST SP 800-82 Rev.3",
+  "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+  "ok": true,
+  "status": 200,
+  "final": "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+ },
+ {
+  "name": "CISA 工业控制系统安全",
+  "url": "https://www.cisa.gov/topics/industrial-control-systems",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cisa.gov/topics/industrial-control-systems"
+ },
+ {
+  "name": "IPC-CFX 互联工厂数据交换标准",
+  "url": "https://www.ipc.org/ipc-cfx",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.electronics.org/cfx-home-page"
+ },
+ {
+  "name": "GHG Protocol",
+  "url": "https://ghgprotocol.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://ghgprotocol.org/"
+ },
+ {
+  "name": "工业和信息化部",
+  "url": "https://www.miit.gov.cn/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.miit.gov.cn/"
+ },
+ {
+  "name": "国家标准全文公开系统",
+  "url": "https://openstd.samr.gov.cn/bzgk/gb/",
+  "ok": true,
+  "status": 200,
+  "final": "https://openstd.samr.gov.cn/bzgk/std/"
+ },
+ {
+  "name": "全国标准信息公共服务平台",
+  "url": "https://std.samr.gov.cn/",
+  "ok": true,
+  "status": 200,
+  "final": "https://std.samr.gov.cn/"
+ },
+ {
+  "name": "国家统计局",
+  "url": "https://www.stats.gov.cn/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.stats.gov.cn/"
+ },
+ {
+  "name": "国家发展改革委",
+  "url": "https://www.ndrc.gov.cn/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.ndrc.gov.cn/"
+ },
+ {
+  "name": "生态环境部",
+  "url": "https://www.mee.gov.cn/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.mee.gov.cn/"
+ },
+ {
+  "name": "应急管理部",
+  "url": "https://www.mem.gov.cn/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.mem.gov.cn/"
+ },
+ {
+  "name": "国家市场监督管理总局",
+  "url": "https://www.samr.gov.cn/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.samr.gov.cn/"
+ },
+ {
+  "name": "中国电子技术标准化研究院",
+  "url": "https://www.cesi.cn/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.cesi.cn/"
+ },
+ {
+  "name": "智能制造评估评价公共服务平台",
+  "url": "https://www.c3mep.cn/",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.c3mep.cn/"
+ },
+ {
+  "name": "欧盟 CBAM 碳边境调节机制",
+  "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en",
+  "ok": true,
+  "status": 200,
+  "final": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en"
+ },
+ {
+  "name": "FDA 21 CFR Part 11 指南",
+  "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/part-11-electronic-records-electronic-signatures-scope-and-application",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/part-11-electronic-records-electronic-signatures-scope-and-application"
+ },
+ {
+  "name": "PHM Society 故障预测与健康管理学会",
+  "url": "https://phmsociety.org/",
+  "ok": true,
+  "status": 200,
+  "final": "https://phmsociety.org/"
+ },
+ {
+  "name": "PHM 数据挑战赛（2018）",
+  "url": "https://www.phmsociety.org/competition/phm/18",
+  "ok": true,
+  "status": 200,
+  "final": "https://phmsociety.org/conference/annual-conference-of-the-phm-society/annual-conference-of-the-prognostics-and-health-management-society-2018-b/"
+ },
+ {
+  "name": "CWRU 轴承数据中心",
+  "url": "https://engineering.case.edu/bearingdatacenter",
+  "ok": true,
+  "status": 200,
+  "final": "https://engineering.case.edu/bearingdatacenter"
+ },
+ {
+  "name": "UCI AI4I 2020 预测性维护数据集",
+  "url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+  "ok": true,
+  "status": 200,
+  "final": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset"
+ },
+ {
+  "name": "UCI SECOM 半导体制造数据集",
+  "url": "https://archive.ics.uci.edu/dataset/179/secom",
+  "ok": true,
+  "status": 200,
+  "final": "https://archive.ics.uci.edu/dataset/179/secom"
+ },
+ {
+  "name": "UCI 钢板表面缺陷数据集",
+  "url": "https://archive.ics.uci.edu/dataset/198/steel+plates+faults",
+  "ok": true,
+  "status": 200,
+  "final": "https://archive.ics.uci.edu/dataset/198/steel+plates+faults"
+ },
+ {
+  "name": "MVTec AD 异常检测数据集",
+  "url": "https://www.mvtec.com/company/research/datasets/mvtec-ad",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad"
+ },
+ {
+  "name": "Bosch 产线性能优化数据集",
+  "url": "https://www.kaggle.com/c/bosch-production-line-performance",
+  "ok": true,
+  "status": 200,
+  "final": "https://www.kaggle.com/c/bosch-production-line-performance"
+ },
+ {
+  "name": "Tennessee Eastman 过程数据集",
+  "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/6C3JR1",
+  "ok": true,
+  "status": 202,
+  "final": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/6C3JR1"
+ },
+ {
+  "name": "SKAB 异常检测基准",
+  "url": "https://github.com/waico/SKAB",
+  "ok": true,
+  "status": 200,
+  "final": "https://github.com/waico/SKAB"
+ },
+ {
+  "name": "Severson 电池寿命数据集",
+  "url": "https://data.matr.io/1/",
+  "ok": true,
+  "status": 200,
+  "final": "https://data.matr.io/1/"
+ }
+]

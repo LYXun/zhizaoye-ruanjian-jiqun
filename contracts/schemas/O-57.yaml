@@ -1,0 +1,31 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-57
+name: 资产卡片
+en: Fixed Asset Card
+kind: 事务 / 财务
+owner_system: M10-13
+owner_name: 固定资产管理
+definition: 固定资产的财务档案：资产编号、原值、折旧方法、累计折旧、使用部门、存放地点、对应设备台账。
+fields:
+- 资产编号
+- 名称
+- 分类
+- 原值
+- 购置日期
+- 折旧方法
+- 使用年限
+- 累计折旧
+- 净值
+- 使用部门
+- 存放地点
+- 关联设备编码
+- 状态
+pitfall: 设备台账与资产卡片各一套、编号不对应，年底盘点时"账、卡、物"三不清。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

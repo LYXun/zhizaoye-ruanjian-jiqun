@@ -1,0 +1,31 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-06
+name: 检验批
+en: Inspection Lot
+kind: 事务
+owner_system: M5-02
+owner_name: 检验执行与检验计划
+definition: 一次检验任务对应的批次集合：来自哪批来料/哪道工序、检验状态（待检/合格/不合格/让步/返工）、判定结果。
+fields:
+- 检验批号
+- 来源(采购单
+- 工单
+- 工序)
+- 物料
+- 批次
+- 检验计划
+- 送检数量
+- 抽样数量
+- 判定结果
+- 检验员
+- 检验时间
+- 处置方式
+pitfall: '"先放行后补检"成为常态；检验批没有与批次/工单强绑定，追溯时找不到检验记录。'
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

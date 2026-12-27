@@ -1,0 +1,33 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-26
+name: CAD模型
+en: CAD Model
+kind: 文档 / 设计
+owner_system: M1-03
+owner_name: 计算机辅助设计（机械）
+definition: 产品的三维几何模型（零件、装配体、二维工程图），是产品定义的源头数据，下游的 CAE 仿真、CAM 编程、CMM 检测、可视化作业指导都引用它。
+fields:
+- 图号
+- 版本
+- 名称
+- 所属产品
+- 3D格式(STEP
+- NX
+- CATIA)
+- 2D图纸
+- 材料
+- 设计者
+- 模型状态(设计中
+- 发布
+- 冻结)
+- 关联 EBOM 行
+- 审批记录
+pitfall: 设计变更直接覆盖原文件，车间用旧模型加工；3D 模型与 2D 图纸版本不一致；模型属性（材料、重量、编码）不随模型走，PLM 与 CAD 集成只做了文件名。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

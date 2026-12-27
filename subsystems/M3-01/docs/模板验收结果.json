@@ -1,0 +1,90 @@
+{
+  "status": "pass",
+  "passed": 16,
+  "failed": 0,
+  "checked_at": "2026-12-27 23:47:42",
+  "port": 22079,
+  "smoke_port": 29079,
+  "items": [
+    {
+      "name": "独立 22079 端口启动并通过 healthz / readyz / template-meta",
+      "status": "pass",
+      "detail": "22079 登记端口 healthz=200 readyz=200 meta=200（隔离验收 29079）"
+    },
+    {
+      "name": "默认 DENY：无令牌写请求返回 401/403",
+      "status": "pass",
+      "detail": "GET=401 POST=401"
+    },
+    {
+      "name": "契约头与幂等键：缺 Idempotency-Key 或 X-Contract-Id 被拒；同键重放不重复写入",
+      "status": "pass",
+      "detail": "无头=400 无契约=400 重放=201(data一致=True) 冲突=409"
+    },
+    {
+      "name": "状态机：CREATED→RELEASED→IN_PROGRESS→COMPLETED→CLOSED，非法跃迁 400、过期版本 409",
+      "status": "pass",
+      "detail": "非法=400 过期版本=409 全链路=CREATED→CLOSED(200)"
+    },
+    {
+      "name": "报工：超计划数量拒绝；累计达计划自动 COMPLETED",
+      "status": "pass",
+      "detail": "重放一致=True 超量=400 完工=200"
+    },
+    {
+      "name": "批次追溯：正反向追溯与 aspect 过滤正确，未知批次 404",
+      "status": "pass",
+      "detail": "all=200 backward=200 404=404"
+    },
+    {
+      "name": "append-only 审计：创建/流转/报工均落账且可按目标查询",
+      "status": "pass",
+      "detail": "审计动作=['CREATE_WORK_ORDER', 'TRANSITION_WORK_ORDER', 'REPORT_PROGRESS', 'REPORT_PROGRESS']"
+    },
+    {
+      "name": "同源站点挂载 /api/m3-01 与模板验收页 200；全量测试与站点冒烟由 build_all.py 门禁保证",
+      "status": "pass",
+      "detail": "同源 API=200 示范版本验收页=200（全量测试门禁见 build_all.py）"
+    },
+    {
+      "name": "示范种子与 SQLite 持久化：8 张工单 / 3 产线 / 3 道工序 / 批次谱系 / 质检与异常齐套，重启后数据不丢",
+      "status": "pass",
+      "detail": "复位=200 种子 工单=8 批次=5 · 重启后新建工单=200"
+    },
+    {
+      "name": "示范指标与工序/质检/异常闭环：metrics、operations、inspections、exceptions 与 resolve 全部可用",
+      "status": "pass",
+      "detail": "工序=200 质检=201 异常上报=201 闭环=200"
+    },
+    {
+      "name": "批次谱系图与召回影响：跨工单上下游节点/边、FAIL 质检风险等级与召回名单正确",
+      "status": "pass",
+      "detail": "FAIL风险=HIGH 下游工单=['WO-2612-006']"
+    },
+    {
+      "name": "独立示范 Web 应用：22079 首页与白名单静态资源 200，本机演示令牌可签发且非本机拒绝",
+      "status": "pass",
+      "detail": "首页=200 资源=200/200 越权=404 令牌=200 令牌调用=200"
+    },
+    {
+      "name": "演示剧本端到端：新建工单→下发→工序报工→质检→追溯→异常闭环全链路通过，复位恢复种子",
+      "status": "pass",
+      "detail": "剧本=201/200/200/201/200/200 复位工单=8 异常恢复=True"
+    },
+    {
+      "name": "标准 MES 只读 API 18 项全 200；ISO 22400 OEE 三因子计算正确（OEE 68.5% / A 93.1% / P 74.0% / Q 99.4%）",
+      "status": "pass",
+      "detail": "只读=18/18 OEE=68.5 A/P/Q=93.1/74.0/99.4"
+    },
+    {
+      "name": "标准工位防错链：FAI 未 PASS 阻断报工、前道未完工禁止跳序、参数越限阻断、质量锁定阻断，正向报工成功并联动 WIP/EPCIS/EBR",
+      "status": "pass",
+      "detail": "FAI阻断=400 FAI=200 跳序阻断=400 锁定阻断=400 正向报工=200 WIP=WIP-5478B861 防错=['FAI 校验', '工序顺序校验', '参数越限防错', '质量锁定校验']"
+    },
+    {
+      "name": "MESA-11 11/11 覆盖、ALCOA+ 9/9 PASS、57 条审计 SHA-256 哈希链完整（intact=True）",
+      "status": "pass",
+      "detail": "MESA-11=11 ALCOA+=9 哈希链=59 intact=True"
+    }
+  ]
+}

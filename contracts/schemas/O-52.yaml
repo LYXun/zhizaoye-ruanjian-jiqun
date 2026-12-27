@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-52
+name: 备件
+en: Spare Part
+kind: 事务/主数据
+owner_system: M6-06
+owner_name: 备件管理与库存优化
+definition: 用于设备维修的备品备件库存物料：最小库存、安全库存、库位、适用设备、替代件与供货周期。
+fields:
+- 备件编码
+- 名称规格
+- 适用设备
+- 关键级别
+- 安全库存
+- 现有库存
+- 库位
+- 采购提前期
+- 单价
+- 替代件
+- 库存状态
+pitfall: 备件库存放在维修班组自己柜子里不入系统；关键备件没有安全库存，故障时等货一周。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-15
+name: 供应商主数据
+en: Supplier Master
+kind: 主数据
+owner_system: M2-10
+owner_name: 供应商关系管理
+definition: 供应商档案：唯一编码、资质证书、供货范围、付款条件、银行账户、质量与交付绩效历史。
+fields:
+- 供应商编码
+- 名称
+- 税号
+- 银行账户
+- 供货品类
+- 资质与有效期
+- 付款条件
+- 币种
+- 供应商等级
+- 产能
+- 联系人与地址
+pitfall: 采购员为省事重复建档（"XX五金"和"XX五金厂"是同一家），绩效与采购额无法合并；资质过期没人提醒。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

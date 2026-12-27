@@ -1,0 +1,33 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-17
+name: 维修工单
+en: Maintenance Work Order
+kind: 事务
+owner_system: M6-02
+owner_name: 设备维护管理
+definition: 设备维修任务的记录：报修、派工、维修过程、更换备件、停机时间与费用，是 MTBF/MTTR 的数据来源。
+fields:
+- 维修单号
+- 设备
+- 报修时间
+- 故障现象
+- 故障代码
+- 维修类型(故障
+- 保养
+- 点检
+- 改造)
+- 维修人
+- 开始结束时间
+- 停机时长
+- 备件明细
+- 费用
+- 状态
+pitfall: 维修单只记录"修了什么"，不记停机起止时间；故障代码用"其他"占 80%，无法做根因分析。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

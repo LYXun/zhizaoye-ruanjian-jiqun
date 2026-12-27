@@ -1,0 +1,288 @@
+seed_version: "1.0.0-commercial-demo-1"
+plant:
+  plant_code: "PLANT-01"
+  name: "华东精密制造示范工厂"
+  timezone: "Asia/Shanghai"
+
+contract_registry:
+  - {contract_id: "IF-MES-0001", name: "M3-01 MES 核心契约", version: "1.0.0", owner: "MES-Platform"}
+
+roles:
+  - {code: "ADMIN", name: "系统管理员", description: "全部权限"}
+  - {code: "PLANNER", name: "生产计划员", description: "工单/派工/齐套领料"}
+  - {code: "OPERATOR", name: "工位操作员", description: "报工/参数/安灯"}
+  - {code: "QUALITY", name: "质量工程师", description: "FAI/检验/NCR/电子签名"}
+  - {code: "SUPERVISOR", name: "车间主管", description: "下发/关闭/安灯响应"}
+  - {code: "VIEWER", name: "只读观察员", description: "报表与追溯只读"}
+
+# 演示账号统一口令 Mes@2026!，装载时转 PBKDF2-HMAC-SHA256，绝不落明文
+users:
+  - {username: "admin", display_name: "系统管理员", password_plain: "Mes@2026!", email: "admin@demo.local", employee_code: "EMP-009", roles: ["ADMIN"]}
+  - {username: "planner", display_name: "陈计划", password_plain: "Mes@2026!", email: "planner@demo.local", employee_code: "EMP-008", roles: ["PLANNER"]}
+  - {username: "operator", display_name: "李操作", password_plain: "Mes@2026!", email: "operator@demo.local", employee_code: "EMP-001", roles: ["OPERATOR"]}
+  - {username: "quality", display_name: "王质量", password_plain: "Mes@2026!", email: "quality@demo.local", employee_code: "EMP-003", roles: ["QUALITY"]}
+  - {username: "supervisor", display_name: "赵主管", password_plain: "Mes@2026!", email: "supervisor@demo.local", employee_code: "EMP-002", roles: ["SUPERVISOR", "QUALITY"]}
+  - {username: "viewer", display_name: "访客", password_plain: "Mes@2026!", email: "viewer@demo.local", roles: ["VIEWER"]}
+
+plants:
+  - {plant_code: "PLANT-01", name: "华东精密制造示范工厂", timezone: "Asia/Shanghai"}
+
+areas:
+  - {area_code: "AREA-MACHINING", plant_code: "PLANT-01", name: "精密加工区"}
+  - {area_code: "AREA-ASSEMBLY", plant_code: "PLANT-01", name: "装配与测试区"}
+
+lines:
+  - {line_code: "LINE-A", area_code: "AREA-MACHINING", name: "阀体精密加工线", status: "ACTIVE", takt_min: 1.20}
+  - {line_code: "LINE-B", area_code: "AREA-ASSEMBLY", name: "总成装配测试线", status: "ACTIVE", takt_min: 1.50}
+  - {line_code: "LINE-C", area_code: "AREA-MACHINING", name: "泵体热处理线", status: "ACTIVE", takt_min: 2.00}
+
+work_centers:
+  - {wc_code: "WC-CNC", area_code: "AREA-MACHINING", line_code: "LINE-A", name: "CNC 加工中心"}
+  - {wc_code: "WC-TURN", area_code: "AREA-MACHINING", line_code: "LINE-C", name: "数控车削"}
+  - {wc_code: "WC-ASSEMBLY", area_code: "AREA-ASSEMBLY", line_code: "LINE-B", name: "精密装配"}
+  - {wc_code: "WC-TEST", area_code: "AREA-ASSEMBLY", line_code: "LINE-B", name: "气密与性能测试"}
+  - {wc_code: "WC-HEAT", area_code: "AREA-MACHINING", line_code: "LINE-C", name: "真空热处理"}
+
+equipment:
+  - {equipment_code: "EQ-CNC-01", line_code: "LINE-A", wc_code: "WC-CNC", name: "五轴加工中心 #1", eq_type: "CNC", opcua_endpoint: "opc.tcp://10.20.1.11:4840", status: "RUNNING", mtbf_min: 520, mttr_min: 28}
+  - {equipment_code: "EQ-CNC-02", line_code: "LINE-A", wc_code: "WC-CNC", name: "五轴加工中心 #2", eq_type: "CNC", opcua_endpoint: "opc.tcp://10.20.1.12:4840", status: "RUNNING", mtbf_min: 480, mttr_min: 32}
+  - {equipment_code: "EQ-TURN-01", line_code: "LINE-C", wc_code: "WC-TURN", name: "数控车床 #1", eq_type: "LATHE", opcua_endpoint: "opc.tcp://10.20.1.21:4840", status: "IDLE", mtbf_min: 600, mttr_min: 20}
+  - {equipment_code: "EQ-ASM-01", line_code: "LINE-B", wc_code: "WC-ASSEMBLY", name: "自动装配工位", eq_type: "ASSEMBLY", opcua_endpoint: "opc.tcp://10.20.2.11:4840", status: "RUNNING", mtbf_min: 420, mttr_min: 25}
+  - {equipment_code: "EQ-TEST-01", line_code: "LINE-B", wc_code: "WC-TEST", name: "气密性能测试台", eq_type: "TEST", opcua_endpoint: "opc.tcp://10.20.2.12:4840", status: "RUNNING", mtbf_min: 500, mttr_min: 18}
+  - {equipment_code: "EQ-HEAT-01", line_code: "LINE-C", wc_code: "WC-HEAT", name: "真空热处理炉", eq_type: "FURNACE", opcua_endpoint: "opc.tcp://10.20.1.31:4840", status: "MAINTENANCE", mtbf_min: 720, mttr_min: 45}
+  - {equipment_code: "EQ-LASER-01", line_code: "LINE-A", wc_code: "WC-CNC", name: "激光打标机", eq_type: "LASER", opcua_endpoint: "opc.tcp://10.20.1.13:4840", status: "RUNNING", mtbf_min: 800, mttr_min: 15}
+
+shifts:
+  - {shift_code: "SHIFT-A", name: "白班", start_time: "08:00:00", end_time: "16:00:00"}
+  - {shift_code: "SHIFT-B", name: "中班", start_time: "16:00:00", end_time: "24:00:00"}
+  - {shift_code: "SHIFT-C", name: "夜班", start_time: "00:00:00", end_time: "08:00:00"}
+
+personnel:
+  - {person_code: "EMP-001", user_id: 3, name: "李操作", job_role: "CNC操作员", skill_level: 4, shift_code: "SHIFT-A"}
+  - {person_code: "EMP-002", user_id: 5, name: "赵主管", job_role: "车间主管", skill_level: 5, shift_code: "SHIFT-A"}
+  - {person_code: "EMP-003", user_id: 4, name: "王质量", job_role: "质量工程师", skill_level: 5, shift_code: "SHIFT-A"}
+  - {person_code: "EMP-004", name: "孙装配", job_role: "装配技师", skill_level: 3, shift_code: "SHIFT-B"}
+  - {person_code: "EMP-005", name: "周检验", job_role: "来料检验员", skill_level: 3, shift_code: "SHIFT-B"}
+  - {person_code: "EMP-006", name: "吴设备", job_role: "设备工程师", skill_level: 4, shift_code: "SHIFT-A"}
+  - {person_code: "EMP-007", name: "郑仓储", job_role: "仓管员", skill_level: 2, shift_code: "SHIFT-B"}
+  - {person_code: "EMP-008", user_id: 2, name: "陈计划", job_role: "生产计划员", skill_level: 4, shift_code: "SHIFT-A"}
+  - {person_code: "EMP-009", user_id: 1, name: "系统管理员", job_role: "MES管理员", skill_level: 5, shift_code: "SHIFT-A"}
+  - {person_code: "EMP-010", name: "钱热处理", job_role: "热处理工", skill_level: 3, shift_code: "SHIFT-C"}
+  - {person_code: "EMP-011", name: "冯测试", job_role: "测试工程师", skill_level: 4, shift_code: "SHIFT-B"}
+
+materials:
+  - {material_code: "RM-AL-6061", name: "铝合金棒料 6061-T6", material_type: "RAW", uom: "kg", unit_cost: 38.5000, shelf_life_days: 730, storage_cond: "常温干燥"}
+  - {material_code: "RM-ST-304", name: "不锈钢棒料 304", material_type: "RAW", uom: "kg", unit_cost: 26.8000, shelf_life_days: 1095, storage_cond: "常温"}
+  - {material_code: "COMP-BRG-6204", name: "深沟球轴承 6204", material_type: "COMPONENT", uom: "pcs", unit_cost: 12.6000, shelf_life_days: 1825}
+  - {material_code: "COMP-SENSOR-T2", name: "温度传感器 T2", material_type: "COMPONENT", uom: "pcs", unit_cost: 45.0000, shelf_life_days: 1095}
+  - {material_code: "WIP-BODY-A", name: "阀体半成品", material_type: "WIP", uom: "pcs", unit_cost: 96.2000}
+  - {material_code: "FG-VALVE-A", name: "精密调节阀 VA 系列", material_type: "FG", uom: "pcs", unit_cost: 268.0000}
+  - {material_code: "FG-VALVE-C", name: "高压调节阀 VC 系列", material_type: "FG", uom: "pcs", unit_cost: 412.0000}
+  - {material_code: "FG-PUMP-B", name: "计量泵 PB 系列", material_type: "FG", uom: "pcs", unit_cost: 356.0000}
+
+material_lots:
+  - {lot_no: "MAT-2612-A01", material_code: "RM-AL-6061", qty_on_hand: 420.000, qty_allocated: 70.000, uom: "kg", supplier: "华东铝业", status: "AVAILABLE", offset_hours: -72}
+  - {lot_no: "MAT-2612-A02", material_code: "RM-AL-6061", qty_on_hand: 180.000, qty_allocated: 0.000, uom: "kg", supplier: "华东铝业", status: "AVAILABLE", offset_hours: -48}
+  - {lot_no: "MAT-2612-S01", material_code: "RM-ST-304", qty_on_hand: 310.000, qty_allocated: 265.000, uom: "kg", supplier: "宝钢特材", status: "AVAILABLE", offset_hours: -70}
+  - {lot_no: "MAT-2612-B01", material_code: "COMP-BRG-6204", qty_on_hand: 850.000, qty_allocated: 203.000, uom: "pcs", supplier: "NSK 授权代理", status: "AVAILABLE", offset_hours: -68}
+  - {lot_no: "MAT-2612-T01", material_code: "COMP-SENSOR-T2", qty_on_hand: 500.000, qty_allocated: 22.000, uom: "pcs", supplier: "西门子工业", status: "AVAILABLE", offset_hours: -66}
+
+bom:
+  - {parent_code: "FG-VALVE-A", child_code: "RM-AL-6061", qty_per_unit: 2.500, scrap_rate: 0.0200}
+  - {parent_code: "FG-VALVE-A", child_code: "COMP-BRG-6204", qty_per_unit: 1.000, scrap_rate: 0.0050}
+  - {parent_code: "FG-VALVE-A", child_code: "COMP-SENSOR-T2", qty_per_unit: 1.000, scrap_rate: 0.0050}
+  - {parent_code: "FG-VALVE-C", child_code: "RM-ST-304", qty_per_unit: 3.200, scrap_rate: 0.0250}
+  - {parent_code: "FG-VALVE-C", child_code: "COMP-BRG-6204", qty_per_unit: 2.000, scrap_rate: 0.0050}
+  - {parent_code: "FG-PUMP-B", child_code: "RM-AL-6061", qty_per_unit: 1.800, scrap_rate: 0.0200}
+  - {parent_code: "FG-PUMP-B", child_code: "COMP-SENSOR-T2", qty_per_unit: 1.000, scrap_rate: 0.0050}
+
+routes:
+  - {route_code: "RT-VALVE-A", material_code: "FG-VALVE-A", version_no: 2}
+  - {route_code: "RT-VALVE-C", material_code: "FG-VALVE-C", version_no: 1}
+  - {route_code: "RT-PUMP-B", material_code: "FG-PUMP-B", version_no: 1}
+
+route_operations:
+  - {route_code: "RT-VALVE-A", operation_no: "OP10", sequence: 1, name: "下料成型", wc_code: "WC-CNC", equipment_code: "EQ-CNC-01", standard_min: 12.0, fai_required: true, control_level: "CRITICAL"}
+  - {route_code: "RT-VALVE-A", operation_no: "OP20", sequence: 2, name: "精密加工", wc_code: "WC-CNC", equipment_code: "EQ-CNC-01", standard_min: 18.5, fai_required: false, control_level: "KEY"}
+  - {route_code: "RT-VALVE-A", operation_no: "OP30", sequence: 3, name: "装配测试", wc_code: "WC-TEST", equipment_code: "EQ-TEST-01", standard_min: 15.0, fai_required: false, control_level: "STANDARD"}
+  - {route_code: "RT-VALVE-C", operation_no: "OP10", sequence: 1, name: "毛坯车削", wc_code: "WC-TURN", equipment_code: "EQ-TURN-01", standard_min: 16.0, fai_required: true, control_level: "CRITICAL"}
+  - {route_code: "RT-VALVE-C", operation_no: "OP20", sequence: 2, name: "精密镗孔", wc_code: "WC-CNC", equipment_code: "EQ-CNC-02", standard_min: 22.0, fai_required: false, control_level: "KEY"}
+  - {route_code: "RT-VALVE-C", operation_no: "OP30", sequence: 3, name: "高压气密测试", wc_code: "WC-TEST", equipment_code: "EQ-TEST-01", standard_min: 20.0, fai_required: false, control_level: "CRITICAL"}
+  - {route_code: "RT-PUMP-B", operation_no: "OP10", sequence: 1, name: "下料成型", wc_code: "WC-CNC", equipment_code: "EQ-CNC-02", standard_min: 10.0, fai_required: true, control_level: "CRITICAL"}
+  - {route_code: "RT-PUMP-B", operation_no: "OP20", sequence: 2, name: "叶轮精密加工", wc_code: "WC-CNC", equipment_code: "EQ-CNC-02", standard_min: 24.0, fai_required: false, control_level: "KEY"}
+  - {route_code: "RT-PUMP-B", operation_no: "OP30", sequence: 3, name: "装配与流量测试", wc_code: "WC-ASSEMBLY", equipment_code: "EQ-ASM-01", standard_min: 18.0, fai_required: false, control_level: "STANDARD"}
+
+sop_steps:
+  - {route_code: "RT-VALVE-A", operation_no: "OP10", step_no: 1, title: "核对物料批次", content: "扫描 RM-AL-6061 批次条码，核对材质证明与 BOM 齐套", control_type: "CHECK", critical: true}
+  - {route_code: "RT-VALVE-A", operation_no: "OP10", step_no: 2, title: "CNC 首件加工", content: "按程序 VA-OP10-V2 执行首件，尺寸 Φ12.00±0.05 mm", control_type: "SCADA", critical: true}
+  - {route_code: "RT-VALVE-A", operation_no: "OP10", step_no: 3, title: "首件检验确认", content: "质量工程师完成 FAI 并电子确认后方可批量加工", control_type: "SIGN", critical: true}
+  - {route_code: "RT-VALVE-A", operation_no: "OP20", step_no: 1, title: "装夹与刀具寿命确认", content: "确认刀具剩余寿命 > 30 件，扭紧力矩 35±3 N·m", control_type: "CHECK", critical: true}
+  - {route_code: "RT-VALVE-A", operation_no: "OP20", step_no: 2, title: "精密加工执行", content: "监控 SCADA 主轴负载与扭矩曲线，越限自动停机", control_type: "SCADA", critical: true}
+  - {route_code: "RT-VALVE-A", operation_no: "OP20", step_no: 3, title: "工位报工", content: "按合格数/不良数报工，系统联动 WIP 与 EPCIS 事件", control_type: "MANUAL", critical: false}
+  - {route_code: "RT-VALVE-A", operation_no: "OP30", step_no: 1, title: "轴承与传感器装配", content: "按 BOM 绑定 COMP-BRG-6204 与 COMP-SENSOR-T2 批次", control_type: "CHECK", critical: true}
+  - {route_code: "RT-VALVE-A", operation_no: "OP30", step_no: 2, title: "气密测试", content: "0.5±0.05 MPa 保压 60s，泄漏率 ≤ 0.01 mL/min", control_type: "SCADA", critical: true}
+  - {route_code: "RT-VALVE-A", operation_no: "OP30", step_no: 3, title: "成品入库与序列赋码", content: "生成 GS1 单件序列号并写入电子批记录", control_type: "SIGN", critical: false}
+
+defect_codes:
+  - {code: "DIM-OUT", name: "尺寸超差", category: "DIMENSION", severity: "HIGH"}
+  - {code: "SURFACE-SCRATCH", name: "表面划伤", category: "SURFACE", severity: "LOW"}
+  - {code: "TORQUE-LOW", name: "力矩不足", category: "ASSEMBLY", severity: "MEDIUM"}
+  - {code: "LEAK-FAIL", name: "气密泄漏", category: "PERFORMANCE", severity: "CRITICAL"}
+  - {code: "MATERIAL-MIX", name: "物料混批", category: "MATERIAL", severity: "CRITICAL"}
+
+reason_codes:
+  - {code: "RC-MACHINE", name: "设备故障停机", category: "EQUIPMENT", is_planned: false}
+  - {code: "RC-TOOL", name: "换刀与刀具磨损", category: "PROCESS", is_planned: false}
+  - {code: "RC-MATERIAL", name: "来料等待", category: "MATERIAL", is_planned: false}
+  - {code: "RC-CHANGEOVER", name: "产品换型", category: "CHANGEOVER", is_planned: true}
+  - {code: "RC-PLANNED", name: "计划保养", category: "MAINTENANCE", is_planned: true}
+
+quality_plans:
+  - {plan_no: "QP-VALVE-A", material_code: "FG-VALVE-A", operation_no: "OP10", sampling_type: "NORMAL", sample_size: 5, aql: 0.025}
+  - {plan_no: "QP-VALVE-C", material_code: "FG-VALVE-C", operation_no: "OP30", sampling_type: "TIGHTENED", sample_size: 8, aql: 0.010}
+  - {plan_no: "QP-PUMP-B", material_code: "FG-PUMP-B", operation_no: "OP30", sampling_type: "NORMAL", sample_size: 5, aql: 0.025}
+
+inspection_characters:
+  - {char_code: "CHAR-DIA", plan_no: "QP-VALVE-A", name: "阀体孔径", uom: "mm", nominal: 12.0000, usl: 12.0500, lsl: 11.9500, method: "三坐标 CMM", criticality: "CRITICAL"}
+  - {char_code: "CHAR-TORQUE", plan_no: "QP-VALVE-A", name: "装配扭矩", uom: "N·m", nominal: 35.0000, usl: 38.0000, lsl: 32.0000, method: "数显扭矩扳手", criticality: "MAJOR"}
+  - {char_code: "CHAR-LEAK", plan_no: "QP-VALVE-A", name: "气密保压", uom: "MPa", nominal: 0.5000, usl: 0.5500, lsl: 0.4500, method: "气密测试台", criticality: "CRITICAL"}
+  - {char_code: "CHAR-DIA-C", plan_no: "QP-VALVE-C", name: "高压阀座孔径", uom: "mm", nominal: 24.0000, usl: 24.0800, lsl: 23.9200, method: "三坐标 CMM", criticality: "CRITICAL"}
+  - {char_code: "CHAR-FLOW", plan_no: "QP-PUMP-B", name: "额定流量", uom: "L/min", nominal: 16.0000, usl: 16.8000, lsl: 15.2000, method: "流量计", criticality: "MAJOR"}
+
+parameter_specs:
+  - {spec_no: "SPEC-CLAMP", equipment_code: "EQ-CNC-01", operation_no: "OP10", parameter_code: "TORQUE", name: "毛坯夹持扭矩", uom: "N·m", nominal: 20.0000, usl: 22.0000, lsl: 18.0000, scada_tag: "NS=2;S=CNC01.CLAMP"}
+  - {spec_no: "SPEC-TORQUE", equipment_code: "EQ-CNC-01", operation_no: "OP20", parameter_code: "TORQUE", name: "主轴锁紧扭矩", uom: "N·m", nominal: 35.0000, usl: 38.0000, lsl: 32.0000, scada_tag: "NS=2;S=CNC01.TORQUE"}
+  - {spec_no: "SPEC-TEMP", equipment_code: "EQ-HEAT-01", operation_no: "OP10", parameter_code: "TEMP", name: "热处理炉温", uom: "°C", nominal: 680.0000, usl: 700.0000, lsl: 660.0000, scada_tag: "NS=2;S=HEAT01.TEMP"}
+  - {spec_no: "SPEC-PRESS", equipment_code: "EQ-TEST-01", operation_no: "OP30", parameter_code: "PRESS", name: "气密测试压力", uom: "MPa", nominal: 0.5000, usl: 0.5500, lsl: 0.4500, scada_tag: "NS=2;S=TEST01.PRESS"}
+
+work_orders:
+  - {wo_no: "WO-2612-001", erp_order_no: "ERP-SO-88001", material_code: "FG-VALVE-A", route_code: "RT-VALVE-A", line_code: "LINE-A", planned_qty: 120, released_qty: 120, completed_qty: 80, scrap_qty: 2, status: "IN_PROGRESS", priority: 1, due_at_offset_hours: 48, offset_hours: -44}
+  - {wo_no: "WO-2612-002", erp_order_no: "ERP-SO-88002", material_code: "FG-VALVE-A", route_code: "RT-VALVE-A", line_code: "LINE-A", planned_qty: 100, released_qty: 100, completed_qty: 40, scrap_qty: 0, status: "IN_PROGRESS", priority: 3, due_at_offset_hours: 60, offset_hours: -42}
+  - {wo_no: "WO-2612-003", erp_order_no: "ERP-SO-88003", material_code: "FG-VALVE-C", route_code: "RT-VALVE-C", line_code: "LINE-B", planned_qty: 80, released_qty: 80, completed_qty: 0, scrap_qty: 0, status: "RELEASED", priority: 2, due_at_offset_hours: 72, offset_hours: -40}
+  - {wo_no: "WO-2612-004", erp_order_no: "ERP-SO-88004", material_code: "FG-PUMP-B", route_code: "RT-PUMP-B", line_code: "LINE-B", planned_qty: 60, released_qty: 0, completed_qty: 0, scrap_qty: 0, status: "CREATED", priority: 5, due_at_offset_hours: 96, offset_hours: -38}
+  - {wo_no: "WO-2612-005", erp_order_no: "ERP-SO-88005", material_code: "FG-VALVE-A", route_code: "RT-VALVE-A", line_code: "LINE-A", planned_qty: 90, released_qty: 90, completed_qty: 90, scrap_qty: 1, status: "COMPLETED", priority: 4, due_at_offset_hours: -2, offset_hours: -36}
+  - {wo_no: "WO-2612-006", erp_order_no: "ERP-SO-88006", material_code: "FG-VALVE-A", route_code: "RT-VALVE-A", line_code: "LINE-A", planned_qty: 50, released_qty: 50, completed_qty: 48, scrap_qty: 2, status: "CLOSED", priority: 2, due_at_offset_hours: -12, offset_hours: -34}
+  - {wo_no: "WO-2612-007", erp_order_no: "ERP-SO-88007", material_code: "FG-PUMP-B", route_code: "RT-PUMP-B", line_code: "LINE-C", planned_qty: 40, released_qty: 40, completed_qty: 20, scrap_qty: 0, status: "IN_PROGRESS", priority: 3, due_at_offset_hours: 50, offset_hours: -32}
+  - {wo_no: "WO-2612-008", erp_order_no: "ERP-SO-88008", material_code: "FG-VALVE-C", route_code: "RT-VALVE-C", line_code: "LINE-B", planned_qty: 30, released_qty: 0, completed_qty: 0, scrap_qty: 0, status: "CANCELLED", priority: 7, due_at_offset_hours: 70, offset_hours: -30}
+
+dispatch_orders:
+  - {dispatch_no: "DO-2612-001", wo_no: "WO-2612-001", route_code: "RT-VALVE-A", operation_no: "OP10", wc_code: "WC-CNC", equipment_code: "EQ-CNC-01", person_code: "EMP-001", shift_code: "SHIFT-A", planned_qty: 120, reported_qty: 120, status: "COMPLETED", fai_status: "PASS", offset_hours: -30}
+  - {dispatch_no: "DO-2612-002", wo_no: "WO-2612-001", route_code: "RT-VALVE-A", operation_no: "OP20", wc_code: "WC-CNC", equipment_code: "EQ-CNC-01", person_code: "EMP-001", shift_code: "SHIFT-A", planned_qty: 120, reported_qty: 0, status: "DISPATCHED", fai_status: "PENDING", offset_hours: -28}
+  - {dispatch_no: "DO-2612-003", wo_no: "WO-2612-002", route_code: "RT-VALVE-A", operation_no: "OP10", wc_code: "WC-CNC", equipment_code: "EQ-CNC-02", person_code: "EMP-001", shift_code: "SHIFT-A", planned_qty: 100, reported_qty: 40, status: "IN_PROGRESS", fai_status: "PASS", offset_hours: -26}
+  - {dispatch_no: "DO-2612-004", wo_no: "WO-2612-003", route_code: "RT-VALVE-C", operation_no: "OP10", wc_code: "WC-TURN", equipment_code: "EQ-TURN-01", person_code: "EMP-010", shift_code: "SHIFT-C", planned_qty: 80, reported_qty: 0, status: "DISPATCHED", fai_status: "NOT_REQUIRED", offset_hours: -24}
+  - {dispatch_no: "DO-2612-005", wo_no: "WO-2612-005", route_code: "RT-VALVE-A", operation_no: "OP30", wc_code: "WC-TEST", equipment_code: "EQ-TEST-01", person_code: "EMP-011", shift_code: "SHIFT-B", planned_qty: 90, reported_qty: 40, status: "IN_PROGRESS", fai_status: "NOT_REQUIRED", offset_hours: -22}
+  - {dispatch_no: "DO-2612-006", wo_no: "WO-2612-007", route_code: "RT-PUMP-B", operation_no: "OP20", wc_code: "WC-CNC", equipment_code: "EQ-CNC-02", person_code: "EMP-001", shift_code: "SHIFT-A", planned_qty: 40, reported_qty: 20, status: "IN_PROGRESS", fai_status: "PASS", offset_hours: -20}
+  - {dispatch_no: "DO-2612-007", wo_no: "WO-2612-006", route_code: "RT-VALVE-A", operation_no: "OP20", wc_code: "WC-CNC", equipment_code: "EQ-CNC-01", person_code: "EMP-001", shift_code: "SHIFT-A", planned_qty: 50, reported_qty: 48, status: "COMPLETED", fai_status: "PASS", offset_hours: -19}
+  - {dispatch_no: "DO-2612-008", wo_no: "WO-2612-001", route_code: "RT-VALVE-A", operation_no: "OP30", wc_code: "WC-TEST", equipment_code: "EQ-TEST-01", person_code: "EMP-011", shift_code: "SHIFT-B", planned_qty: 120, reported_qty: 0, status: "DISPATCHED", fai_status: "NOT_REQUIRED", offset_hours: -18}
+
+material_issues:
+  - {issue_no: "MI-2612-001", wo_no: "WO-2612-001", material_code: "RM-AL-6061", lot_no: "MAT-2612-A01", qty: 310.000, uom: "kg", warehouse: "WH-01", issued_by: "EMP-007", kit_checked: true, offset_hours: -27}
+  - {issue_no: "MI-2612-002", wo_no: "WO-2612-001", material_code: "COMP-BRG-6204", lot_no: "MAT-2612-B01", qty: 122.000, uom: "pcs", warehouse: "WH-02", issued_by: "EMP-007", kit_checked: true, offset_hours: -27}
+  - {issue_no: "MI-2612-003", wo_no: "WO-2612-001", material_code: "COMP-SENSOR-T2", lot_no: "MAT-2612-T01", qty: 122.000, uom: "pcs", warehouse: "WH-02", issued_by: "EMP-007", kit_checked: true, offset_hours: -27}
+  - {issue_no: "MI-2612-004", wo_no: "WO-2612-003", material_code: "RM-ST-304", lot_no: "MAT-2612-S01", qty: 265.000, uom: "kg", warehouse: "WH-01", issued_by: "EMP-007", kit_checked: true, offset_hours: -23}
+  - {issue_no: "MI-2612-005", wo_no: "WO-2612-003", material_code: "COMP-BRG-6204", lot_no: "MAT-2612-B01", qty: 161.000, uom: "pcs", warehouse: "WH-02", issued_by: "EMP-007", kit_checked: true, offset_hours: -23}
+
+inventory_transactions:
+  - {tx_no: "IT-2612-001", lot_no: "MAT-2612-A01", tx_type: "RECEIPT", qty_delta: 500.000, operator_code: "EMP-007", offset_hours: -72}
+  - {tx_no: "IT-2612-002", lot_no: "MAT-2612-A01", tx_type: "ISSUE", qty_delta: -90.000, wo_no: "WO-2612-001", ref_no: "MI-2612-001", operator_code: "EMP-007", offset_hours: -27}
+  - {tx_no: "IT-2612-003", lot_no: "MAT-2612-S01", tx_type: "ISSUE", qty_delta: -265.000, wo_no: "WO-2612-003", ref_no: "MI-2612-004", operator_code: "EMP-007", offset_hours: -23}
+  - {tx_no: "IT-2612-004", lot_no: "MAT-2612-B01", tx_type: "ISSUE", qty_delta: -161.000, wo_no: "WO-2612-003", ref_no: "MI-2612-005", operator_code: "EMP-007", offset_hours: -23}
+
+fai_records:
+  - {fai_no: "FAI-2612-001", dispatch_no: "DO-2612-001", wo_no: "WO-2612-001", result: "PASS", inspector: "EMP-003", measured: {"CHAR-DIA": 12.01}, remarks: "首件尺寸合格", offset_hours: -29}
+  - {fai_no: "FAI-2612-002", dispatch_no: "DO-2612-003", wo_no: "WO-2612-002", result: "PASS", inspector: "EMP-003", measured: {"CHAR-DIA": 11.99}, remarks: "首件合格", offset_hours: -25}
+  - {fai_no: "FAI-2612-003", dispatch_no: "DO-2612-006", wo_no: "WO-2612-007", result: "PASS", inspector: "EMP-003", measured: {"CHAR-DIA": 12.02}, remarks: "首件合格", offset_hours: -19}
+
+parameter_readings:
+  - {reading_no: "PR-2612-001", dispatch_no: "DO-2612-002", equipment_code: "EQ-CNC-01", operation_no: "OP20", parameter_code: "TORQUE", value: 35.2000, uom: "N·m", spec_violation: false, source: "OPC_UA", offset_hours: -17}
+  - {reading_no: "PR-2612-002", dispatch_no: "DO-2612-002", equipment_code: "EQ-CNC-01", operation_no: "OP20", parameter_code: "TORQUE", value: 36.1000, uom: "N·m", spec_violation: false, source: "OPC_UA", offset_hours: -16}
+  - {reading_no: "PR-2612-003", dispatch_no: "DO-2612-006", equipment_code: "EQ-CNC-02", operation_no: "OP20", parameter_code: "TORQUE", value: 41.2000, uom: "N·m", spec_violation: true, source: "OPC_UA", offset_hours: -14}
+  - {reading_no: "PR-2612-004", dispatch_no: "DO-2612-005", equipment_code: "EQ-TEST-01", operation_no: "OP30", parameter_code: "PRESS", value: 0.5000, uom: "MPa", spec_violation: false, source: "OPC_UA", offset_hours: -12}
+  - {reading_no: "PR-2612-005", dispatch_no: "DO-2612-007", equipment_code: "EQ-CNC-01", operation_no: "OP20", parameter_code: "TORQUE", value: 34.8000, uom: "N·m", spec_violation: false, source: "OPC_UA", offset_hours: -10}
+
+station_reports:
+  - {report_no: "SR-2612-001", dispatch_no: "DO-2612-001", wo_no: "WO-2612-001", operation_no: "OP10", batch_no: "WIP-2612-A031", qty_good: 120, qty_scrap: 0, operator_code: "EMP-001", wip_no: "WIP-2612-001", epcis_event_no: "EV-2612-002", offset_hours: -24}
+  - {report_no: "SR-2612-002", dispatch_no: "DO-2612-003", wo_no: "WO-2612-002", operation_no: "OP10", batch_no: "WIP-2612-A041", qty_good: 40, qty_scrap: 0, operator_code: "EMP-001", wip_no: "WIP-2612-002", offset_hours: -21}
+  - {report_no: "SR-2612-003", dispatch_no: "DO-2612-005", wo_no: "WO-2612-005", operation_no: "OP30", batch_no: "FG-2612-A051", qty_good: 40, qty_scrap: 0, operator_code: "EMP-011", wip_no: "WIP-2612-003", epcis_event_no: "EV-2612-004", offset_hours: -15}
+  - {report_no: "SR-2612-004", dispatch_no: "DO-2612-006", wo_no: "WO-2612-007", operation_no: "OP20", batch_no: "FG-2612-B021", qty_good: 20, qty_scrap: 0, operator_code: "EMP-001", wip_no: "WIP-2612-004", offset_hours: -13}
+  - {report_no: "SR-2612-005", dispatch_no: "DO-2612-007", wo_no: "WO-2612-006", operation_no: "OP20", batch_no: "FG-2612-A031", qty_good: 48, qty_scrap: 2, operator_code: "EMP-001", defect_code: "SURFACE-SCRATCH", wip_no: "WIP-2612-005", epcis_event_no: "EV-2612-003", offset_hours: -11}
+  - {report_no: "SR-2612-006", dispatch_no: "DO-2612-004", wo_no: "WO-2612-003", operation_no: "OP10", batch_no: "FG-2612-C041", qty_good: 32, qty_scrap: 8, operator_code: "EMP-010", defect_code: "DIM-OUT", wip_no: "WIP-2612-006", epcis_event_no: "EV-2612-005", offset_hours: -6}
+
+wip_movements:
+  - {wip_no: "WIP-2612-001", wo_no: "WO-2612-001", batch_no: "WIP-2612-A031", from_loc: "WH-01", to_loc: "WC-CNC", qty: 120, uom: "pcs", operator_code: "EMP-001", offset_hours: -24}
+  - {wip_no: "WIP-2612-002", wo_no: "WO-2612-002", batch_no: "WIP-2612-A041", from_loc: "WH-01", to_loc: "WC-CNC", qty: 40, uom: "pcs", operator_code: "EMP-001", offset_hours: -21}
+  - {wip_no: "WIP-2612-003", wo_no: "WO-2612-005", batch_no: "FG-2612-A051", from_loc: "WC-TEST", to_loc: "FG-STOCK", qty: 40, uom: "pcs", operator_code: "EMP-011", offset_hours: -15}
+  - {wip_no: "WIP-2612-004", wo_no: "WO-2612-007", batch_no: "FG-2612-B021", from_loc: "WC-CNC", to_loc: "WIP-STOCK", qty: 20, uom: "pcs", operator_code: "EMP-001", offset_hours: -13}
+  - {wip_no: "WIP-2612-005", wo_no: "WO-2612-006", batch_no: "FG-2612-A031", from_loc: "WC-CNC", to_loc: "FG-STOCK", qty: 48, uom: "pcs", operator_code: "EMP-001", offset_hours: -11}
+  - {wip_no: "WIP-2612-006", wo_no: "WO-2612-003", batch_no: "FG-2612-C041", from_loc: "WC-TURN", to_loc: "QUARANTINE", qty: 32, uom: "pcs", operator_code: "EMP-010", offset_hours: -6}
+
+serials:
+  - {serial_no: "SN-FG-A031-0001", batch_no: "FG-2612-A031", wo_no: "WO-2612-006", material_code: "FG-VALVE-A", status: "SHIPPED", offset_hours: -10}
+  - {serial_no: "SN-FG-A031-0002", batch_no: "FG-2612-A031", wo_no: "WO-2612-006", material_code: "FG-VALVE-A", status: "COMMISSIONED", offset_hours: -10}
+  - {serial_no: "SN-FG-A061-0001", batch_no: "FG-2612-A061", wo_no: "WO-2612-006", material_code: "FG-VALVE-A", status: "COMMISSIONED", offset_hours: -4}
+
+inspection_orders:
+  - {inspection_no: "IO-2612-001", wo_no: "WO-2612-003", batch_no: "FG-2612-C041", plan_no: "QP-VALVE-C", operation_no: "OP10", inspector: "EMP-003", sampled_qty: 5, status: "FAIL", offset_hours: -5}
+  - {inspection_no: "IO-2612-002", wo_no: "WO-2612-006", batch_no: "FG-2612-A031", plan_no: "QP-VALVE-A", operation_no: "OP10", inspector: "EMP-003", sampled_qty: 5, status: "PASS", offset_hours: -9}
+  - {inspection_no: "IO-2612-003", wo_no: "WO-2612-005", batch_no: "FG-2612-A051", plan_no: "QP-VALVE-A", operation_no: "OP30", inspector: "EMP-003", sampled_qty: 5, status: "PASS", offset_hours: -14}
+
+inspection_results:
+  - {inspection_no: "IO-2612-001", char_code: "CHAR-DIA-C", measured_value: 24.1200, verdict: "FAIL", offset_hours: -5}
+  - {inspection_no: "IO-2612-002", char_code: "CHAR-DIA", measured_value: 12.0100, verdict: "PASS", offset_hours: -9}
+  - {inspection_no: "IO-2612-002", char_code: "CHAR-TORQUE", measured_value: 35.4000, verdict: "PASS", offset_hours: -9}
+  - {inspection_no: "IO-2612-003", char_code: "CHAR-LEAK", measured_value: 0.4980, verdict: "PASS", offset_hours: -14}
+
+nonconformances:
+  - {ncr_no: "NCR-2612-001", wo_no: "WO-2612-003", batch_no: "FG-2612-C041", defect_code: "DIM-OUT", severity: "HIGH", description: "阀座孔径 24.12mm 超出 USL 24.08mm，隔离 32 件待 MRB 处置", status: "OPEN", disposition: "PENDING", eight_d: {"D1": "EMP-003", "D2": "32件隔离", "D3": "遏制完成"}, owner: "EMP-003", offset_hours: -5}
+  - {ncr_no: "NCR-2612-002", wo_no: "WO-2612-007", batch_no: "FG-2612-B021", defect_code: "TORQUE-LOW", severity: "MEDIUM", description: "扭矩采集 41.2 N·m 越限，设备已停机复校", status: "CLOSED", disposition: "REWORK", eight_d: {"D5": "主轴夹具磨损", "D6": "更换夹具"}, owner: "EMP-006", offset_hours: -14, closed_offset_hours: -8}
+
+quality_holds:
+  - {hold_no: "HOLD-2612-001", wo_no: "WO-2612-003", batch_no: "FG-2612-C041", ncr_no: "NCR-2612-001", reason: "尺寸超差待 MRB 裁决", status: "ACTIVE", created_by: "EMP-003", offset_hours: -5}
+  - {hold_no: "HOLD-2612-002", wo_no: "WO-2612-007", batch_no: "FG-2612-B021", ncr_no: "NCR-2612-002", reason: "扭矩越限复核", status: "RELEASED", created_by: "EMP-003", released_by: "EMP-003", release_sig_no: "SIG-2612-002", offset_hours: -14, released_offset_hours: -8}
+
+e_signatures:
+  - {sig_no: "SIG-2612-001", signer_user: "quality", signer_person: "EMP-003", meaning: "RELEASE", reason: "FG-2612-A031 电子批记录审核放行", target_type: "EBR", target_id: "EBR-2612-A031", digest: "b7d5a1c8e29f4a6b3c0d1e2f4a5b6c7d8e9f0a1b2c3d4e5f60718293a4b5c6d7", offset_hours: -8}
+  - {sig_no: "SIG-2612-002", signer_user: "quality", signer_person: "EMP-003", meaning: "RELEASE", reason: "扭矩复核合格解除质量锁定", target_type: "QUALITY_HOLD", target_id: "HOLD-2612-002", digest: "c8e6b2d9f30a5b7c4d1e2f3a5b6c7d8e9f0a1b2c3d4e5f60718293a4b5c6d7e8", offset_hours: -8}
+
+downtime_events:
+  - {downtime_no: "DT-2612-001", equipment_code: "EQ-CNC-01", line_code: "LINE-A", wo_no: "WO-2612-001", reason_code: "RC-TOOL", category: "UNPLANNED", start_offset_hours: -19, end_offset_hours: -18.4, duration_min: 36}
+  - {downtime_no: "DT-2612-002", equipment_code: "EQ-CNC-02", line_code: "LINE-A", wo_no: "WO-2612-002", reason_code: "RC-CHANGEOVER", category: "CHANGEOVER", start_offset_hours: -28, end_offset_hours: -27.5, duration_min: 30}
+  - {downtime_no: "DT-2612-003", equipment_code: "EQ-TEST-01", line_code: "LINE-B", wo_no: "WO-2612-005", reason_code: "RC-MACHINE", category: "BREAKDOWN", start_offset_hours: -16, end_offset_hours: -15.2, duration_min: 48}
+  - {downtime_no: "DT-2612-004", equipment_code: "EQ-HEAT-01", line_code: "LINE-C", reason_code: "RC-PLANNED", category: "PLANNED", start_offset_hours: -22, end_offset_hours: -18, duration_min: 240}
+
+andon_events:
+  - {andon_no: "AND-2612-001", level: "CRITICAL", category: "QUALITY", line_code: "LINE-B", equipment_code: "EQ-TURN-01", wo_no: "WO-2612-003", batch_no: "FG-2612-C041", message: "FG-2612-C041 尺寸超差，质量锁定生效", status: "OPEN", sla_min: 5, raised_by: "EMP-003", offset_hours: -5}
+  - {andon_no: "AND-2612-002", level: "WARNING", category: "EQUIPMENT", line_code: "LINE-C", equipment_code: "EQ-CNC-02", wo_no: "WO-2612-007", batch_no: "FG-2612-B021", message: "扭矩采集 41.2 N·m 越限，触发参数防错", status: "ACKNOWLEDGED", sla_min: 15, raised_by: "system:scada", offset_hours: -14, ack_offset_hours: -13.8}
+  - {andon_no: "AND-2612-003", level: "INFO", category: "MATERIAL", line_code: "LINE-A", equipment_code: "EQ-CNC-01", wo_no: "WO-2612-001", message: "MAT-2612-A01 齐套领料完成", status: "CLOSED", sla_min: 30, raised_by: "EMP-007", offset_hours: -27, ack_offset_hours: -26.8, closed_offset_hours: -26.5}
+
+handovers:
+  - {handover_no: "HO-2612-001", from_shift: "SHIFT-A", to_shift: "SHIFT-B", line_code: "LINE-A", handed_by: "EMP-002", received_by: "EMP-004", wip_summary: "WIP-2612-A031 120件 / DO-2612-002 待FAI", open_issues: "FAI-2612-002 待确认", offset_hours: -8}
+  - {handover_no: "HO-2612-002", from_shift: "SHIFT-B", to_shift: "SHIFT-C", line_code: "LINE-B", handed_by: "EMP-004", received_by: "EMP-010", wip_summary: "FG-2612-C041 32件隔离", open_issues: "NCR-2612-001 待MRB", offset_hours: -4}
+
+ebr_records:
+  - {ebr_no: "EBR-2612-A031", batch_no: "FG-2612-A031", wo_no: "WO-2612-006", material_code: "FG-VALVE-A", status: "RELEASED", offset_hours: -11}
+  - {ebr_no: "EBR-2612-C041", batch_no: "FG-2612-C041", wo_no: "WO-2612-003", material_code: "FG-VALVE-C", status: "OPEN", offset_hours: -6}
+
+ebr_entries:
+  - {ebr_no: "EBR-2612-A031", entry_type: "MATERIAL", title: "BOM 领发料绑定", payload: {"lots": ["MAT-2612-A01", "MAT-2612-B01", "MAT-2612-T01"]}, source: "WMS", actor: "EMP-007", offset_hours: -11}
+  - {ebr_no: "EBR-2612-A031", entry_type: "PRODUCTION", title: "OP20 工位报工", payload: {"report_no": "SR-2612-005", "qty_good": 48, "qty_scrap": 2}, source: "MES", actor: "EMP-001", offset_hours: -11}
+  - {ebr_no: "EBR-2612-A031", entry_type: "INSPECTION", title: "特性检验 PASS", payload: {"inspection_no": "IO-2612-002"}, source: "QMS", actor: "EMP-003", offset_hours: -9}
+  - {ebr_no: "EBR-2612-A031", entry_type: "SIGNATURE", title: "电子批记录放行", payload: {"sig_no": "SIG-2612-001"}, source: "QMS", actor: "EMP-003", offset_hours: -8}
+  - {ebr_no: "EBR-2612-C041", entry_type: "EXCEPTION", title: "尺寸超差与质量锁定", payload: {"ncr_no": "NCR-2612-001", "hold_no": "HOLD-2612-001"}, source: "QMS", actor: "EMP-003", offset_hours: -5}
+
+epcis_events:
+  - {event_no: "EV-2612-001", event_type: "COMMISSIONING", epc: "urn:epc:id:lot:0614141.123456.MAT-2612-A01", biz_step: "receiving", location: "WH-01", batch_no: "MAT-2612-A01", input_batches: [], wo_no: "WO-2612-001", quantity: 500, offset_hours: -72}
+  - {event_no: "EV-2612-002", event_type: "TRANSFORMATION", epc: "urn:epc:id:lot:0614141.123456.WIP-2612-A031", biz_step: "producing", location: "WC-CNC", batch_no: "WIP-2612-A031", input_batches: ["MAT-2612-A01"], output_batch: "WIP-2612-A031", wo_no: "WO-2612-001", quantity: 120, offset_hours: -24}
+  - {event_no: "EV-2612-003", event_type: "TRANSFORMATION", epc: "urn:epc:id:lot:0614141.123456.FG-2612-A031", biz_step: "producing", location: "WC-CNC", batch_no: "FG-2612-A031", input_batches: ["WIP-2612-A031", "MAT-2612-B01", "MAT-2612-T01"], output_batch: "FG-2612-A031", wo_no: "WO-2612-006", quantity: 48, offset_hours: -11}
+  - {event_no: "EV-2612-004", event_type: "TRANSFORMATION", epc: "urn:epc:id:lot:0614141.123456.FG-2612-A051", biz_step: "producing", location: "WC-TEST", batch_no: "FG-2612-A051", input_batches: ["MAT-2612-B01", "MAT-2612-T01"], output_batch: "FG-2612-A051", wo_no: "WO-2612-005", quantity: 40, offset_hours: -15}
+  - {event_no: "EV-2612-005", event_type: "TRANSFORMATION", epc: "urn:epc:id:lot:0614141.123456.FG-2612-C041", biz_step: "producing", location: "WC-TURN", batch_no: "FG-2612-C041", input_batches: ["MAT-2612-S01"], output_batch: "FG-2612-C041", wo_no: "WO-2612-003", quantity: 32, offset_hours: -6}
+  - {event_no: "EV-2612-006", event_type: "SHIPPING", epc: "urn:epc:id:lot:0614141.123456.FG-2612-A031", biz_step: "shipping", location: "DOCK-01", batch_no: "FG-2612-A031", input_batches: ["FG-2612-A031"], wo_no: "WO-2612-006", quantity: 1, offset_hours: -4}
+
+recall_drills:
+  - {drill_no: "DRILL-2612-001", batch_no: "FG-2612-A031", scope: "24H", affected_batches: ["FG-2612-A031"], affected_orders: ["WO-2612-006", "WO-2612-001"], depth: 2, result: "COMPLETED", offset_hours: -3}
+
+integration_events:
+  - {event_id: "EVT-ERP-0001", source: "ERP", target: "MES", message_type: "ProductionOrder.Create", contract_id: "IF-MES-0001", business_key: "WO-2612-001", status: "DELIVERED", offset_hours: -44}
+  - {event_id: "EVT-WMS-0002", source: "MES", target: "WMS", message_type: "MaterialIssue.Confirm", contract_id: "IF-MES-0001", business_key: "MI-2612-001", status: "DELIVERED", offset_hours: -27}
+  - {event_id: "EVT-SCADA-0003", source: "SCADA", target: "MES", message_type: "Parameter.Reading", contract_id: "IF-MES-0001", business_key: "PR-2612-003", status: "DELIVERED", offset_hours: -14}
+  - {event_id: "EVT-QMS-0004", source: "MES", target: "QMS", message_type: "NCR.Create", contract_id: "IF-MES-0001", business_key: "NCR-2612-001", status: "DELIVERED", offset_hours: -5}

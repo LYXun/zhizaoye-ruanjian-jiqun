@@ -1,0 +1,28 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-93
+name: 访客记录
+en: Visitor Record
+kind: 事务 / 安防
+owner_system: M9-13
+owner_name: 访客与车辆管理
+definition: 外来人员（客户、供应商、施工、参观）进厂登记与陪同记录：来访事由、接待人、区域授权、安全教育、进出时间与证件。
+fields:
+- 访客ID
+- 姓名与单位
+- 来访事由
+- 接待人
+- 授权区域
+- 安全教育确认
+- 进出时间
+- 随身物品与车辆
+- 证件号(脱敏)
+- 黑白名单标记
+pitfall: 进门登记本手写，工厂参观/施工人员进到车间关键区域无人知道；承包商名单与门禁权限不联动；安全事故时说不清厂内有多少外来人员。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

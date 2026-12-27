@@ -1,0 +1,32 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-08
+name: 物料主数据
+en: Material Master
+kind: 主数据
+owner_system: M7-09
+owner_name: 主数据管理
+definition: 企业所有"要被管理的东西"的统一档案：原材料、半成品、成品、辅料、备件、虚拟件，全公司唯一编码，是所有单据的引用对象。
+fields:
+- 物料编码
+- 名称规格
+- 物料类型
+- 计量单位
+- 基本计量单位
+- 物料组
+- 采购类型(自制
+- 外购
+- 委外)
+- 批次管理标识
+- 安全库存
+- 提前期
+- 默认库位
+- 有效期(效期管理)
+pitfall: 同一物料在不同系统编了 3 个码；一物多码/一码多物；单位和换算率没维护；采购件与自制件类型选错导致 MRP 不跑。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

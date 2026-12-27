@@ -1,0 +1,21 @@
+# GitLab CI 映射模板（门禁唯一定义见 templates/ci/checks.yaml）
+# 用法：复制为 .gitlab-ci.yml，按实际 Runner 标签与私有镜像仓库替换占位。
+stages: [gates]
+
+quality-gates:
+  stage: gates
+  image: python:3.12-slim
+  tags: ["<RUNNER_TAG>"]
+  script:
+    - python scripts/build_skeleton_pack.py
+    - python scripts/audit_ledger.py
+    - python -c "import yaml;[yaml.safe_load(open(p,encoding='utf-8')) for p in ['skeleton/contracts/openapi.yaml','skeleton/contracts/events.yaml','skeleton/config/base.yaml']]"
+    - python -m compileall -q scripts
+    - apt-get update -qq && apt-get install -y -qq nodejs
+    - node --check app/common.js && for f in app/js/*.js; do node --check "$f"; done
+    - pip install pip-audit && pip-audit --strict
+    - pip install -e '.[dev]' && pytest -q -m "must or contract"
+    - grep -q "通过" _scratch/台账巡检报告.md
+  artifacts:
+    paths: ["_scratch/台账巡检报告.md"]
+    when: always

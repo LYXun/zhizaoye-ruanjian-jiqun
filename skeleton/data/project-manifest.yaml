@@ -1,0 +1,8869 @@
+# 自动生成，请勿手改；重新生成: python scripts/build_skeleton_pack.py
+meta:
+  version: 1.1-skeleton-pack
+  generated_at: '2026-12-27 23:42:29'
+  systems: 180
+  sources:
+  - data/systems.yaml
+  - data/wiki.yaml
+  - data/dependencies.yaml
+  - data/business_chains.yaml
+  - data/knowledge_graph.yaml
+  - data/public_resources.yaml
+  disclaimer: 学习模拟数据，不涉及任何真实企业；排期/预算/归口/厂商为确定性模拟值
+scope:
+  categories:
+  - code: M1
+    name: 研发设计与产品工程
+    count: 18
+  - code: M2
+    name: 计划与供应链
+    count: 16
+  - code: M3
+    name: 生产运营与制造执行
+    count: 20
+  - code: M4
+    name: 仓储物流与场内配送
+    count: 12
+  - code: M5
+    name: 质量与实验室
+    count: 16
+  - code: M6
+    name: 设备资产与能源
+    count: 11
+  - code: M7
+    name: 工业数据与集成底座
+    count: 15
+  - code: M8
+    name: 智能应用与工业AI
+    count: 13
+  - code: M9
+    name: 工厂基础设施与OT安全
+    count: 15
+  - code: M10
+    name: 运营管理与财经人力
+    count: 15
+  - code: M11
+    name: 营销客户与售后服务
+    count: 12
+  - code: M12
+    name: 行业专用与转型治理
+    count: 17
+  layers:
+  - code: L0/L1
+    name: 设备与现场控制层
+    count: 4
+  - code: L2
+    name: 监控与边缘层
+    count: 15
+  - code: L3
+    name: 制造运营层
+    count: 74
+  - code: L4
+    name: 经营管理层
+    count: 31
+  - code: L5
+    name: 生态协同层
+    count: 20
+  - code: X-研发
+    name: 研发设计主线（横向）
+    count: 18
+  - code: X-安全
+    name: 安全与治理（横向）
+    count: 18
+  priorities:
+    P0: 21
+    P1: 89
+    P2: 70
+  status:
+    已上线: 30
+    试运行: 26
+    建设中: 54
+    规划中: 44
+    试点中: 6
+    立项中: 20
+systems:
+- id: M1-01
+  name: 产品生命周期管理
+  abbr: PLM
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P0
+  description: 管理产品从需求、设计、工艺、试制到量产退市的全生命周期数据与流程，是研发域的“单一事实源”。
+  deploy: 本地/私有云
+  weeks: 16-32 周
+  budget: 80-400 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 电子
+  - 医疗器械
+  - 通用
+  project:
+    owner: 研发中心 / 工艺部
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: Aras Innovator
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M1-11
+  - M11-01
+  downstream:
+  - M1-02
+  - M1-03
+  - M1-06
+  - M1-12
+  - M1-14
+  - M2-01
+  - M3-01
+  kpis:
+  - BOM准确率
+  - 变更周期
+  - NPI按期率
+  - 研发项目按期率
+  standards:
+  - ISO 10303 STEP
+  - ISO 9001
+  - IEC 61360/ECLASS
+  data_objects:
+  - 图文档
+  - CAD模型
+  - BOM
+  - 变更单ECN
+  - 项目
+  - 物料主数据
+  links_count: 6
+  archive_dir: systems/M1-01
+  archive_files:
+  - systems/M1-01/README.md
+  - systems/M1-01/docs/README.md
+  - systems/M1-01/data/README.md
+  - systems/M1-01/files/README.md
+- id: M1-02
+  name: 产品数据管理
+  abbr: PDM
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P1
+  description: PLM的“数据底座”子集：聚焦图纸、三维模型、技术文档的版本、权限、签审与发放控制。
+  deploy: 本地
+  weeks: 8-16 周
+  budget: 20-100 万（参考）
+  industries:
+  - 装备
+  - 机械加工
+  - 电子
+  project:
+    owner: 研发中心 / 工艺部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: Siemens Teamcenter
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M1-01
+  - M1-03
+  downstream:
+  - M1-06
+  - M1-15
+  - M1-14
+  kpis:
+  - BOM准确率
+  - 变更周期
+  standards:
+  - ISO 10303 STEP
+  - ISO 9001
+  data_objects:
+  - 图文档
+  - CAD模型
+  - 物料主数据
+  - 变更单ECN
+  links_count: 6
+  archive_dir: systems/M1-02
+  archive_files:
+  - systems/M1-02/README.md
+  - systems/M1-02/docs/README.md
+  - systems/M1-02/data/README.md
+  - systems/M1-02/files/README.md
+- id: M1-03
+  name: 计算机辅助设计（机械）
+  abbr: CAD
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P0
+  description: 工程师的三维建模/二维出图工具，是所有产品定义数据的源头。
+  deploy: 本地/桌面
+  weeks: 4-12 周
+  budget: 按席位订阅（参考 1-3 万/席/年）
+  industries:
+  - 通用
+  project:
+    owner: 研发中心 / 工艺部
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: Autodesk Inventor
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M1-11
+  downstream:
+  - M1-04
+  - M1-05
+  - M1-07
+  - M1-02
+  kpis:
+  - 研发项目按期率
+  - BOM准确率
+  standards:
+  - ISO 10303 STEP
+  data_objects:
+  - CAD模型
+  - 图文档
+  - BOM
+  links_count: 6
+  archive_dir: systems/M1-03
+  archive_files:
+  - systems/M1-03/README.md
+  - systems/M1-03/docs/README.md
+  - systems/M1-03/data/README.md
+  - systems/M1-03/files/README.md
+- id: M1-04
+  name: 计算机辅助工程仿真
+  abbr: CAE
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P1
+  description: 用数值仿真替代部分物理样机试验：结构强度、热、流体、振动、电磁与成型工艺仿真。
+  deploy: 本地/高性能计算集群
+  weeks: 8-24 周
+  budget: 50-300 万（参考，含许可）
+  industries:
+  - 汽车
+  - 装备
+  - 航空
+  - 电子
+  project:
+    owner: 研发中心 / 工艺部
+    status: 建设中
+    progress: 72
+    phase: 二期（第 2 年）
+    vendor_sim: Siemens Simcenter
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M1-03
+  downstream:
+  - M1-13
+  - M1-12
+  kpis:
+  - 研发项目按期率
+  - NPI按期率
+  standards:
+  - ISO 10303 STEP
+  - AS9100
+  data_objects:
+  - CAD模型
+  - 试验任务
+  - 质量记录
+  links_count: 6
+  archive_dir: systems/M1-04
+  archive_files:
+  - systems/M1-04/README.md
+  - systems/M1-04/docs/README.md
+  - systems/M1-04/data/README.md
+  - systems/M1-04/files/README.md
+- id: M1-05
+  name: 计算机辅助制造（数控编程）
+  abbr: CAM
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P1
+  description: 把三维模型转成机床可执行的数控程序（G代码），并做刀具路径仿真与后处理。
+  deploy: 本地
+  weeks: 8-16 周
+  budget: 20-100 万（参考）
+  industries:
+  - 机械加工
+  - 汽车
+  - 装备
+  - 模具
+  project:
+    owner: 研发中心 / 工艺部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: Dassault CAM
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M1-03
+  - M1-06
+  downstream:
+  - M6-04
+  - M3-01
+  - M3-16
+  kpis:
+  - 一次交检合格率
+  - 换型时间
+  - 设备可用率
+  standards:
+  - ISO 10303 STEP
+  - IEC 61131-3
+  data_objects:
+  - CAD模型
+  - 程序文件NC
+  - 刀具
+  - 工艺路线
+  links_count: 6
+  archive_dir: systems/M1-05
+  archive_files:
+  - systems/M1-05/README.md
+  - systems/M1-05/docs/README.md
+  - systems/M1-05/data/README.md
+  - systems/M1-05/files/README.md
+- id: M1-06
+  name: 计算机辅助工艺规划
+  abbr: CAPP
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P0
+  description: 把设计BOM转成制造工艺：划分工序、选设备与工装、定切削参数与检验要求，输出工艺路线与工艺卡。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 30-150 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 机械加工
+  - 电子
+  project:
+    owner: 研发中心 / 工艺部
+    status: 试运行
+    progress: 90
+    phase: 一期（第 1 年）
+    vendor_sim: 华天软件InforCenter CAPP
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M1-03
+  - M1-02
+  downstream:
+  - M1-07
+  - M3-01
+  - M1-14
+  - M3-04
+  kpis:
+  - 节拍达成率
+  - BOM准确率
+  - 变更周期
+  standards:
+  - ISO 10303 STEP
+  - ISO 9001
+  data_objects:
+  - 工艺路线
+  - 工序
+  - 工作中心
+  - 工艺配方
+  - 工装
+  links_count: 6
+  archive_dir: systems/M1-06
+  archive_files:
+  - systems/M1-06/README.md
+  - systems/M1-06/docs/README.md
+  - systems/M1-06/data/README.md
+  - systems/M1-06/files/README.md
+- id: M1-07
+  name: 制造工艺规划与工艺BOM
+  abbr: MPM/BOP
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P1
+  description: 面向制造工程的工艺规划：把EBOM转换为MBOM/工艺BOM，定义工序、工位、物料与作业要素的对应关系（BOP）。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 40-200 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 电子
+  - 航空
+  project:
+    owner: 研发中心 / 工艺部
+    status: 已上线
+    progress: 100
+    phase: 二期（第 2 年）
+    vendor_sim: 华天软件InforCenter
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M1-06
+  - M1-01
+  downstream:
+  - M3-01
+  - M3-04
+  - M1-17
+  - M1-11
+  kpis:
+  - BOM准确率
+  - 节拍达成率
+  - 变更周期
+  standards:
+  - ISA-95/IEC 62264
+  - ISO 10303 STEP
+  data_objects:
+  - BOM
+  - 工艺路线
+  - 工序
+  - 工作中心
+  - 工装
+  links_count: 6
+  archive_dir: systems/M1-07
+  archive_files:
+  - systems/M1-07/README.md
+  - systems/M1-07/docs/README.md
+  - systems/M1-07/data/README.md
+  - systems/M1-07/files/README.md
+- id: M1-08
+  name: 可制造性与装配性分析
+  abbr: DFM/DFA
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P2
+  description: 在设计阶段评估零件是否好加工、好装配、好检测，用规则库与仿真提前暴露工艺风险。
+  deploy: 本地
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  project:
+    owner: 研发中心 / 工艺部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: Siemens NX Check-Mate
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M1-03
+  - M1-07
+  downstream:
+  - M1-12
+  - M1-11
+  kpis:
+  - 变更周期
+  - NPI按期率
+  - 一次交检合格率
+  standards:
+  - ISO 10303 STEP
+  - AIAG APQP
+  data_objects:
+  - CAD模型
+  - BOM
+  - 变更单ECN
+  links_count: 6
+  archive_dir: systems/M1-08
+  archive_files:
+  - systems/M1-08/README.md
+  - systems/M1-08/docs/README.md
+  - systems/M1-08/data/README.md
+  - systems/M1-08/files/README.md
+- id: M1-09
+  name: 电子设计自动化
+  abbr: EDA/ECAD
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P2
+  description: 电子行业产品研发工具：原理图、PCB版图、器件库与信号/电源完整性分析（电子电器产品的“CAD”）。
+  deploy: 本地
+  weeks: 8-16 周
+  budget: 10-60 万（参考）
+  industries:
+  - 电子
+  project:
+    owner: 研发中心 / 工艺部
+    status: 试点中
+    progress: 20
+    phase: 三期（第 3 年）
+    vendor_sim: Siemens Xpedition
+    milestone: 选定 1 条产线/1 个车间试点；待办：评估试点效果、再决定推广
+  upstream:
+  - M1-10
+  downstream:
+  - M1-05
+  - M1-12
+  - M1-02
+  - M1-01
+  kpis:
+  - NPI按期率
+  - BOM准确率
+  - 研发项目按期率
+  standards:
+  - IPC-A-610
+  - ISO 10303 STEP
+  - REACH/RoHS
+  data_objects:
+  - CAD模型
+  - BOM
+  - 图文档
+  - 物料主数据
+  links_count: 6
+  archive_dir: systems/M1-09
+  archive_files:
+  - systems/M1-09/README.md
+  - systems/M1-09/docs/README.md
+  - systems/M1-09/data/README.md
+  - systems/M1-09/files/README.md
+- id: M1-10
+  name: 需求管理与系统工程
+  abbr: RM
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P2
+  description: 把客户需求、法规要求逐条结构化，双向追溯到设计、测试与验证，确保“做的就是要的”。
+  deploy: 本地/SaaS
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 汽车
+  - 航空
+  - 装备
+  - 医疗器械
+  project:
+    owner: 研发中心 / 工艺部
+    status: 试点中
+    progress: 20
+    phase: 三期（第 3 年）
+    vendor_sim: IBM DOORS
+    milestone: 选定 1 条产线/1 个车间试点；待办：评估试点效果、再决定推广
+  upstream:
+  - M11-01
+  downstream:
+  - M1-01
+  - M1-11
+  - M1-13
+  kpis:
+  - 研发项目按期率
+  - 变更周期
+  - NPI按期率
+  standards:
+  - ISO 9001
+  - IATF 16949
+  - AS9100
+  data_objects:
+  - 图文档
+  - 试验任务
+  - 变更单ECN
+  links_count: 6
+  archive_dir: systems/M1-10
+  archive_files:
+  - systems/M1-10/README.md
+  - systems/M1-10/docs/README.md
+  - systems/M1-10/data/README.md
+  - systems/M1-10/files/README.md
+- id: M1-11
+  name: 产品质量先期策划与新品导入
+  abbr: APQP/NPI
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P0
+  description: 管理新产品从立项到量产的全过程门禁：阶段交付物、评审、样件、PPAP批准与量产移交。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 30-120 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 电子
+  project:
+    owner: 研发中心 / 工艺部
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: 华天软件
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M1-10
+  - M1-01
+  downstream:
+  - M1-12
+  - M1-13
+  - M1-06
+  - M3-17
+  - M5-16
+  - M1-14
+  kpis:
+  - NPI按期率
+  - 研发项目按期率
+  - 变更周期
+  standards:
+  - AIAG APQP
+  - AIAG PPAP
+  - IATF 16949
+  - VDA MLA
+  data_objects:
+  - 项目
+  - 图文档
+  - 试验任务
+  - 变更单ECN
+  - BOM
+  links_count: 6
+  archive_dir: systems/M1-11
+  archive_files:
+  - systems/M1-11/README.md
+  - systems/M1-11/docs/README.md
+  - systems/M1-11/data/README.md
+  - systems/M1-11/files/README.md
+- id: M1-12
+  name: 失效模式与影响分析
+  abbr: FMEA
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P1
+  description: 在设计（DFMEA）和过程（PFMEA）阶段系统识别失效模式、影响、原因与控制措施，输出风险优先级。
+  deploy: 本地/SaaS
+  weeks: 8-16 周
+  budget: 15-80 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 医疗器械
+  - 装备
+  project:
+    owner: 研发中心 / 工艺部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: APIS IQ-FMEA
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M1-03
+  - M1-11
+  downstream:
+  - M1-14
+  - M5-13
+  - M5-02
+  - M1-15
+  kpis:
+  - 变更周期
+  - 客户投诉率
+  - 一次交检合格率
+  standards:
+  - AIAG FMEA
+  - VDA 6.3
+  - ISO 14971
+  data_objects:
+  - 缺陷代码
+  - 控制计划
+  - 检验计划
+  - 变更单ECN
+  links_count: 6
+  archive_dir: systems/M1-12
+  archive_files:
+  - systems/M1-12/README.md
+  - systems/M1-12/docs/README.md
+  - systems/M1-12/data/README.md
+  - systems/M1-12/files/README.md
+- id: M1-13
+  name: 试验验证与试验数据管理
+  abbr: DVP&R/TDM
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P1
+  description: 管理设计验证计划（DVP&R）、试验任务排期、样件与设备预约、试验过程数据与报告归档。
+  deploy: 本地
+  weeks: 12-24 周
+  budget: 30-150 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 电子
+  project:
+    owner: 研发中心 / 工艺部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: Siemens Teamcenter TDM
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M1-04
+  - M1-11
+  downstream:
+  - M1-12
+  - M5-06
+  - M1-15
+  kpis:
+  - 研发项目按期率
+  - NPI按期率
+  - 实验室报告周期
+  standards:
+  - ISO/IEC 17025
+  - IATF 16949
+  - AIAG PPAP
+  data_objects:
+  - 试验任务
+  - 试验报告
+  - 质量记录
+  - 设备台账
+  links_count: 6
+  archive_dir: systems/M1-13
+  archive_files:
+  - systems/M1-13/README.md
+  - systems/M1-13/docs/README.md
+  - systems/M1-13/data/README.md
+  - systems/M1-13/files/README.md
+- id: M1-14
+  name: 工程变更管理
+  abbr: ECN/ECO
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P0
+  description: 对产品设计、物料、工艺、软件的变更做统一申请、评审、批准、执行与验证，并评估库存与在途影响。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 50-200 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  - 医疗器械
+  project:
+    owner: 研发中心 / 工艺部
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: 金蝶PLM
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M1-01
+  - M1-12
+  downstream:
+  - M2-01
+  - M1-06
+  - M3-01
+  - M4-01
+  - M2-10
+  - M5-02
+  - M1-15
+  kpis:
+  - 变更周期
+  - 库存呆滞率
+  - BOM准确率
+  standards:
+  - ISO 9001
+  - IATF 16949
+  - AIAG PPAP
+  data_objects:
+  - 变更单ECN
+  - BOM
+  - 工艺路线
+  - 库存
+  - 采购订单
+  links_count: 6
+  archive_dir: systems/M1-14
+  archive_files:
+  - systems/M1-14/README.md
+  - systems/M1-14/docs/README.md
+  - systems/M1-14/data/README.md
+  - systems/M1-14/files/README.md
+- id: M1-15
+  name: 技术文档与受控发放
+  abbr: DCC
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P1
+  description: 对体系文件、图纸、工艺文件、作业指导书做受控编号、审批、发放、回收与作废管理。
+  deploy: 本地/SaaS
+  weeks: 8-16 周
+  budget: 10-50 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 研发中心 / 工艺部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: OpenText Documentum
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M1-02
+  downstream:
+  - M3-04
+  - M5-01
+  kpis:
+  - 工程图纸发放准确率
+  - 客户投诉率
+  - 问题关闭及时率
+  standards:
+  - ISO 9001
+  - IATF 16949
+  - GMP
+  data_objects:
+  - 图文档
+  - 变更单ECN
+  - 质量记录
+  links_count: 6
+  archive_dir: systems/M1-15
+  archive_files:
+  - systems/M1-15/README.md
+  - systems/M1-15/docs/README.md
+  - systems/M1-15/data/README.md
+  - systems/M1-15/files/README.md
+- id: M1-16
+  name: 配方与工艺参数管理
+  abbr: Recipe/BOP
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P2
+  description: 流程行业（化工、食品、医药、新能源材料）的“工艺路线”：管理配方主数据、版本、参数范围与下发控制。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 40-200 万（参考）
+  industries:
+  - 流程
+  - 食品
+  - 医药
+  - 新能源
+  project:
+    owner: 研发中心 / 工艺部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 和利时
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M1-06
+  downstream:
+  - M7-02
+  - M3-01
+  - M12-08
+  - M5-02
+  kpis:
+  - 一次交检合格率
+  - 批次一致性
+  - 变更周期
+  standards:
+  - ISA-88/IEC 61512
+  - GMP
+  - 21 CFR Part 11
+  data_objects:
+  - 工艺配方
+  - 工艺路线
+  - 批次
+  - 质量记录
+  links_count: 6
+  archive_dir: systems/M1-16
+  archive_files:
+  - systems/M1-16/README.md
+  - systems/M1-16/docs/README.md
+  - systems/M1-16/data/README.md
+  - systems/M1-16/files/README.md
+- id: M1-17
+  name: 三维工艺仿真与虚拟调试
+  abbr: Virtual Commissioning
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P2
+  description: 在实物产线建成前，用三维仿真验证工艺路线、机器人可达性、节拍与PLC程序（数字孪生的设计阶段）。
+  deploy: 本地/高性能工作站
+  weeks: 12-24 周
+  budget: 50-200 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 电子
+  project:
+    owner: 研发中心 / 工艺部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 华天软件
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M1-07
+  downstream:
+  - M7-03
+  - M8-05
+  - M1-11
+  kpis:
+  - NPI按期率
+  - 节拍达成率
+  - 换型时间
+  standards:
+  - AutomationML
+  - IEC 61131-3
+  - ISO 10303 STEP
+  data_objects:
+  - CAD模型
+  - 工艺路线
+  - 项目
+  - 程序文件NC
+  links_count: 6
+  archive_dir: systems/M1-17
+  archive_files:
+  - systems/M1-17/README.md
+  - systems/M1-17/docs/README.md
+  - systems/M1-17/data/README.md
+  - systems/M1-17/files/README.md
+- id: M1-18
+  name: 材料与法规合规管理
+  abbr: IMDS/RoHS
+  category: M1
+  category_name: 研发设计与产品工程
+  layer: X-研发
+  layer_name: 横向 · 产品研发工程
+  priority: P2
+  description: 管理产品材料成分、有害物质、冲突矿产与碳足迹等合规数据，向客户和监管提交声明。
+  deploy: SaaS/本地
+  weeks: 8-16 周
+  budget: 15-60 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  project:
+    owner: 研发中心 / 工艺部
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: Assent
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M1-01
+  downstream:
+  - M2-10
+  - M5-01
+  - M1-14
+  kpis:
+  - 客户投诉率
+  - 变更周期
+  - NPI按期率
+  standards:
+  - REACH/RoHS
+  - IMDS
+  - ISO 14064/14067
+  data_objects:
+  - 物料主数据
+  - 供应商主数据
+  - 质量记录
+  - 图文档
+  links_count: 6
+  archive_dir: systems/M1-18
+  archive_files:
+  - systems/M1-18/README.md
+  - systems/M1-18/docs/README.md
+  - systems/M1-18/data/README.md
+  - systems/M1-18/files/README.md
+- id: M10-01
+  name: 财务共享与总账
+  abbr: Finance/GL
+  category: M10
+  category_name: 运营管理与财经人力
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P0
+  description: 企业“总账本”：总账、应收、应付、资产、成本、报表与共享中心作业，是经营结果的最终反映。
+  deploy: 本地/私有云
+  weeks: 24-52 周
+  budget: 100-800 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 财务部 / 人力资源部
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: 浪潮海岳
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M2-01
+  - M4-01
+  downstream:
+  - M10-02
+  - M10-03
+  - M10-04
+  - M10-06
+  - M10-14
+  kpis:
+  - 月结周期
+  - 费用报销周期
+  - 预算执行偏差
+  standards:
+  - ISO 9001
+  data_objects:
+  - 凭证
+  - 发票
+  - 合同
+  - 预算
+  - 资产卡片
+  links_count: 6
+  archive_dir: systems/M10-01
+  archive_files:
+  - systems/M10-01/README.md
+  - systems/M10-01/docs/README.md
+  - systems/M10-01/data/README.md
+  - systems/M10-01/files/README.md
+- id: M10-02
+  name: 管理会计与成本核算
+  abbr: Cost Accounting
+  category: M10
+  category_name: 运营管理与财经人力
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 算清单件/批次/工序的成本：标准成本、实际成本、作业成本与差异分析，支撑定价与降本。
+  deploy: 随ERP
+  weeks: 16-32 周
+  budget: 50-250 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 财务部 / 人力资源部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: Anaplan
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M10-01
+  - M2-01
+  - M3-05
+  - M5-11
+  downstream:
+  - M10-14
+  - M2-16
+  - M7-11
+  kpis:
+  - 质量成本率
+  - 库存周转天数
+  standards:
+  - ISO 22400
+  data_objects:
+  - 成本中心
+  - 成本核算单
+  - 工单
+  - 物料主数据
+  links_count: 6
+  archive_dir: systems/M10-02
+  archive_files:
+  - systems/M10-02/README.md
+  - systems/M10-02/docs/README.md
+  - systems/M10-02/data/README.md
+  - systems/M10-02/files/README.md
+- id: M10-03
+  name: 全面预算管理
+  abbr: Budgeting
+  category: M10
+  category_name: 运营管理与财经人力
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 从战略目标到年度预算、滚动预测、执行控制与分析调整的闭环，管住“钱花在哪”。
+  deploy: 本地/SaaS
+  weeks: 12-24 周
+  budget: 30-150 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 财务部 / 人力资源部
+    status: 建设中
+    progress: 68
+    phase: 二期（第 2 年）
+    vendor_sim: 金蝶
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M2-04
+  - M10-01
+  downstream:
+  - M10-01
+  - M10-12
+  - M7-11
+  kpis:
+  - 预算执行偏差
+  - 费用报销周期
+  - 月结周期
+  standards:
+  - ISO 9001
+  data_objects:
+  - 预算
+  - 成本中心
+  - 预算调整单
+  links_count: 6
+  archive_dir: systems/M10-03
+  archive_files:
+  - systems/M10-03/README.md
+  - systems/M10-03/docs/README.md
+  - systems/M10-03/data/README.md
+  - systems/M10-03/files/README.md
+- id: M10-04
+  name: 资金管理与司库
+  abbr: Treasury
+  category: M10
+  category_name: 运营管理与财经人力
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 管理银行账户、资金计划、收付款、票据、融资与外汇风险，让“钱”看得见、调得动、管得住。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 30-150 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 财务部 / 人力资源部
+    status: 建设中
+    progress: 37
+    phase: 二期（第 2 年）
+    vendor_sim: 九恒星
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M10-01
+  - M2-01
+  downstream:
+  - M10-01
+  - M10-06
+  kpis:
+  - 月结周期
+  standards:
+  - ISO/IEC 27001
+  data_objects:
+  - 银行账户
+  - 资金计划
+  - 收付款单
+  - 票据
+  links_count: 6
+  archive_dir: systems/M10-04
+  archive_files:
+  - systems/M10-04/README.md
+  - systems/M10-04/docs/README.md
+  - systems/M10-04/data/README.md
+  - systems/M10-04/files/README.md
+- id: M10-05
+  name: 费用报销与费控
+  abbr: Expense
+  category: M10
+  category_name: 运营管理与财经人力
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 差旅、招待、办公、采购等费用在线申请、报销、发票查验与自动入账，管住费用合规。
+  deploy: SaaS/本地
+  weeks: 8-16 周
+  budget: 15-80 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 财务部 / 人力资源部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: 每刻科技
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M10-01
+  - M10-09
+  - M10-07
+  downstream:
+  - M10-01
+  - M10-06
+  kpis:
+  - 费用报销周期
+  - 预算执行偏差
+  - 月结周期
+  standards:
+  - ISO 9001
+  data_objects:
+  - 费用申请单
+  - 发票
+  - 凭证
+  - 预算
+  links_count: 6
+  archive_dir: systems/M10-05
+  archive_files:
+  - systems/M10-05/README.md
+  - systems/M10-05/docs/README.md
+  - systems/M10-05/data/README.md
+  - systems/M10-05/files/README.md
+- id: M10-06
+  name: 税务管理与电子发票
+  abbr: Tax
+  category: M10
+  category_name: 运营管理与财经人力
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 管理增值税、企业所得税、出口退税等税种核算与申报，以及数电发票开具、接收与归档。
+  deploy: SaaS/本地
+  weeks: 8-16 周
+  budget: 15-80 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 财务部 / 人力资源部
+    status: 建设中
+    progress: 40
+    phase: 二期（第 2 年）
+    vendor_sim: 百望云
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M10-01
+  - M10-05
+  - M2-01
+  downstream:
+  - M10-01
+  - M2-15
+  kpis:
+  - 月结周期
+  standards:
+  - ISO 9001
+  data_objects:
+  - 发票
+  - 凭证
+  - 销售订单
+  - 采购订单
+  links_count: 6
+  archive_dir: systems/M10-06
+  archive_files:
+  - systems/M10-06/README.md
+  - systems/M10-06/docs/README.md
+  - systems/M10-06/data/README.md
+  - systems/M10-06/files/README.md
+- id: M10-07
+  name: 人力资源管理
+  abbr: HRM
+  category: M10
+  category_name: 运营管理与财经人力
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 组织架构、员工档案、入离调转、考勤排班、劳动合同与人事流程的数字化底座。
+  deploy: SaaS/本地
+  weeks: 12-24 周
+  budget: 30-150 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 财务部 / 人力资源部
+    status: 建设中
+    progress: 65
+    phase: 二期（第 2 年）
+    vendor_sim: SAP SuccessFactors
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream: []
+  downstream:
+  - M10-08
+  - M3-18
+  - M9-05
+  - M9-12
+  - M8-13
+  - M10-05
+  kpis:
+  - 人均产值
+  - 安全培训覆盖率
+  standards:
+  - ISO 45001
+  - ISO 9001
+  data_objects:
+  - 员工
+  - 组织架构
+  - 班次
+  - 培训记录
+  links_count: 6
+  archive_dir: systems/M10-07
+  archive_files:
+  - systems/M10-07/README.md
+  - systems/M10-07/docs/README.md
+  - systems/M10-07/data/README.md
+  - systems/M10-07/files/README.md
+- id: M10-08
+  name: 薪酬与绩效管理
+  abbr: Payroll/Performance
+  category: M10
+  category_name: 运营管理与财经人力
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 算工资（计时/计件/加班/津贴/绩效奖金）、做绩效考核与人力成本分析。
+  deploy: SaaS/本地
+  weeks: 8-16 周
+  budget: 15-80 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 财务部 / 人力资源部
+    status: 建设中
+    progress: 64
+    phase: 二期（第 2 年）
+    vendor_sim: 2号人事部
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M10-07
+  - M3-05
+  downstream:
+  - M10-07
+  - M3-18
+  kpis:
+  - 人均产值
+  standards:
+  - ISO 9001
+  data_objects:
+  - 员工
+  - 报工记录
+  links_count: 6
+  archive_dir: systems/M10-08
+  archive_files:
+  - systems/M10-08/README.md
+  - systems/M10-08/docs/README.md
+  - systems/M10-08/data/README.md
+  - systems/M10-08/files/README.md
+- id: M10-09
+  name: 协同办公与流程审批
+  abbr: OA/BPM
+  category: M10
+  category_name: 运营管理与财经人力
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 日常办公的门户：公文、审批、会议室、公告、移动办公与业务流程引擎（BPM）。
+  deploy: SaaS/本地
+  weeks: 8-16 周
+  budget: 15-80 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 财务部 / 人力资源部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: 企业微信
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M9-05
+  downstream:
+  - M10-05
+  - M10-10
+  - M9-11
+  - M8-08
+  kpis:
+  - 费用报销周期
+  standards:
+  - ISO/IEC 27001
+  - ISO 9001
+  data_objects:
+  - 流程定义
+  - 合同
+  links_count: 6
+  archive_dir: systems/M10-09
+  archive_files:
+  - systems/M10-09/README.md
+  - systems/M10-09/docs/README.md
+  - systems/M10-09/data/README.md
+  - systems/M10-09/files/README.md
+- id: M10-10
+  name: 合同管理
+  abbr: CLM
+  category: M10
+  category_name: 运营管理与财经人力
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P2
+  description: 合同起草、评审、签批、用印、归档、履约与到期提醒的全生命周期管理。
+  deploy: SaaS/本地
+  weeks: 8-16 周
+  budget: 15-80 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 财务部 / 人力资源部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 法大大
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M10-01
+  - M2-09
+  - M2-10
+  downstream:
+  - M10-09
+  - M10-01
+  - M10-11
+  kpis:
+  - 月结周期
+  standards:
+  - ISO 9001
+  - ISO/IEC 27001
+  data_objects:
+  - 合同
+  - 客户主数据
+  - 供应商主数据
+  - 用印记录
+  links_count: 6
+  archive_dir: systems/M10-10
+  archive_files:
+  - systems/M10-10/README.md
+  - systems/M10-10/docs/README.md
+  - systems/M10-10/data/README.md
+  - systems/M10-10/files/README.md
+- id: M10-11
+  name: 内控与审计管理
+  abbr: Internal Control
+  category: M10
+  category_name: 运营管理与财经人力
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P2
+  description: 梳理内控流程与风险点，做内审计划、审计底稿、问题整改与合规检查，满足SOX/内控规范要求。
+  deploy: 本地
+  weeks: 12-24 周
+  budget: 20-100 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 财务部 / 人力资源部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: TeamMate
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M10-01
+  - M10-10
+  - M10-09
+  downstream:
+  - M10-14
+  - M10-01
+  kpis:
+  - 隐患整改率
+  - 月结周期
+  standards:
+  - ISO/IEC 27001
+  - 等保2.0
+  data_objects:
+  - 审计日志
+  - 风险控制点
+  - 凭证
+  links_count: 6
+  archive_dir: systems/M10-11
+  archive_files:
+  - systems/M10-11/README.md
+  - systems/M10-11/docs/README.md
+  - systems/M10-11/data/README.md
+  - systems/M10-11/files/README.md
+- id: M10-12
+  name: 项目组合与投资管理
+  abbr: PPM
+  category: M10
+  category_name: 运营管理与财经人力
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P2
+  description: 管理数字化/技改/研发等项目的立项、预算、进度、资源与收益评估，做项目组合优先级排序。
+  deploy: SaaS/本地
+  weeks: 8-16 周
+  budget: 15-60 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 财务部 / 人力资源部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 泛微
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M2-06
+  - M10-03
+  downstream:
+  - M1-11
+  - M10-03
+  - M10-13
+  kpis:
+  - 预算执行偏差
+  - 研发项目按期率
+  standards:
+  - ISO 9001
+  - ISO 55001
+  data_objects:
+  - 项目
+  - 预算
+  - 成本中心
+  links_count: 6
+  archive_dir: systems/M10-12
+  archive_files:
+  - systems/M10-12/README.md
+  - systems/M10-12/docs/README.md
+  - systems/M10-12/data/README.md
+  - systems/M10-12/files/README.md
+- id: M10-13
+  name: 固定资产管理
+  abbr: Fixed Assets
+  category: M10
+  category_name: 运营管理与财经人力
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 固定资产的购置、验收、入账、折旧、调拨、盘点、减值与报废处置。
+  deploy: 随ERP
+  weeks: 8-16 周
+  budget: 15-60 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 财务部 / 人力资源部
+    status: 已上线
+    progress: 100
+    phase: 二期（第 2 年）
+    vendor_sim: SAP FI-AA
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M10-01
+  - M6-01
+  downstream:
+  - M6-01
+  - M10-01
+  - M10-14
+  kpis:
+  - 月结周期
+  standards:
+  - ISO 55001
+  data_objects:
+  - 资产卡片
+  - 设备台账
+  - 盘点记录
+  links_count: 6
+  archive_dir: systems/M10-13
+  archive_files:
+  - systems/M10-13/README.md
+  - systems/M10-13/docs/README.md
+  - systems/M10-13/data/README.md
+  - systems/M10-13/files/README.md
+- id: M10-14
+  name: 企业绩效管理与合并报表
+  abbr: EPM
+  category: M10
+  category_name: 运营管理与财经人力
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P2
+  description: 集团多法人合并报表、管理报表、预算与预测、经营分析的一体化平台。
+  deploy: SaaS/本地
+  weeks: 12-24 周
+  budget: 50-250 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 财务部 / 人力资源部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 浪潮
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M10-01
+  - M10-02
+  - M10-11
+  downstream:
+  - M10-01
+  - M7-11
+  kpis:
+  - 月结周期
+  - 预算执行偏差
+  standards:
+  - ISO 9001
+  data_objects:
+  - 凭证
+  - 预算
+  links_count: 6
+  archive_dir: systems/M10-14
+  archive_files:
+  - systems/M10-14/README.md
+  - systems/M10-14/docs/README.md
+  - systems/M10-14/data/README.md
+  - systems/M10-14/files/README.md
+- id: M10-15
+  name: 企业知识库与文档协同
+  abbr: Knowledge Base
+  category: M10
+  category_name: 运营管理与财经人力
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P2
+  description: 企业级文档协作、知识库、制度库、经验案例库与搜索，让“组织的记忆”不随人流失。
+  deploy: SaaS/本地
+  weeks: 6-12 周
+  budget: 5-40 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 财务部 / 人力资源部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: Confluence
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M10-09
+  - M8-04
+  downstream:
+  - M8-04
+  - M3-04
+  kpis:
+  - 人均产值
+  - 问题关闭及时率
+  standards:
+  - ISO 9001
+  - ISO/IEC 27001
+  data_objects:
+  - 知识条目
+  - 图文档
+  - 培训记录
+  links_count: 6
+  archive_dir: systems/M10-15
+  archive_files:
+  - systems/M10-15/README.md
+  - systems/M10-15/docs/README.md
+  - systems/M10-15/data/README.md
+  - systems/M10-15/files/README.md
+- id: M11-01
+  name: 客户关系管理
+  abbr: CRM
+  category: M11
+  category_name: 营销客户与售后服务
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P1
+  description: 管理客户档案、线索、商机、报价、合同、回款与客户服务，是销售过程的“单一事实源”。
+  deploy: SaaS/本地
+  weeks: 8-16 周
+  budget: 20-100 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 销售公司 / 客户服务部
+    status: 建设中
+    progress: 71
+    phase: 二期（第 2 年）
+    vendor_sim: 纷享销客
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream: []
+  downstream:
+  - M2-08
+  - M2-07
+  - M2-05
+  - M11-02
+  - M11-03
+  - M11-11
+  - M8-07
+  - M1-01
+  kpis:
+  - 订单准时交付率
+  - 客户投诉率
+  standards:
+  - ISO 9001
+  - ISO/IEC 27001
+  data_objects:
+  - 客户主数据
+  - 商机
+  - 报价单
+  - 合同
+  - 回款记录
+  links_count: 6
+  archive_dir: systems/M11-01
+  archive_files:
+  - systems/M11-01/README.md
+  - systems/M11-01/docs/README.md
+  - systems/M11-01/data/README.md
+  - systems/M11-01/files/README.md
+- id: M11-02
+  name: 经销商管理
+  abbr: DMS
+  category: M11
+  category_name: 营销客户与售后服务
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P1
+  description: 汽车/快消等渠道型企业管经销商：进销存、订单、返利、库存与终端，掌握渠道真实库存。
+  deploy: SaaS/本地
+  weeks: 12-24 周
+  budget: 30-150 万（参考）
+  industries:
+  - 汽车
+  - 通用
+  project:
+    owner: 销售公司 / 客户服务部
+    status: 建设中
+    progress: 62
+    phase: 二期（第 2 年）
+    vendor_sim: 用友
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M11-01
+  downstream:
+  - M2-08
+  - M11-06
+  - M11-07
+  - M11-10
+  kpis:
+  - 订单准时交付率
+  - 预测准确率
+  standards:
+  - EDI/EDIFACT
+  - GS1/EPCIS
+  data_objects:
+  - 销售订单
+  - 库存
+  links_count: 6
+  archive_dir: systems/M11-02
+  archive_files:
+  - systems/M11-02/README.md
+  - systems/M11-02/docs/README.md
+  - systems/M11-02/data/README.md
+  - systems/M11-02/files/README.md
+- id: M11-03
+  name: 配置报价
+  abbr: CPQ
+  category: M11
+  category_name: 营销客户与售后服务
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P1
+  description: 按客户需求做产品配置（选配/兼容性校验）、自动算价与折扣、生成报价单与合同，避免报错配错。
+  deploy: SaaS/本地
+  weeks: 12-24 周
+  budget: 30-150 万（参考）
+  industries:
+  - 装备
+  - 汽车
+  - 电子
+  project:
+    owner: 销售公司 / 客户服务部
+    status: 已上线
+    progress: 100
+    phase: 二期（第 2 年）
+    vendor_sim: SAP CPQ
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M11-01
+  - M8-11
+  - M2-07
+  downstream:
+  - M2-08
+  - M11-01
+  kpis:
+  - 报价准确率
+  - 订单准时交付率
+  standards:
+  - ISO 9001
+  data_objects:
+  - 报价单
+  - BOM
+  - 销售订单
+  - 客户主数据
+  links_count: 6
+  archive_dir: systems/M11-03
+  archive_files:
+  - systems/M11-03/README.md
+  - systems/M11-03/docs/README.md
+  - systems/M11-03/data/README.md
+  - systems/M11-03/files/README.md
+- id: M11-04
+  name: 客户门户与自助服务
+  abbr: Customer Portal
+  category: M11
+  category_name: 营销客户与售后服务
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P1
+  description: 给客户/经销商一个自助入口：查订单进度、下载报告与-COA、查物流、下单、报修、查追溯。
+  deploy: SaaS
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 销售公司 / 客户服务部
+    status: 建设中
+    progress: 72
+    phase: 二期（第 2 年）
+    vendor_sim: 销售易
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M3-08
+  - M4-12
+  - M4-09
+  - M5-12
+  downstream:
+  - M11-05
+  - M11-12
+  kpis:
+  - 客户投诉率
+  - 订单处理周期
+  standards:
+  - ISO/IEC 27001
+  - ISO 9001
+  data_objects:
+  - 客户主数据
+  - 销售订单
+  - 发货单
+  - 检验报告
+  links_count: 6
+  archive_dir: systems/M11-04
+  archive_files:
+  - systems/M11-04/README.md
+  - systems/M11-04/docs/README.md
+  - systems/M11-04/data/README.md
+  - systems/M11-04/files/README.md
+- id: M11-05
+  name: 售后服务与维修工单
+  abbr: Field Service
+  category: M11
+  category_name: 营销客户与售后服务
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P1
+  description: 管理安装、调试、维修、保养、退换货等现场服务工单：派单、备件、工时、费用与客户签字。
+  deploy: SaaS/本地
+  weeks: 8-16 周
+  budget: 20-100 万（参考）
+  industries:
+  - 装备
+  - 汽车
+  - 通用
+  project:
+    owner: 销售公司 / 客户服务部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: SAP Service
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M11-01
+  - M11-04
+  - M11-06
+  downstream:
+  - M11-07
+  - M11-06
+  - M11-11
+  kpis:
+  - 客户满意度
+  - 保修成本率
+  standards:
+  - ISO 9001
+  data_objects:
+  - 服务工单
+  - 客户主数据
+  - 备件
+  - 保修索赔单
+  links_count: 6
+  archive_dir: systems/M11-05
+  archive_files:
+  - systems/M11-05/README.md
+  - systems/M11-05/docs/README.md
+  - systems/M11-05/data/README.md
+  - systems/M11-05/files/README.md
+- id: M11-06
+  name: 备件服务与配件目录
+  abbr: Parts Catalog
+  category: M11
+  category_name: 营销客户与售后服务
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P1
+  description: 管理售后备件的目录、图册（爆炸图）、可替换关系、价格与可用库存，支撑服务备件销售。
+  deploy: 本地/SaaS
+  weeks: 12-24 周
+  budget: 30-120 万（参考）
+  industries:
+  - 装备
+  - 汽车
+  - 通用
+  project:
+    owner: 销售公司 / 客户服务部
+    status: 建设中
+    progress: 51
+    phase: 二期（第 2 年）
+    vendor_sim: 金蝶
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M11-02
+  - M11-05
+  - M4-01
+  downstream:
+  - M11-05
+  - M11-07
+  kpis:
+  - 客户满意度
+  - 库存周转天数
+  standards:
+  - GS1/EPCIS
+  - ISO 9001
+  data_objects:
+  - 备件
+  - BOM
+  - 图文档
+  - 销售订单
+  links_count: 6
+  archive_dir: systems/M11-06
+  archive_files:
+  - systems/M11-06/README.md
+  - systems/M11-06/docs/README.md
+  - systems/M11-06/data/README.md
+  - systems/M11-06/files/README.md
+- id: M11-07
+  name: 保修索赔管理
+  abbr: Warranty
+  category: M11
+  category_name: 营销客户与售后服务
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P1
+  description: 管理客户保修申请、故障鉴定、索赔审核、供应商追偿（0km/售后索赔）与保修成本分析。
+  deploy: SaaS/本地
+  weeks: 10-20 周
+  budget: 20-100 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 电子
+  project:
+    owner: 销售公司 / 客户服务部
+    status: 建设中
+    progress: 64
+    phase: 二期（第 2 年）
+    vendor_sim: 树根互联
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M11-05
+  - M5-12
+  - M5-07
+  - M3-09
+  downstream:
+  - M10-01
+  - M5-09
+  - M11-11
+  kpis:
+  - 保修成本率
+  - 客户投诉率
+  - 客户PPM
+  standards:
+  - ISO 9001
+  - IATF 16949
+  data_objects:
+  - 保修索赔单
+  - 服务工单
+  - 序列号
+  - 供应商主数据
+  links_count: 6
+  archive_dir: systems/M11-07
+  archive_files:
+  - systems/M11-07/README.md
+  - systems/M11-07/docs/README.md
+  - systems/M11-07/data/README.md
+  - systems/M11-07/files/README.md
+- id: M11-08
+  name: 呼叫中心与智能客服
+  abbr: Contact Center
+  category: M11
+  category_name: 营销客户与售后服务
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P2
+  description: 统一电话、在线客服、邮件、企微等渠道，做客户咨询、报修受理、工单转派与满意度回访。
+  deploy: SaaS
+  weeks: 6-12 周
+  budget: 10-50 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 销售公司 / 客户服务部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: Salesforce Service Cloud
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M11-01
+  - M8-04
+  downstream:
+  - M11-05
+  - M11-11
+  kpis:
+  - 客户满意度
+  - 客户投诉率
+  standards:
+  - ISO/IEC 27001
+  data_objects:
+  - 服务工单
+  - 客户主数据
+  - 知识条目
+  links_count: 6
+  archive_dir: systems/M11-08
+  archive_files:
+  - systems/M11-08/README.md
+  - systems/M11-08/docs/README.md
+  - systems/M11-08/data/README.md
+  - systems/M11-08/files/README.md
+- id: M11-09
+  name: 远程运维与设备联网服务
+  abbr: Remote Service
+  category: M11
+  category_name: 营销客户与售后服务
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P1
+  description: 通过设备联网远程监测已售设备的运行状态、故障预警、远程诊断与OTA升级，把“卖设备”变成“卖服务”。
+  deploy: 云
+  weeks: 12-24 周
+  budget: 50-200 万（参考）
+  industries:
+  - 装备
+  - 汽车
+  - 通用
+  project:
+    owner: 销售公司 / 客户服务部
+    status: 建设中
+    progress: 48
+    phase: 二期（第 2 年）
+    vendor_sim: 蘑菇物联
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M7-07
+  - M8-06
+  - M11-06
+  downstream:
+  - M11-05
+  - M6-02
+  - M8-06
+  kpis:
+  - 设备可用率
+  - 客户满意度
+  standards:
+  - IEC 62443
+  - OPC UA/IEC 62541
+  data_objects:
+  - 设备台账
+  - 时序数据点
+  - 服务工单
+  - 备件
+  links_count: 6
+  archive_dir: systems/M11-09
+  archive_files:
+  - systems/M11-09/README.md
+  - systems/M11-09/docs/README.md
+  - systems/M11-09/data/README.md
+  - systems/M11-09/files/README.md
+- id: M11-10
+  name: B2B渠道订货平台
+  abbr: B2B Ordering
+  category: M11
+  category_name: 营销客户与售后服务
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P2
+  description: 面向经销商/大客户的在线订货商城：商品目录、协议价、库存可见、在线下单与支付对账。
+  deploy: SaaS
+  weeks: 8-16 周
+  budget: 20-100 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 销售公司 / 客户服务部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: Adobe Commerce
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M11-01
+  - M2-08
+  downstream:
+  - M2-08
+  - M4-01
+  - M11-02
+  kpis:
+  - 订单处理周期
+  - 订单准时交付率
+  - 客户满意度
+  standards:
+  - EDI/EDIFACT
+  - ISO/IEC 27001
+  data_objects:
+  - 销售订单
+  - 客户主数据
+  - 库存
+  links_count: 6
+  archive_dir: systems/M11-10
+  archive_files:
+  - systems/M11-10/README.md
+  - systems/M11-10/docs/README.md
+  - systems/M11-10/data/README.md
+  - systems/M11-10/files/README.md
+- id: M11-11
+  name: 客户质量与满意度管理
+  abbr: VOC/Complaints
+  category: M11
+  category_name: 营销客户与售后服务
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P2
+  description: 统一受理客户投诉、退货、满意度调查与NPS，做客户之声分析并驱动内部改进（8D）。
+  deploy: SaaS
+  weeks: 6-12 周
+  budget: 10-50 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 销售公司 / 客户服务部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: Qualtrics
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M11-01
+  - M11-05
+  - M11-08
+  downstream:
+  - M5-09
+  - M11-01
+  - M5-14
+  kpis:
+  - 客户满意度
+  - 客户投诉率
+  - 问题关闭及时率
+  standards:
+  - ISO 9001
+  data_objects:
+  - 客户投诉
+  - 满意度调查
+  - CAPA单
+  - 服务工单
+  links_count: 6
+  archive_dir: systems/M11-11
+  archive_files:
+  - systems/M11-11/README.md
+  - systems/M11-11/docs/README.md
+  - systems/M11-11/data/README.md
+  - systems/M11-11/files/README.md
+- id: M11-12
+  name: 产品防伪溯源平台
+  abbr: Anti-counterfeit/Trace
+  category: M11
+  category_name: 营销客户与售后服务
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P2
+  description: 给每件产品赋唯一码，消费者/客户扫码可查真伪、生产批次、质检报告与流向，企业可做防窜货分析。
+  deploy: 云
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 食品
+  - 医药
+  - 通用
+  project:
+    owner: 销售公司 / 客户服务部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: TraceLink
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M3-08
+  - M3-15
+  - M7-14
+  downstream:
+  - M11-04
+  kpis:
+  - 客户投诉率
+  - 追溯完成时间
+  standards:
+  - GS1/EPCIS
+  - UDI
+  data_objects:
+  - 序列号
+  - 批次
+  - 检验报告
+  - 发货单
+  links_count: 6
+  archive_dir: systems/M11-12
+  archive_files:
+  - systems/M11-12/README.md
+  - systems/M11-12/docs/README.md
+  - systems/M11-12/data/README.md
+  - systems/M11-12/files/README.md
+- id: M12-01
+  name: 半导体制造执行系统
+  abbr: Semi MES
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 面向晶圆/封测厂的专用MES：管理Wafer/Lot/Carrier流转、机台派工、Recipe绑定、在制品与良率。
+  deploy: 本地
+  weeks: 24-52 周
+  budget: 300-2000 万（参考）
+  industries:
+  - 电子/半导体
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: 上扬软件
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M12-02
+  - M12-03
+  downstream:
+  - M12-02
+  - M12-03
+  - M12-04
+  - M12-05
+  kpis:
+  - OEE
+  - 生产周期
+  - 报废率
+  standards:
+  - SEMI E5/E30
+  - SEMI E10
+  - ISA-95/IEC 62264
+  data_objects:
+  - 批次
+  - 工单
+  - 工艺配方
+  - 设备台账
+  - 在制品
+  links_count: 6
+  archive_dir: systems/M12-01
+  archive_files:
+  - systems/M12-01/README.md
+  - systems/M12-01/docs/README.md
+  - systems/M12-01/data/README.md
+  - systems/M12-01/files/README.md
+- id: M12-02
+  name: 设备自动化程序
+  abbr: EAP
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: L2
+  layer_name: L2 监控与数据采集层
+  priority: P2
+  description: 半导体/面板设备与MES之间的“翻译官”：通过SECS/GEM把机台状态、Recipe、Wafer数据与MES实时联动。
+  deploy: 本地
+  weeks: 16-32 周
+  budget: 100-500 万（参考）
+  industries:
+  - 电子/半导体
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 上扬软件
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M12-01
+  - M7-03
+  downstream:
+  - M12-01
+  - M12-03
+  - M12-04
+  - M12-05
+  kpis:
+  - 设备联网率
+  - OEE
+  - 数据采集完整率
+  standards:
+  - SEMI E5/E30
+  - SEMI E10
+  - IEC 62443
+  data_objects:
+  - 设备台账
+  - 程序文件NC
+  - 报警记录
+  - 工艺配方
+  links_count: 6
+  archive_dir: systems/M12-02
+  archive_files:
+  - systems/M12-02/README.md
+  - systems/M12-02/docs/README.md
+  - systems/M12-02/data/README.md
+  - systems/M12-02/files/README.md
+- id: M12-03
+  name: 良率管理与分析
+  abbr: YMS
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 汇总晶圆测试（CP）/成品测试（FT）与制程数据，做良率分析、缺陷分析与根因定位。
+  deploy: 本地/私有云
+  weeks: 16-32 周
+  budget: 100-500 万（参考）
+  industries:
+  - 电子/半导体
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 试点中
+    progress: 20
+    phase: 三期（第 3 年）
+    vendor_sim: Siemens
+    milestone: 选定 1 条产线/1 个车间试点；待办：评估试点效果、再决定推广
+  upstream:
+  - M12-01
+  - M12-02
+  - M12-05
+  downstream:
+  - M12-04
+  - M5-03
+  kpis:
+  - 良率
+  - 客户PPM
+  - 报废率
+  standards:
+  - SEMI E10
+  - ISO 9001
+  data_objects:
+  - 质检图片
+  - 批次
+  - 质量记录
+  - 时序数据点
+  links_count: 6
+  archive_dir: systems/M12-03
+  archive_files:
+  - systems/M12-03/README.md
+  - systems/M12-03/docs/README.md
+  - systems/M12-03/data/README.md
+  - systems/M12-03/files/README.md
+- id: M12-04
+  name: 先进过程控制
+  abbr: APC（半导体）
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: L2
+  layer_name: L2 监控与数据采集层
+  priority: P2
+  description: 半导体制造的“自动调参”：用Run-to-Run控制与模型预测，实时修正机台工艺参数，稳定良率。
+  deploy: 本地
+  weeks: 16-32 周
+  budget: 100-500 万（参考）
+  industries:
+  - 电子/半导体
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: 上扬软件
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M12-01
+  - M12-02
+  - M12-03
+  downstream:
+  - M12-01
+  - M12-03
+  kpis:
+  - 良率
+  - Cpk
+  - 报废率
+  standards:
+  - SEMI E5/E30
+  - ISA-88/IEC 61512
+  data_objects:
+  - 工艺配方
+  - 时序数据点
+  - 模型版本
+  - 质量记录
+  links_count: 6
+  archive_dir: systems/M12-04
+  archive_files:
+  - systems/M12-04/README.md
+  - systems/M12-04/docs/README.md
+  - systems/M12-04/data/README.md
+  - systems/M12-04/files/README.md
+- id: M12-05
+  name: 故障检测与分类
+  abbr: FDC
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: L2
+  layer_name: L2 监控与数据采集层
+  priority: P2
+  description: 实时监测机台传感器数据（温度/压力/功率/流量），用统计与模型方法识别异常并分类告警，防止批量报废。
+  deploy: 本地
+  weeks: 12-24 周
+  budget: 80-300 万（参考）
+  industries:
+  - 电子/半导体
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 试点中
+    progress: 20
+    phase: 三期（第 3 年）
+    vendor_sim: PDF Solutions
+    milestone: 选定 1 条产线/1 个车间试点；待办：评估试点效果、再决定推广
+  upstream:
+  - M12-02
+  - M12-01
+  downstream:
+  - M12-03
+  - M12-04
+  - M6-02
+  kpis:
+  - 报废率
+  - 设备可用率
+  - OEE
+  standards:
+  - SEMI E5/E30
+  - SEMI E10
+  data_objects:
+  - 报警记录
+  - 时序数据点
+  - 设备台账
+  - 质量记录
+  links_count: 6
+  archive_dir: systems/M12-05
+  archive_files:
+  - systems/M12-05/README.md
+  - systems/M12-05/docs/README.md
+  - systems/M12-05/data/README.md
+  - systems/M12-05/files/README.md
+- id: M12-06
+  name: SMT贴片制程管控
+  abbr: SMT/IPC-CFX
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 电子SMT产线的全过程制程管控：上料防错、锡膏印刷SPI、贴片AOI、回流焊参数与全流程条码追溯。
+  deploy: 本地
+  weeks: 12-24 周
+  budget: 50-250 万（参考）
+  industries:
+  - 电子
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: Omron
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M3-14
+  - M3-01
+  - M3-07
+  downstream:
+  - M3-01
+  - M5-03
+  - M5-02
+  kpis:
+  - 直通率
+  - 客户PPM
+  - 换型时间
+  standards:
+  - IPC-CFX
+  - IPC-A-610
+  - IEC 62443
+  data_objects:
+  - 工单
+  - 质检图片
+  - 上料记录
+  - 工艺配方
+  links_count: 6
+  archive_dir: systems/M12-06
+  archive_files:
+  - systems/M12-06/README.md
+  - systems/M12-06/docs/README.md
+  - systems/M12-06/data/README.md
+  - systems/M12-06/files/README.md
+- id: M12-07
+  name: 锂电池制造执行系统
+  abbr: Li-ion MES
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 锂电（前段涂布/辊压/分切、中段卷绕/叠片/入壳、后段注液/化成/分容）的批次追溯、工艺参数与不良管控。
+  deploy: 本地/私有云
+  weeks: 24-48 周
+  budget: 200-1000 万（参考）
+  industries:
+  - 新能源
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 试点中
+    progress: 20
+    phase: 三期（第 3 年）
+    vendor_sim: 黑湖智造
+    milestone: 选定 1 条产线/1 个车间试点；待办：评估试点效果、再决定推广
+  upstream:
+  - M3-01
+  - M5-02
+  - M5-03
+  - M6-04
+  downstream:
+  - M3-09
+  - M5-12
+  - M6-07
+  kpis:
+  - 直通率
+  - 客户PPM
+  - 报废率
+  - 能耗单耗
+  standards:
+  - ISO 9001
+  - IATF 16949
+  - ISA-95/IEC 62264
+  data_objects:
+  - 批次
+  - 序列号
+  - 工艺配方
+  - 检验批
+  - 时序数据点
+  links_count: 6
+  archive_dir: systems/M12-07
+  archive_files:
+  - systems/M12-07/README.md
+  - systems/M12-07/docs/README.md
+  - systems/M12-07/data/README.md
+  - systems/M12-07/files/README.md
+- id: M12-08
+  name: 制药MES与电子批记录
+  abbr: Pharma MES/EBR
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: GMP药厂的MES：以电子批记录（EBR）为核心，管生产指令、工序放行、物料称量、偏差与电子签名。
+  deploy: 本地/私有云
+  weeks: 24-52 周
+  budget: 300-1500 万（参考）
+  industries:
+  - 医药
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 试点中
+    progress: 20
+    phase: 三期（第 3 年）
+    vendor_sim: Rockwell FactoryTalk PharmaSuite
+    milestone: 选定 1 条产线/1 个车间试点；待办：评估试点效果、再决定推广
+  upstream:
+  - M1-16
+  - M3-01
+  - M5-01
+  - M5-06
+  downstream:
+  - M5-09
+  - M3-09
+  - M5-12
+  kpis:
+  - 客户投诉率
+  standards:
+  - GMP
+  - 21 CFR Part 11
+  - EU GMP Annex 11
+  - GAMP 5
+  - ISA-88/IEC 61512
+  data_objects:
+  - 批次
+  - 工艺配方
+  - 检验批
+  links_count: 6
+  archive_dir: systems/M12-08
+  archive_files:
+  - systems/M12-08/README.md
+  - systems/M12-08/docs/README.md
+  - systems/M12-08/data/README.md
+  - systems/M12-08/files/README.md
+- id: M12-09
+  name: 食品饮料追溯与HACCP管理
+  abbr: Food Trace/HACCP
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 食品饮料行业的质量与安全管控：CCP关键控制点监控、批次效期、配方管理、防混料与全链路追溯。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 50-250 万（参考）
+  industries:
+  - 食品
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: Infor
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M3-09
+  - M5-02
+  - M12-08
+  downstream:
+  - M5-12
+  - M11-12
+  kpis:
+  - 客户投诉率
+  - 报废率
+  - 追溯完成时间
+  standards:
+  - ISO 22000
+  - HACCP
+  - ISO 9001
+  data_objects:
+  - 批次
+  - 工艺配方
+  - 检验批
+  - 检验报告
+  links_count: 6
+  archive_dir: systems/M12-09
+  archive_files:
+  - systems/M12-09/README.md
+  - systems/M12-09/docs/README.md
+  - systems/M12-09/data/README.md
+  - systems/M12-09/files/README.md
+- id: M12-10
+  name: 冶金过程控制L2/L3
+  abbr: Metallurgy L2/L3
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: L2
+  layer_name: L2 监控与数据采集层
+  priority: P2
+  description: 钢铁/有色冶金的产线过程控制（L2）与制造执行（L3）：从炉次、浇次到轧制的物料跟踪、模型控制与质量判定。
+  deploy: 本地
+  weeks: 24-52 周
+  budget: 300-2000 万（参考）
+  industries:
+  - 冶金
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: TMEIC
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M7-02
+  - M7-01
+  - M7-06
+  downstream:
+  - M3-01
+  - M6-07
+  - M5-03
+  - M7-11
+  kpis:
+  - 能耗单耗
+  - OEE
+  standards:
+  - ISA-95/IEC 62264
+  - ISO 9001
+  - OPC UA/IEC 62541
+  data_objects:
+  - 批次
+  - 工艺配方
+  - 时序数据点
+  - 检验批
+  - 设备台账
+  links_count: 6
+  archive_dir: systems/M12-10
+  archive_files:
+  - systems/M12-10/README.md
+  - systems/M12-10/docs/README.md
+  - systems/M12-10/data/README.md
+  - systems/M12-10/files/README.md
+- id: M12-11
+  name: 化工先进过程控制与流程模拟
+  abbr: APC/Simulation
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: L2
+  layer_name: L2 监控与数据采集层
+  priority: P2
+  description: 流程工业的“自动驾驶”：模型预测控制（MPC）、软测量与流程模拟优化（化工/炼化/制药/新能源材料）。
+  deploy: 本地
+  weeks: 24-52 周
+  budget: 200-1000 万（参考）
+  industries:
+  - 流程
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: 和利时
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M7-02
+  - M7-06
+  downstream:
+  - M1-16
+  - M6-07
+  - M8-03
+  kpis:
+  - 装置平稳率
+  - 能耗单耗
+  standards:
+  - ISA-95/IEC 62264
+  - IEC 61511/ISA-84
+  - ISA-88/IEC 61512
+  data_objects:
+  - 工艺配方
+  - 时序数据点
+  - 模型版本
+  - 能源表计读数
+  links_count: 6
+  archive_dir: systems/M12-11
+  archive_files:
+  - systems/M12-11/README.md
+  - systems/M12-11/docs/README.md
+  - systems/M12-11/data/README.md
+  - systems/M12-11/files/README.md
+- id: M12-12
+  name: ETO项目型制造管理
+  abbr: ETO/Project Mfg
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 按单设计/按单制造的装备行业：以项目为主线管设计、采购、投料、生产、发运与现场安装验收。
+  deploy: 本地/私有云
+  weeks: 16-32 周
+  budget: 80-400 万（参考）
+  industries:
+  - 装备
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 思普PLM
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M1-11
+  - M1-07
+  - M2-01
+  - M3-01
+  downstream:
+  - M2-01
+  - M3-01
+  - M10-12
+  - M4-12
+  kpis:
+  - 订单准时交付率
+  - 研发项目按期率
+  standards:
+  - ISO 9001
+  - ISO 10303 STEP
+  data_objects:
+  - 项目
+  - BOM
+  - 采购订单
+  - 工单
+  - 成本中心
+  links_count: 6
+  archive_dir: systems/M12-12
+  archive_files:
+  - systems/M12-12/README.md
+  - systems/M12-12/docs/README.md
+  - systems/M12-12/data/README.md
+  - systems/M12-12/files/README.md
+- id: M12-13
+  name: 模具全生命周期管理
+  abbr: Mold Management
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 管理模具从开发、试模（T0/T1）、验收、领用生产、保养维修、寿命到报废的全过程。
+  deploy: 本地/SaaS
+  weeks: 8-16 周
+  budget: 15-60 万（参考）
+  industries:
+  - 汽车
+  - 机械加工
+  - 装备
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: SAP PM
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M1-01
+  - M3-13
+  downstream:
+  - M3-13
+  - M6-02
+  - M1-05
+  kpis:
+  - 换型时间
+  - 报废率
+  - 一次交检合格率
+  standards:
+  - ISO 9001
+  - IATF 16949
+  data_objects:
+  - 模具
+  - 维修工单
+  - 工单
+  - 检验批
+  links_count: 6
+  archive_dir: systems/M12-13
+  archive_files:
+  - systems/M12-13/README.md
+  - systems/M12-13/docs/README.md
+  - systems/M12-13/data/README.md
+  - systems/M12-13/files/README.md
+- id: M12-14
+  name: 增材制造管理平台
+  abbr: AM/3D Printing
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 管理3D打印从模型预处理、切片排版、打印任务、粉末批次、后处理到质检的全流程。
+  deploy: 本地
+  weeks: 8-16 周
+  budget: 20-100 万（参考）
+  industries:
+  - 装备
+  - 航空
+  - 医疗器械
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 3D Systems
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M1-03
+  - M1-05
+  - M3-01
+  downstream:
+  - M3-01
+  - M5-02
+  - M1-07
+  kpis:
+  - 设备可用率
+  - 一次交检合格率
+  - 报废率
+  standards:
+  - ISO 10303 STEP
+  - ISO 9001
+  data_objects:
+  - CAD模型
+  - 工艺配方
+  - 批次
+  - 设备台账
+  - 质检图片
+  links_count: 6
+  archive_dir: systems/M12-14
+  archive_files:
+  - systems/M12-14/README.md
+  - systems/M12-14/docs/README.md
+  - systems/M12-14/data/README.md
+  - systems/M12-14/files/README.md
+- id: M12-15
+  name: 智能制造能力成熟度评估
+  abbr: CMMM
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P1
+  description: 按GB/T 39116/39117对工厂的“人员、技术、资源、制造”四能力域做成熟度评估（一级到五级），定位短板与建设路径。
+  deploy: SaaS/咨询
+  weeks: 4-12 周
+  budget: 10-50 万（参考，咨询+评估）
+  industries:
+  - 通用
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 已上线
+    progress: 100
+    phase: 二期（第 2 年）
+    vendor_sim: CMMM 官方评估机构
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M6-07
+  - M6-09
+  - M7-11
+  downstream:
+  - M12-16
+  - M10-12
+  kpis:
+  - OEE
+  - 数据采集完整率
+  standards:
+  - GB/T 39116 CMMM
+  - GB/T 23001 两化融合
+  - GB/T 36132
+  data_objects:
+  - 评估报告
+  - 指标定义
+  - 隐患整改单
+  - 项目
+  links_count: 6
+  archive_dir: systems/M12-15
+  archive_files:
+  - systems/M12-15/README.md
+  - systems/M12-15/docs/README.md
+  - systems/M12-15/data/README.md
+  - systems/M12-15/files/README.md
+- id: M12-16
+  name: 数字化转型规划与项目治理
+  abbr: Digital Transformation
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P2
+  description: 企业数字化转型的顶层设计：现状诊断、蓝图规划、项目蓝图与路线图、投资预算、组织与治理机制。
+  deploy: 咨询+工具
+  weeks: 12-24 周
+  budget: 50-300 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: BCG
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M12-15
+  - M10-12
+  - M7-11
+  downstream:
+  - M12-15
+  - M10-12
+  - M1-11
+  kpis:
+  - 预算执行偏差
+  - OEE
+  - 订单准时交付率
+  standards:
+  - GB/T 39116 CMMM
+  - GB/T 23001 两化融合
+  - ISO 9001
+  data_objects:
+  - 项目
+  - 预算
+  - 指标定义
+  - 评估报告
+  links_count: 6
+  archive_dir: systems/M12-16
+  archive_files:
+  - systems/M12-16/README.md
+  - systems/M12-16/docs/README.md
+  - systems/M12-16/data/README.md
+  - systems/M12-16/files/README.md
+- id: M12-17
+  name: 两化融合与DCMM评估
+  abbr: Integration/DCMM
+  category: M12
+  category_name: 行业专用与转型治理
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P2
+  description: 按GB/T 23001（两化融合管理体系）与GB/T 36073（DCMM数据管理能力成熟度）做体系贯标、评估与数据治理提升。
+  deploy: 咨询+工具
+  weeks: 8-24 周
+  budget: 20-80 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 战略企管部 / 数字化办
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 中国信通院
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M7-12
+  - M7-09
+  downstream:
+  - M12-15
+  - M12-16
+  - M7-11
+  kpis:
+  - 数据采集完整率
+  - 主数据准确率
+  - 成熟度等级
+  standards:
+  - GB/T 23001 两化融合
+  - GB/T 36073 DCMM
+  - GB/T 39116 CMMM
+  data_objects:
+  - 评估报告
+  - 指标定义
+  - 数据资产目录
+  - 主数据映射
+  links_count: 6
+  archive_dir: systems/M12-17
+  archive_files:
+  - systems/M12-17/README.md
+  - systems/M12-17/docs/README.md
+  - systems/M12-17/data/README.md
+  - systems/M12-17/files/README.md
+- id: M2-01
+  name: 企业资源计划
+  abbr: ERP
+  category: M2
+  category_name: 计划与供应链
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P0
+  description: 企业经营的主干系统：把销售、采购、库存、生产、财务、成本串成一套账，是所有业务单据的“总账本”。
+  deploy: 本地/私有云
+  weeks: 24-52 周
+  budget: 100-1000 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 计划物流部 / 采购部
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: Microsoft Dynamics 365
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M11-01
+  - M11-03
+  - M2-08
+  downstream:
+  - M2-02
+  - M2-10
+  - M10-01
+  - M4-01
+  - M3-01
+  - M5-01
+  - M7-09
+  kpis:
+  - 月结周期
+  - 库存准确率
+  - 订单准时交付率
+  - 库存周转天数
+  standards:
+  - ISO 9001
+  - IATF 16949
+  data_objects:
+  - 物料主数据
+  - BOM
+  - 工艺路线
+  - 销售订单
+  - 采购订单
+  - 库存
+  - 凭证
+  links_count: 6
+  archive_dir: systems/M2-01
+  archive_files:
+  - systems/M2-01/README.md
+  - systems/M2-01/docs/README.md
+  - systems/M2-01/data/README.md
+  - systems/M2-01/files/README.md
+- id: M2-02
+  name: 物料需求计划
+  abbr: MRP
+  category: M2
+  category_name: 计划与供应链
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P0
+  description: 根据订单/预测、BOM、库存、在途与提前期，倒推“什么物料、何时、需要多少”，生成采购与生产建议。
+  deploy: 随ERP
+  weeks: 随ERP或8-16 周
+  budget: 随ERP（参考）
+  industries:
+  - 通用
+  project:
+    owner: 计划物流部 / 采购部
+    status: 试运行
+    progress: 90
+    phase: 一期（第 1 年）
+    vendor_sim: 用友MRP
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M2-01
+  - M2-05
+  - M1-01
+  - M4-01
+  - M2-10
+  downstream:
+  - M2-03
+  - M2-12
+  - M2-14
+  - M2-01
+  kpis:
+  - 物料齐套率
+  - 库存周转天数
+  - 计划达成率
+  standards:
+  - ISA-95/IEC 62264
+  data_objects:
+  - BOM
+  - 库存
+  - 采购订单
+  - 生产订单
+  - 物料主数据
+  links_count: 6
+  archive_dir: systems/M2-02
+  archive_files:
+  - systems/M2-02/README.md
+  - systems/M2-02/docs/README.md
+  - systems/M2-02/data/README.md
+  - systems/M2-02/files/README.md
+- id: M2-03
+  name: 高级计划与排程
+  abbr: APS
+  category: M2
+  category_name: 计划与供应链
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P0
+  description: 在有限产能、有限物料、换型与交期约束下，用算法排出“哪条线、哪个订单、什么顺序、何时开工”的详细计划。
+  deploy: 本地/私有云
+  weeks: 16-32 周
+  budget: 80-400 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 电子
+  - 新能源
+  project:
+    owner: 计划物流部 / 采购部
+    status: 试运行
+    progress: 90
+    phase: 一期（第 1 年）
+    vendor_sim: Kinaxis
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M2-02
+  - M2-06
+  - M3-01
+  - M6-02
+  - M2-08
+  downstream:
+  - M3-01
+  - M3-03
+  - M2-07
+  kpis:
+  - 订单准时交付率
+  - 计划达成率
+  - 换型时间
+  - 产能利用率
+  standards:
+  - ISA-95/IEC 62264
+  - ISO 22400
+  data_objects:
+  - 生产订单
+  - 工单
+  - 工艺路线
+  - 工作中心
+  - 资源
+  - 班次
+  links_count: 6
+  archive_dir: systems/M2-03
+  archive_files:
+  - systems/M2-03/README.md
+  - systems/M2-03/docs/README.md
+  - systems/M2-03/data/README.md
+  - systems/M2-03/files/README.md
+- id: M2-04
+  name: 产销协同计划
+  abbr: S&OP
+  category: M2
+  category_name: 计划与供应链
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 每月把销售预测、生产计划、采购计划、库存目标与财务预算拉到一张桌子上对齐，形成统一版本的需求与供应计划。
+  deploy: SaaS/本地
+  weeks: 12-24 周
+  budget: 30-150 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 计划物流部 / 采购部
+    status: 建设中
+    progress: 71
+    phase: 二期（第 2 年）
+    vendor_sim: Blue Yonder
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M2-05
+  - M2-01
+  - M11-01
+  downstream:
+  - M2-01
+  - M2-03
+  - M2-06
+  kpis:
+  - 预测准确率
+  - 订单准时交付率
+  - 产能利用率
+  standards:
+  - ISA-95/IEC 62264
+  data_objects:
+  - BOM
+  - 生产订单
+  - 库存
+  - 预算
+  - 销售订单
+  links_count: 6
+  archive_dir: systems/M2-04
+  archive_files:
+  - systems/M2-04/README.md
+  - systems/M2-04/docs/README.md
+  - systems/M2-04/data/README.md
+  - systems/M2-04/files/README.md
+- id: M2-05
+  name: 需求预测与计划
+  abbr: Demand Planning
+  category: M2
+  category_name: 计划与供应链
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 用历史销量、订单、渠道库存与市场信号预测未来需求，输出 SKU/月/周维度的预测基线。
+  deploy: SaaS/私有云
+  weeks: 8-20 周
+  budget: 30-200 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 计划物流部 / 采购部
+    status: 建设中
+    progress: 56
+    phase: 二期（第 2 年）
+    vendor_sim: 阿里云
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M11-01
+  - M2-01
+  - M2-08
+  downstream:
+  - M2-04
+  - M2-02
+  - M2-14
+  kpis:
+  - 预测准确率
+  - 库存周转天数
+  - 订单准时交付率
+  standards:
+  - ISO 22400
+  data_objects:
+  - 销售订单
+  - 物料主数据
+  - 库存
+  - 客户主数据
+  links_count: 6
+  archive_dir: systems/M2-05
+  archive_files:
+  - systems/M2-05/README.md
+  - systems/M2-05/docs/README.md
+  - systems/M2-05/data/README.md
+  - systems/M2-05/files/README.md
+- id: M2-06
+  name: 产能规划与负荷平衡
+  abbr: CRP/RCCP
+  category: M2
+  category_name: 计划与供应链
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 把需求换算成设备/人员/工时的负荷，识别瓶颈工作中心与产能缺口，支撑中长期投资与加班/外协决策。
+  deploy: 随ERP/APS
+  weeks: 8-16 周
+  budget: 30-120 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 电子
+  project:
+    owner: 计划物流部 / 采购部
+    status: 建设中
+    progress: 78
+    phase: 二期（第 2 年）
+    vendor_sim: 赛意
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M2-04
+  - M3-01
+  - M6-02
+  - M2-01
+  downstream:
+  - M2-03
+  - M2-04
+  - M10-12
+  kpis:
+  - 产能利用率
+  - 订单准时交付率
+  - 计划达成率
+  standards:
+  - ISA-95/IEC 62264
+  data_objects:
+  - 工作中心
+  - 资源
+  - 工艺路线
+  - 生产订单
+  links_count: 6
+  archive_dir: systems/M2-06
+  archive_files:
+  - systems/M2-06/README.md
+  - systems/M2-06/docs/README.md
+  - systems/M2-06/data/README.md
+  - systems/M2-06/files/README.md
+- id: M2-07
+  name: 交期承诺与订单评审
+  abbr: ATP/CTP
+  category: M2
+  category_name: 计划与供应链
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 客户下单前后实时回答“最早什么时候能交货”：基于库存、在途、产能与排程给出可承诺交期。
+  deploy: 随ERP/APS
+  weeks: 8-16 周
+  budget: 30-120 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 计划物流部 / 采购部
+    status: 建设中
+    progress: 37
+    phase: 二期（第 2 年）
+    vendor_sim: 鼎捷
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M2-08
+  - M2-03
+  - M2-01
+  downstream:
+  - M11-01
+  - M11-03
+  - M2-08
+  kpis:
+  - 订单准时交付率
+  - 计划达成率
+  standards:
+  - ISA-95/IEC 62264
+  data_objects:
+  - 销售订单
+  - 库存
+  - 生产订单
+  - 工作中心
+  links_count: 6
+  archive_dir: systems/M2-07
+  archive_files:
+  - systems/M2-07/README.md
+  - systems/M2-07/docs/README.md
+  - systems/M2-07/data/README.md
+  - systems/M2-07/files/README.md
+- id: M2-08
+  name: 订单管理
+  abbr: OMS
+  category: M2
+  category_name: 计划与供应链
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 统一承接多渠道（EDI、门户、销售、电商）客户订单，做校验、拆合、变更与全链路状态跟踪。
+  deploy: 本地/SaaS
+  weeks: 8-20 周
+  budget: 30-150 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  project:
+    owner: 计划物流部 / 采购部
+    status: 建设中
+    progress: 44
+    phase: 二期（第 2 年）
+    vendor_sim: IBM Sterling OMS
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M11-01
+  - M11-03
+  - M11-10
+  downstream:
+  - M2-01
+  - M2-07
+  - M2-03
+  - M4-09
+  kpis:
+  - 订单准时交付率
+  - 订单处理周期
+  - 客户投诉率
+  standards:
+  - EDI/EDIFACT
+  - GS1/EPCIS
+  data_objects:
+  - 销售订单
+  - 客户主数据
+  - 物料主数据
+  links_count: 6
+  archive_dir: systems/M2-08
+  archive_files:
+  - systems/M2-08/README.md
+  - systems/M2-08/docs/README.md
+  - systems/M2-08/data/README.md
+  - systems/M2-08/files/README.md
+- id: M2-09
+  name: 电子招采与询比价
+  abbr: e-Sourcing
+  category: M2
+  category_name: 计划与供应链
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P1
+  description: 把寻源过程线上化：供应商准入、询价/招标、比价、竞价、合同签订与供应商绩效。
+  deploy: SaaS/本地
+  weeks: 8-16 周
+  budget: 20-100 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 计划物流部 / 采购部
+    status: 建设中
+    progress: 68
+    phase: 二期（第 2 年）
+    vendor_sim: Coupa
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M2-10
+  - M2-01
+  downstream:
+  - M2-10
+  - M2-01
+  - M10-10
+  kpis:
+  - 采购降本率
+  - 供应商准时交付率
+  - 采购周期
+  standards:
+  - ISO 9001
+  data_objects:
+  - 供应商主数据
+  - 采购订单
+  - 合同
+  - 物料主数据
+  links_count: 6
+  archive_dir: systems/M2-09
+  archive_files:
+  - systems/M2-09/README.md
+  - systems/M2-09/docs/README.md
+  - systems/M2-09/data/README.md
+  - systems/M2-09/files/README.md
+- id: M2-10
+  name: 供应商关系管理
+  abbr: SRM
+  category: M2
+  category_name: 计划与供应链
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P1
+  description: 管理供应商全生命周期：准入、分类、绩效评估、风险与协同，是采购域的主数据与协同平台。
+  deploy: SaaS/本地
+  weeks: 12-24 周
+  budget: 30-150 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 计划物流部 / 采购部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: Coupa
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M2-01
+  - M5-10
+  downstream:
+  - M2-09
+  - M2-11
+  - M2-02
+  - M5-02
+  - M10-01
+  kpis:
+  - 供应商准时交付率
+  - 来料合格率
+  - 采购降本率
+  standards:
+  - ISO 9001
+  - IATF 16949
+  data_objects:
+  - 供应商主数据
+  - 采购订单
+  links_count: 6
+  archive_dir: systems/M2-10
+  archive_files:
+  - systems/M2-10/README.md
+  - systems/M2-10/docs/README.md
+  - systems/M2-10/data/README.md
+  - systems/M2-10/files/README.md
+- id: M2-11
+  name: 供应商协同门户
+  abbr: SRM Portal
+  category: M2
+  category_name: 计划与供应链
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P1
+  description: 让供应商在线接单、确认交期、打印送货单、贴ASN条码、对账开票，取代电话邮件催货。
+  deploy: SaaS
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 计划物流部 / 采购部
+    status: 已上线
+    progress: 100
+    phase: 二期（第 2 年）
+    vendor_sim: Oracle Supplier Portal
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M2-10
+  - M2-01
+  downstream:
+  - M2-10
+  - M4-08
+  - M4-12
+  - M10-01
+  kpis:
+  - 供应商准时交付率
+  - 库存准确率
+  - 采购周期
+  standards:
+  - EDI/EDIFACT
+  - GS1/EPCIS
+  data_objects:
+  - 采购订单
+  - 发货单
+  - 收货单
+  - 供应商主数据
+  links_count: 6
+  archive_dir: systems/M2-11
+  archive_files:
+  - systems/M2-11/README.md
+  - systems/M2-11/docs/README.md
+  - systems/M2-11/data/README.md
+  - systems/M2-11/files/README.md
+- id: M2-12
+  name: 委外加工管理
+  abbr: Subcontracting
+  category: M2
+  category_name: 计划与供应链
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 管理外协工序/委外件的计划下达、发出材料、回收成品、加工费对账与质量验收。
+  deploy: 随ERP
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 装备
+  - 机械加工
+  - 汽车
+  project:
+    owner: 计划物流部 / 采购部
+    status: 建设中
+    progress: 65
+    phase: 二期（第 2 年）
+    vendor_sim: 用友
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M2-02
+  - M2-01
+  downstream:
+  - M4-01
+  - M2-10
+  - M10-01
+  - M5-02
+  kpis:
+  - 物料齐套率
+  - 订单准时交付率
+  - 库存准确率
+  standards:
+  - ISO 9001
+  - IATF 16949
+  data_objects:
+  - 采购订单
+  - 库存
+  - 发货单
+  - 收货单
+  - 检验批
+  links_count: 6
+  archive_dir: systems/M2-12
+  archive_files:
+  - systems/M2-12/README.md
+  - systems/M2-12/docs/README.md
+  - systems/M2-12/data/README.md
+  - systems/M2-12/files/README.md
+- id: M2-13
+  name: 供应链控制塔与风险预警
+  abbr: SCCT
+  category: M2
+  category_name: 计划与供应链
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P2
+  description: 把订单、库存、在途、供应商、产能、物流、异常事件汇成一张供应链全景图，做端到端可视化与预警。
+  deploy: SaaS/私有云
+  weeks: 12-24 周
+  budget: 50-200 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  project:
+    owner: 计划物流部 / 采购部
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: Blue Yonder
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M2-01
+  - M4-11
+  - M2-05
+  - M2-10
+  - M2-08
+  downstream:
+  - M2-04
+  - M2-05
+  kpis:
+  - 订单准时交付率
+  - 库存周转天数
+  - 供应商准时交付率
+  standards:
+  - ISO 22301
+  - ISO 28000
+  data_objects:
+  - 销售订单
+  - 库存
+  - 运输单
+  - 供应商主数据
+  - 采购订单
+  links_count: 6
+  archive_dir: systems/M2-13
+  archive_files:
+  - systems/M2-13/README.md
+  - systems/M2-13/docs/README.md
+  - systems/M2-13/data/README.md
+  - systems/M2-13/files/README.md
+- id: M2-14
+  name: 智能补货与库存优化
+  abbr: Inventory Optimization
+  category: M2
+  category_name: 计划与供应链
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P2
+  description: 用需求波动、服务水平目标与提前期变化，动态计算安全库存、补货点与补货批量。
+  deploy: SaaS/私有云
+  weeks: 8-16 周
+  budget: 30-120 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 计划物流部 / 采购部
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: Blue Yonder
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M2-05
+  - M4-01
+  - M2-01
+  downstream:
+  - M2-02
+  - M4-01
+  kpis:
+  - 库存周转天数
+  - 库存呆滞率
+  - 订单准时交付率
+  standards:
+  - ISO 22400
+  data_objects:
+  - 库存
+  - 物料主数据
+  - 销售订单
+  - 采购订单
+  links_count: 6
+  archive_dir: systems/M2-14
+  archive_files:
+  - systems/M2-14/README.md
+  - systems/M2-14/docs/README.md
+  - systems/M2-14/data/README.md
+  - systems/M2-14/files/README.md
+- id: M2-15
+  name: 关务与贸易合规管理
+  abbr: GTS
+  category: M2
+  category_name: 计划与供应链
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P2
+  description: 管理进出口报关、HS编码、原产地、关税与出口管制，降低合规风险与关税成本。
+  deploy: SaaS/本地
+  weeks: 8-16 周
+  budget: 20-100 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  project:
+    owner: 计划物流部 / 采购部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: Descartes
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M2-01
+  - M2-08
+  downstream:
+  - M4-09
+  - M4-12
+  - M10-01
+  kpis:
+  - 订单准时交付率
+  - 合规处罚次数
+  standards:
+  - REACH/RoHS
+  - EDI/EDIFACT
+  data_objects:
+  - 物料主数据
+  - 发货单
+  - 运输单
+  - 采购订单
+  links_count: 6
+  archive_dir: systems/M2-15
+  archive_files:
+  - systems/M2-15/README.md
+  - systems/M2-15/docs/README.md
+  - systems/M2-15/data/README.md
+  - systems/M2-15/files/README.md
+- id: M2-16
+  name: 采购成本与价格管理
+  abbr: PPV/Cost
+  category: M2
+  category_name: 计划与供应链
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P2
+  description: 分析采购价格差异（PPV）、成本构成与降本机会，支撑价格谈判与年度降本目标。
+  deploy: 随ERP/BI
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 计划物流部 / 采购部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 鼎捷
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M2-01
+  - M2-10
+  downstream:
+  - M10-02
+  - M2-09
+  kpis:
+  - 采购降本率
+  - 质量成本率
+  standards:
+  - ISO 22400
+  data_objects:
+  - 物料主数据
+  - 采购订单
+  - 成本中心
+  - 合同
+  links_count: 6
+  archive_dir: systems/M2-16
+  archive_files:
+  - systems/M2-16/README.md
+  - systems/M2-16/docs/README.md
+  - systems/M2-16/data/README.md
+  - systems/M2-16/files/README.md
+- id: M3-01
+  name: 制造执行系统
+  abbr: MES
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P0
+  description: 车间执行的核心系统：承接ERP工单，按工艺路线派工到工位/机台，采集报工、在制、质量与设备数据，实现过程透明与正反向追溯。
+  deploy: 本地/私有云
+  weeks: 16-32 周
+  budget: 80-400 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  - 新能源
+  - 医药
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: 中控技术
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M2-03
+  - M2-01
+  - M1-07
+  - M7-10
+  downstream:
+  - M7-01
+  - M7-05
+  - M4-01
+  - M5-02
+  - M5-01
+  - M6-04
+  - M7-06
+  - M3-09
+  kpis:
+  - 计划达成率
+  - 一次交检合格率
+  - OEE
+  - 生产周期
+  standards:
+  - ISA-95/IEC 62264
+  - ISO 22400
+  - B2MML
+  data_objects:
+  - 工单
+  - 派工单
+  - 报工记录
+  - 工序
+  - 批次
+  - 序列号
+  - 在制品
+  links_count: 6
+  archive_dir: systems/M3-01
+  archive_files:
+  - systems/M3-01/README.md
+  - systems/M3-01/docs/README.md
+  - systems/M3-01/data/README.md
+  - systems/M3-01/files/README.md
+- id: M3-02
+  name: 制造运营管理平台
+  abbr: MOM
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 按ISA-95把生产、质量、维护、库存四大运营活动统一在一个平台上，是MES的“平台化升级版”。
+  deploy: 本地/私有云
+  weeks: 24-48 周
+  budget: 200-1000 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  - 新能源
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 建设中
+    progress: 76
+    phase: 二期（第 2 年）
+    vendor_sim: Dassault Apriso
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M3-01
+  - M5-01
+  - M6-02
+  - M4-01
+  downstream:
+  - M3-01
+  - M5-01
+  - M6-02
+  kpis:
+  - OEE
+  - 接口成功率
+  - 主数据准确率
+  standards:
+  - ISA-95/IEC 62264
+  - ISA-88/IEC 61512
+  - ISO 22400
+  data_objects:
+  - 工单
+  - 工序
+  - 检验批
+  - 维修工单
+  - 库存
+  - 工作中心
+  links_count: 6
+  archive_dir: systems/M3-02
+  archive_files:
+  - systems/M3-02/README.md
+  - systems/M3-02/docs/README.md
+  - systems/M3-02/data/README.md
+  - systems/M3-02/files/README.md
+- id: M3-03
+  name: 车间排产与派工调度
+  abbr: Scheduling/Dispatch
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 把APS的日计划细化到班次、工位、机台与人员：今天谁做什么、先做哪个、插单怎么调。
+  deploy: 随MES/APS
+  weeks: 8-16 周
+  budget: 30-120 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 电子
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 建设中
+    progress: 78
+    phase: 二期（第 2 年）
+    vendor_sim: 黑湖
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M2-03
+  - M3-01
+  downstream:
+  - M3-01
+  - M3-05
+  - M3-20
+  kpis:
+  - 计划达成率
+  - 订单准时交付率
+  - 换型时间
+  standards:
+  - ISA-95/IEC 62264
+  data_objects:
+  - 工单
+  - 派工单
+  - 工序
+  - 工作中心
+  - 班次
+  links_count: 6
+  archive_dir: systems/M3-03
+  archive_files:
+  - systems/M3-03/README.md
+  - systems/M3-03/docs/README.md
+  - systems/M3-03/data/README.md
+  - systems/M3-03/files/README.md
+- id: M3-04
+  name: 电子作业指导书
+  abbr: eSOP
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 用电子屏/平板把最新版作业指导书、图纸、检验要点、视频推到工位，取代纸质文件。
+  deploy: 本地/私有云
+  weeks: 6-12 周
+  budget: 15-60 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  - 通用
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 建设中
+    progress: 66
+    phase: 二期（第 2 年）
+    vendor_sim: 摩尔元数
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M1-07
+  - M3-01
+  - M1-15
+  downstream:
+  - M3-20
+  - M3-05
+  - M3-18
+  kpis:
+  - 一次交检合格率
+  - 变更周期
+  - 节拍达成率
+  standards:
+  - ISO 9001
+  - ISA-95/IEC 62264
+  data_objects:
+  - 图文档
+  - 工序
+  - 工单
+  - 工艺路线
+  links_count: 6
+  archive_dir: systems/M3-04
+  archive_files:
+  - systems/M3-04/README.md
+  - systems/M3-04/docs/README.md
+  - systems/M3-04/data/README.md
+  - systems/M3-04/files/README.md
+- id: M3-05
+  name: 报工与工时管理
+  abbr: Labor Tracking
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 记录谁、在哪个工位、对哪张工单、做了多少合格/不合格品、花了多少时间，是计件工资与效率分析的基础。
+  deploy: 本地/SaaS
+  weeks: 6-12 周
+  budget: 10-50 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 建设中
+    progress: 71
+    phase: 二期（第 2 年）
+    vendor_sim: Dassault Apriso
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M3-01
+  - M3-03
+  downstream:
+  - M3-01
+  - M3-10
+  - M10-08
+  kpis:
+  - 节拍达成率
+  - 人均产值
+  - 计划达成率
+  standards:
+  - ISO 22400
+  data_objects:
+  - 报工记录
+  - 工单
+  - 员工
+  - 工序
+  - 班次
+  links_count: 6
+  archive_dir: systems/M3-05
+  archive_files:
+  - systems/M3-05/README.md
+  - systems/M3-05/docs/README.md
+  - systems/M3-05/data/README.md
+  - systems/M3-05/files/README.md
+- id: M3-06
+  name: 安灯与异常响应系统
+  abbr: Andon
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 一线发现缺料、设备故障、质量异常时一键呼叫，系统按升级路径通知责任人，并记录响应与停线时长。
+  deploy: 本地/云
+  weeks: 6-12 周
+  budget: 10-40 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 建设中
+    progress: 48
+    phase: 二期（第 2 年）
+    vendor_sim: Andon by Siemens
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M7-01
+  - M3-01
+  downstream:
+  - M3-01
+  - M3-05
+  - M6-02
+  - M3-10
+  kpis:
+  - 设备可用率
+  - 生产周期
+  - 问题关闭及时率
+  standards:
+  - ISA-18.2/IEC 62682
+  - ISO 22400
+  data_objects:
+  - ANDON呼叫
+  - 报警记录
+  - 工单
+  - 维修工单
+  links_count: 6
+  archive_dir: systems/M3-06
+  archive_files:
+  - systems/M3-06/README.md
+  - systems/M3-06/docs/README.md
+  - systems/M3-06/data/README.md
+  - systems/M3-06/files/README.md
+- id: M3-07
+  name: 在制品追踪与防错
+  abbr: WIP/Poka-Yoke
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 实时掌握每一件在制品在哪个工序、由谁加工；通过扫码防错防止跳工序、错料、错装。
+  deploy: 本地/私有云
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 建设中
+    progress: 61
+    phase: 二期（第 2 年）
+    vendor_sim: Rockwell FactoryTalk
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M3-01
+  - M4-05
+  downstream:
+  - M3-01
+  - M3-08
+  - M5-02
+  kpis:
+  - 在制品周转
+  - 一次交检合格率
+  - 生产周期
+  standards:
+  - ISA-95/IEC 62264
+  - IATF 16949
+  data_objects:
+  - 在制品
+  - 工单
+  - 工序
+  - 序列号
+  - 批次
+  links_count: 6
+  archive_dir: systems/M3-07
+  archive_files:
+  - systems/M3-07/README.md
+  - systems/M3-07/docs/README.md
+  - systems/M3-07/data/README.md
+  - systems/M3-07/files/README.md
+- id: M3-08
+  name: 序列号与单件追溯
+  abbr: Serialization
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 给每一台成品/关键部件赋唯一序列号（SN），绑定物料批次、工艺参数、设备、人员与检验结果。
+  deploy: 本地/私有云
+  weeks: 8-16 周
+  budget: 30-100 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 医疗器械
+  - 装备
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 建设中
+    progress: 51
+    phase: 二期（第 2 年）
+    vendor_sim: 摩尔元数
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M3-01
+  - M3-07
+  - M4-01
+  downstream:
+  - M3-09
+  - M5-12
+  - M11-04
+  kpis:
+  - 客户投诉率
+  - 客户PPM
+  - 追溯完成时间
+  standards:
+  - GS1/EPCIS
+  - IATF 16949
+  - ISO 13485
+  data_objects:
+  - 序列号
+  - 批次
+  - 工单
+  - 报工记录
+  - 检验批
+  links_count: 6
+  archive_dir: systems/M3-08
+  archive_files:
+  - systems/M3-08/README.md
+  - systems/M3-08/docs/README.md
+  - systems/M3-08/data/README.md
+  - systems/M3-08/files/README.md
+- id: M3-09
+  name: 产品族谱与全链路追溯
+  abbr: Genealogy
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P0
+  description: 记录“成品由哪些批次/序列号的原料、在哪个设备、用什么参数、由谁生产”的完整谱系，支持正向和反向追溯。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 50-200 万（参考）
+  industries:
+  - 汽车
+  - 食品
+  - 医药
+  - 新能源
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: Siemens Opcenter Execution
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M3-01
+  - M3-08
+  - M5-02
+  - M2-10
+  downstream:
+  - M5-12
+  - M11-07
+  - M3-01
+  kpis:
+  - 追溯完成时间
+  - 客户投诉率
+  - 客户PPM
+  standards:
+  - GS1/EPCIS
+  - IATF 16949
+  - ISO 22000
+  - ISO 13485
+  data_objects:
+  - 序列号
+  - 批次
+  - BOM
+  - 检验批
+  - 报工记录
+  - 设备台账
+  links_count: 6
+  archive_dir: systems/M3-09
+  archive_files:
+  - systems/M3-09/README.md
+  - systems/M3-09/docs/README.md
+  - systems/M3-09/data/README.md
+  - systems/M3-09/files/README.md
+- id: M3-10
+  name: 生产绩效与OEE分析
+  abbr: Performance/OEE
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 用设备运行、产量、质量、工时数据自动计算OEE、达成率与损失结构，支撑每日绩效复盘（DMS）。
+  deploy: 随MES/BI
+  weeks: 6-12 周
+  budget: 20-80 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 建设中
+    progress: 39
+    phase: 二期（第 2 年）
+    vendor_sim: AVEVA PI
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M3-01
+  - M3-05
+  - M6-04
+  - M6-02
+  downstream:
+  - M7-11
+  - M3-06
+  - M3-03
+  kpis:
+  - OEE
+  - TEEP
+  - 设备可用率
+  - 换型时间
+  standards:
+  - ISO 22400
+  - SEMI E10
+  data_objects:
+  - 工单
+  - 报工记录
+  - 设备台账
+  - 报警记录
+  - 班次
+  links_count: 6
+  archive_dir: systems/M3-10
+  archive_files:
+  - systems/M3-10/README.md
+  - systems/M3-10/docs/README.md
+  - systems/M3-10/data/README.md
+  - systems/M3-10/files/README.md
+- id: M3-11
+  name: 产线平衡与节拍分析
+  abbr: Line Balancing
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 分析各工位作业时间与瓶颈，优化人员与工序分配，让产线按节拍（Takt）流动。
+  deploy: 本地
+  weeks: 8-16 周
+  budget: 15-60 万（参考）
+  industries:
+  - 电子
+  - 汽车
+  - 装备
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 赛意
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M1-07
+  - M3-01
+  - M3-10
+  downstream:
+  - M3-03
+  - M1-17
+  - M3-12
+  kpis:
+  - 节拍达成率
+  - 人均产值
+  - 生产周期
+  standards:
+  - ISO 22400
+  data_objects:
+  - 工序
+  - 工作中心
+  - 节拍
+  - 工单
+  links_count: 6
+  archive_dir: systems/M3-11
+  archive_files:
+  - systems/M3-11/README.md
+  - systems/M3-11/docs/README.md
+  - systems/M3-11/data/README.md
+  - systems/M3-11/files/README.md
+- id: M3-12
+  name: 快速换型管理
+  abbr: SMED
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 用“换型矩阵+换型作业分解+外部化准备”缩短换型时间，支撑小批量多品种生产。
+  deploy: 本地
+  weeks: 8-16 周
+  budget: 10-50 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 电子
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: Dassault Ortems
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M3-10
+  - M3-01
+  downstream:
+  - M3-03
+  - M3-11
+  kpis:
+  - 换型时间
+  - OEE
+  - 库存周转天数
+  standards:
+  - ISO 22400
+  data_objects:
+  - 工装
+  - 模具
+  - 工艺路线
+  - 换型记录
+  links_count: 6
+  archive_dir: systems/M3-12
+  archive_files:
+  - systems/M3-12/README.md
+  - systems/M3-12/docs/README.md
+  - systems/M3-12/data/README.md
+  - systems/M3-12/files/README.md
+- id: M3-13
+  name: 工装夹具与治具管理
+  abbr: Tooling/Fixture
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 管理工装、夹具、检具、治具的台账、领用、外借、点检、保养、寿命与报废。
+  deploy: 本地/SaaS
+  weeks: 6-12 周
+  budget: 10-40 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 电子
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: SAP PM
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M1-07
+  - M3-01
+  downstream:
+  - M3-01
+  - M6-02
+  - M3-16
+  kpis:
+  - 换型时间
+  - 一次交检合格率
+  - 设备可用率
+  standards:
+  - ISO 9001
+  data_objects:
+  - 工装
+  - 工单
+  - 维修工单
+  - 工艺路线
+  links_count: 6
+  archive_dir: systems/M3-13
+  archive_files:
+  - systems/M3-13/README.md
+  - systems/M3-13/docs/README.md
+  - systems/M3-13/data/README.md
+  - systems/M3-13/files/README.md
+- id: M3-14
+  name: 上料防错与料站管理
+  abbr: SMT/Feeder Check
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 电子装配产线的上料防错：对照贴片上料表（Feeder List）逐站扫描料盘，校验料号、站位、极性，错料立即报警。
+  deploy: 本地/私有云
+  weeks: 6-12 周
+  budget: 15-60 万（参考）
+  industries:
+  - 电子
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 建设中
+    progress: 75
+    phase: 二期（第 2 年）
+    vendor_sim: Siemens Opcenter for Electronics
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M3-01
+  - M4-05
+  - M1-07
+  downstream:
+  - M3-01
+  - M3-07
+  - M5-02
+  kpis:
+  - 客户PPM
+  - 一次交检合格率
+  - 客户投诉率
+  standards:
+  - IPC-CFX
+  - IPC-A-610
+  - ISO 9001
+  data_objects:
+  - 工单
+  - 物料主数据
+  - 上料记录
+  - 批次
+  links_count: 6
+  archive_dir: systems/M3-14
+  archive_files:
+  - systems/M3-14/README.md
+  - systems/M3-14/docs/README.md
+  - systems/M3-14/data/README.md
+  - systems/M3-14/files/README.md
+- id: M3-15
+  name: 标识与标签管理
+  abbr: Labeling
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 统一管理产品铭牌、条码、二维码、RFID标签与UDI标签的模板、数据源、打印与校验。
+  deploy: 本地/SaaS
+  weeks: 6-12 周
+  budget: 10-40 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 医疗器械
+  - 通用
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: 中琅条码
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M3-01
+  - M4-01
+  - M1-07
+  downstream:
+  - M3-08
+  - M5-12
+  - M4-12
+  kpis:
+  - 客户投诉率
+  - 库存准确率
+  standards:
+  - GS1/EPCIS
+  - UDI
+  - ISO 13485
+  data_objects:
+  - 标签模板
+  - 序列号
+  - 批次
+  - 发货单
+  links_count: 6
+  archive_dir: systems/M3-15
+  archive_files:
+  - systems/M3-15/README.md
+  - systems/M3-15/docs/README.md
+  - systems/M3-15/data/README.md
+  - systems/M3-15/files/README.md
+- id: M3-16
+  name: 刀具寿命管理
+  abbr: Tool Life
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 监控数控刀具的切削次数/时间/磨损，到期预警与自动换刀管理，防止因刀具导致批量废品。
+  deploy: 本地
+  weeks: 8-16 周
+  budget: 10-50 万（参考）
+  industries:
+  - 机械加工
+  - 汽车
+  - 装备
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 华磊迅拓
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M3-01
+  - M7-03
+  downstream:
+  - M3-01
+  - M6-02
+  kpis:
+  - 报废率
+  - 一次交检合格率
+  - 质量成本率
+  standards:
+  - ISO 9001
+  - IEC 61131-3
+  data_objects:
+  - 刀具
+  - 程序文件NC
+  - 设备台账
+  - 报工记录
+  links_count: 6
+  archive_dir: systems/M3-16
+  archive_files:
+  - systems/M3-16/README.md
+  - systems/M3-16/docs/README.md
+  - systems/M3-16/data/README.md
+  - systems/M3-16/files/README.md
+- id: M3-17
+  name: 试制与样件管理
+  abbr: Prototype Shop Floor
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 管理研发试制工单、样件制作、试制物料领用与试制过程问题记录，衔接NPI与量产。
+  deploy: 随MES
+  weeks: 6-12 周
+  budget: 10-40 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 电子
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 华磊迅拓
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M1-11
+  - M3-01
+  downstream:
+  - M1-13
+  - M5-16
+  - M3-01
+  kpis:
+  - NPI按期率
+  - 物料齐套率
+  - 研发项目按期率
+  standards:
+  - AIAG APQP
+  - ISO 9001
+  data_objects:
+  - 工单
+  - BOM
+  - 样件记录
+  - 项目
+  links_count: 6
+  archive_dir: systems/M3-17
+  archive_files:
+  - systems/M3-17/README.md
+  - systems/M3-17/docs/README.md
+  - systems/M3-17/data/README.md
+  - systems/M3-17/files/README.md
+- id: M3-18
+  name: 技能矩阵与上岗资格管理
+  abbr: Skill Matrix
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 管理员工技能等级、培训记录与上岗资格，确保“有证的人做有要求的工序”（IATF/审核要求）。
+  deploy: 本地/云
+  weeks: 6-12 周
+  budget: 10-40 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  - 医药
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: 黑湖智造
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M10-07
+  - M3-04
+  downstream:
+  - M3-01
+  - M3-20
+  - M10-07
+  kpis:
+  - 一次交检合格率
+  - 客户投诉率
+  - 人均产值
+  standards:
+  - IATF 16949
+  - ISO 45001
+  - ISO 9001
+  data_objects:
+  - 员工
+  - 技能资质
+  - 工序
+  - 培训记录
+  links_count: 6
+  archive_dir: systems/M3-18
+  archive_files:
+  - systems/M3-18/README.md
+  - systems/M3-18/docs/README.md
+  - systems/M3-18/data/README.md
+  - systems/M3-18/files/README.md
+- id: M3-19
+  name: 多工厂MES模板治理
+  abbr: Multi-site Template
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 集团型企业的MES“母版”：统一主数据、流程、接口与报表标准，各工厂在模板上做有限配置，避免各建各的。
+  deploy: 私有云
+  weeks: 24-48 周
+  budget: 200-800 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 建设中
+    progress: 40
+    phase: 二期（第 2 年）
+    vendor_sim: 中控技术
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M3-01
+  downstream:
+  - M3-01
+  - M7-10
+  - M7-09
+  kpis:
+  - 接口成功率
+  - 主数据准确率
+  - OEE
+  standards:
+  - ISA-95/IEC 62264
+  - ISO 22400
+  data_objects:
+  - 工单
+  - 工序
+  - 主数据映射
+  - 指标定义
+  links_count: 6
+  archive_dir: systems/M3-19
+  archive_files:
+  - systems/M3-19/README.md
+  - systems/M3-19/docs/README.md
+  - systems/M3-19/data/README.md
+  - systems/M3-19/files/README.md
+- id: M3-20
+  name: 工位智能终端
+  abbr: Operation Terminal
+  category: M3
+  category_name: 生产运营与制造执行
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 工位上的工业平板/一体机：扫码、看SOP、报工、安灯、点检、看图纸都在一个终端完成。
+  deploy: 边缘/本地
+  weeks: 6-12 周
+  budget: 按工位计价（参考 0.5-2 万/工位）
+  industries:
+  - 通用
+  project:
+    owner: 制造部 / 数字化车间推进办
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 联想
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M3-01
+  - M3-04
+  downstream:
+  - M3-05
+  - M3-07
+  - M3-01
+  kpis:
+  - 节拍达成率
+  - 数据采集完整率
+  standards:
+  - 等保2.0
+  - IEC 62443
+  data_objects:
+  - 工位
+  - 工单
+  - 报工记录
+  - 图文档
+  links_count: 6
+  archive_dir: systems/M3-20
+  archive_files:
+  - systems/M3-20/README.md
+  - systems/M3-20/docs/README.md
+  - systems/M3-20/data/README.md
+  - systems/M3-20/files/README.md
+- id: M4-01
+  name: 仓储管理系统
+  abbr: WMS
+  category: M4
+  category_name: 仓储物流与场内配送
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P0
+  description: 管理仓库收、存、拣、配、发全流程：库位、批次、效期、先进先出、盘点与作业绩效。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 50-250 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 仓储物流部
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: Körber
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M2-01
+  - M4-08
+  - M2-11
+  downstream:
+  - M3-01
+  - M4-02
+  - M4-04
+  - M4-05
+  - M2-14
+  - M4-12
+  kpis:
+  - 库存准确率
+  - 库存周转天数
+  - 发货准确率
+  standards:
+  - GS1/EPCIS
+  - ISO 9001
+  data_objects:
+  - 库存
+  - 库位
+  - 批次
+  - 收货单
+  - 发货单
+  - 物料主数据
+  links_count: 6
+  archive_dir: systems/M4-01
+  archive_files:
+  - systems/M4-01/README.md
+  - systems/M4-01/docs/README.md
+  - systems/M4-01/data/README.md
+  - systems/M4-01/files/README.md
+- id: M4-02
+  name: 仓库控制系统
+  abbr: WCS
+  category: M4
+  category_name: 仓储物流与场内配送
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 仓储自动化设备的“总调度”：把WMS的出入库任务翻译成输送线、堆垛机、穿梭车、分拣机的动作指令。
+  deploy: 本地
+  weeks: 12-24 周
+  budget: 80-300 万（参考，含设备接口）
+  industries:
+  - 通用
+  project:
+    owner: 仓储物流部
+    status: 已上线
+    progress: 100
+    phase: 二期（第 2 年）
+    vendor_sim: SSI SCHAEFER
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M4-01
+  - M4-03
+  downstream:
+  - M4-03
+  - M4-04
+  - M4-06
+  kpis:
+  - 库存准确率
+  - 设备可用率
+  - 订单准时交付率
+  standards:
+  - IEC 61131-3
+  - IEC 62443
+  - OPC UA/IEC 62541
+  data_objects:
+  - 库存
+  - 库位
+  - 运输单
+  - 接口消息
+  links_count: 6
+  archive_dir: systems/M4-02
+  archive_files:
+  - systems/M4-02/README.md
+  - systems/M4-02/docs/README.md
+  - systems/M4-02/data/README.md
+  - systems/M4-02/files/README.md
+- id: M4-03
+  name: 自动化立体仓库
+  abbr: AS/RS
+  category: M4
+  category_name: 仓储物流与场内配送
+  layer: L0/L1
+  layer_name: L0/L1 设备与控制层
+  priority: P2
+  description: 由货架、堆垛机/穿梭车、输送线与控制系统组成的自动存取系统，大幅提高空间利用率与出入库效率。
+  deploy: 本地
+  weeks: 24-52 周
+  budget: 300-2000 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 仓储物流部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 中鼎集成
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M4-02
+  downstream:
+  - M4-02
+  - M4-01
+  kpis:
+  - 库存准确率
+  - 设备可用率
+  - 库存周转天数
+  standards:
+  - IEC 62443
+  - GB/T 36132
+  data_objects:
+  - 库位
+  - 库存
+  - 载具
+  - 设备台账
+  links_count: 6
+  archive_dir: systems/M4-03
+  archive_files:
+  - systems/M4-03/README.md
+  - systems/M4-03/docs/README.md
+  - systems/M4-03/data/README.md
+  - systems/M4-03/files/README.md
+- id: M4-04
+  name: AGV/AMR调度系统
+  abbr: RCS
+  category: M4
+  category_name: 仓储物流与场内配送
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 调度AGV/AMR完成线边配送、成品搬运、空箱回收等任务：路径规划、交通管制、充电与电梯联动。
+  deploy: 本地/无线网络
+  weeks: 12-24 周
+  budget: 50-300 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 仓储物流部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: OTTO Motors
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M4-01
+  - M4-02
+  - M3-01
+  downstream:
+  - M4-05
+  - M4-01
+  kpis:
+  - 设备可用率
+  - 库存准确率
+  - 配送及时率
+  standards:
+  - IEC 62443
+  - IEC 61131-3
+  data_objects:
+  - 运输单
+  - 库位
+  - 载具
+  - 设备台账
+  links_count: 6
+  archive_dir: systems/M4-04
+  archive_files:
+  - systems/M4-04/README.md
+  - systems/M4-04/docs/README.md
+  - systems/M4-04/data/README.md
+  - systems/M4-04/files/README.md
+- id: M4-05
+  name: 厂内物流与线边配送
+  abbr: Milk-run/Line-side
+  category: M4
+  category_name: 仓储物流与场内配送
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 按节拍把物料从仓库配送到线边工位：配料（Kitting）、循环取货（Milk-run）、线边超市与空箱回收。
+  deploy: 本地/SaaS
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  project:
+    owner: 仓储物流部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: Blue Yonder
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M4-01
+  - M4-04
+  - M3-01
+  downstream:
+  - M3-01
+  - M3-14
+  - M4-01
+  kpis:
+  - 配送及时率
+  - 在制品周转
+  - 物料齐套率
+  standards:
+  - ISA-95/IEC 62264
+  - GS1/EPCIS
+  data_objects:
+  - 库存
+  - 库位
+  - 工单
+  - 载具
+  links_count: 6
+  archive_dir: systems/M4-05
+  archive_files:
+  - systems/M4-05/README.md
+  - systems/M4-05/docs/README.md
+  - systems/M4-05/data/README.md
+  - systems/M4-05/files/README.md
+- id: M4-06
+  name: 电子标签与拣选系统
+  abbr: PTL/DPS
+  category: M4
+  category_name: 仓储物流与场内配送
+  layer: L2
+  layer_name: L2 监控与数据采集层
+  priority: P2
+  description: 用电子标签、电子看板与扫码枪引导拣货/上架/分拣（摘果式、播种式），降低拣错率。
+  deploy: 本地
+  weeks: 8-16 周
+  budget: 30-150 万（参考）
+  industries:
+  - 电子
+  - 医药
+  - 通用
+  project:
+    owner: 仓储物流部
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: 科捷智能
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M4-01
+  - M4-02
+  downstream:
+  - M4-05
+  - M4-01
+  kpis:
+  - 发货准确率
+  - 库存准确率
+  - 人均产值
+  standards:
+  - GS1/EPCIS
+  data_objects:
+  - 库位
+  - 库存
+  - 发货单
+  - 载具
+  links_count: 6
+  archive_dir: systems/M4-06
+  archive_files:
+  - systems/M4-06/README.md
+  - systems/M4-06/docs/README.md
+  - systems/M4-06/data/README.md
+  - systems/M4-06/files/README.md
+- id: M4-07
+  name: 托盘与循环载具管理
+  abbr: Returnable Container
+  category: M4
+  category_name: 仓储物流与场内配送
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 管理托盘、料箱、周转车等循环载具的台账、在厂/在途/在外状态与回程，避免资产流失。
+  deploy: 本地/SaaS
+  weeks: 8-16 周
+  budget: 15-60 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 通用
+  project:
+    owner: 仓储物流部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 富勒
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M4-01
+  - M4-12
+  downstream:
+  - M4-01
+  - M4-09
+  kpis:
+  - 库存准确率
+  - 采购降本率
+  standards:
+  - GS1/EPCIS
+  data_objects:
+  - 载具
+  - 发货单
+  - 运输单
+  - 供应商主数据
+  links_count: 6
+  archive_dir: systems/M4-07
+  archive_files:
+  - systems/M4-07/README.md
+  - systems/M4-07/docs/README.md
+  - systems/M4-07/data/README.md
+  - systems/M4-07/files/README.md
+- id: M4-08
+  name: 月台预约与收货管理
+  abbr: Dock Scheduling
+  category: M4
+  category_name: 仓储物流与场内配送
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 供应商/物流车预约到货时段与月台，按预约收货，减少排队与卸货拥堵。
+  deploy: SaaS/本地
+  weeks: 6-12 周
+  budget: 10-40 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 仓储物流部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: Descartes
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M2-11
+  - M4-01
+  downstream:
+  - M4-01
+  - M5-02
+  kpis:
+  - 库存准确率
+  - 供应商准时交付率
+  standards:
+  - EDI/EDIFACT
+  - GS1/EPCIS
+  data_objects:
+  - 收货单
+  - 发货单
+  - 供应商主数据
+  - 运输单
+  links_count: 6
+  archive_dir: systems/M4-08
+  archive_files:
+  - systems/M4-08/README.md
+  - systems/M4-08/docs/README.md
+  - systems/M4-08/data/README.md
+  - systems/M4-08/files/README.md
+- id: M4-09
+  name: 运输管理系统
+  abbr: TMS
+  category: M4
+  category_name: 仓储物流与场内配送
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 管理发货计划、承运商选择、运费结算与在途跟踪：从工厂到客户/转运中心的运输全过程。
+  deploy: SaaS/本地
+  weeks: 10-20 周
+  budget: 30-150 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 仓储物流部
+    status: 建设中
+    progress: 76
+    phase: 二期（第 2 年）
+    vendor_sim: Oracle OTM
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M4-12
+  - M2-08
+  downstream:
+  - M4-11
+  - M2-15
+  - M11-04
+  kpis:
+  - 订单准时交付率
+  - 运费单耗成本
+  - 客户投诉率
+  standards:
+  - EDI/EDIFACT
+  - GS1/EPCIS
+  data_objects:
+  - 运输单
+  - 发货单
+  - 承运商
+  - 运费结算单
+  links_count: 6
+  archive_dir: systems/M4-09
+  archive_files:
+  - systems/M4-09/README.md
+  - systems/M4-09/docs/README.md
+  - systems/M4-09/data/README.md
+  - systems/M4-09/files/README.md
+- id: M4-10
+  name: 供应商管理库存与寄售协同
+  abbr: VMI/Consignment
+  category: M4
+  category_name: 仓储物流与场内配送
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P2
+  description: 供应商共享企业库存与消耗数据，自主补货；物料存放在厂内但所有权属于供应商，用后结算。
+  deploy: 本地/SaaS
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 通用
+  project:
+    owner: 仓储物流部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: Kinaxis
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M2-11
+  - M4-01
+  downstream:
+  - M4-01
+  - M2-02
+  - M10-01
+  kpis:
+  - 库存周转天数
+  - 供应商准时交付率
+  - 物料齐套率
+  standards:
+  - GS1/EPCIS
+  - EDI/EDIFACT
+  data_objects:
+  - 库存
+  - 采购订单
+  - 供应商主数据
+  - 收货单
+  links_count: 6
+  archive_dir: systems/M4-10
+  archive_files:
+  - systems/M4-10/README.md
+  - systems/M4-10/docs/README.md
+  - systems/M4-10/data/README.md
+  - systems/M4-10/files/README.md
+- id: M4-11
+  name: 物流可视化与在途追踪
+  abbr: In-transit Visibility
+  category: M4
+  category_name: 仓储物流与场内配送
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P2
+  description: 把运输节点、GPS位置、温湿度、异常事件汇总成在途地图，给客户和客服统一的到货预测。
+  deploy: SaaS
+  weeks: 8-16 周
+  budget: 15-60 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 仓储物流部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: project44
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M4-09
+  - M4-12
+  - M2-13
+  downstream:
+  - M2-13
+  - M11-04
+  kpis:
+  - 订单准时交付率
+  - 客户投诉率
+  standards:
+  - GS1/EPCIS
+  data_objects:
+  - 运输单
+  - 发货单
+  - 在途事件
+  links_count: 6
+  archive_dir: systems/M4-11
+  archive_files:
+  - systems/M4-11/README.md
+  - systems/M4-11/docs/README.md
+  - systems/M4-11/data/README.md
+  - systems/M4-11/files/README.md
+- id: M4-12
+  name: 装箱发运与ASN协同
+  abbr: Packing/ASN
+  category: M4
+  category_name: 仓储物流与场内配送
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 成品装箱、称重、贴标、装车与发运，向客户/承运商发送预先发货通知（ASN）与装箱单。
+  deploy: 本地/SaaS
+  weeks: 6-12 周
+  budget: 15-60 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 通用
+  project:
+    owner: 仓储物流部
+    status: 建设中
+    progress: 39
+    phase: 二期（第 2 年）
+    vendor_sim: Manhattan
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M3-01
+  - M4-01
+  downstream:
+  - M4-09
+  - M2-11
+  - M11-04
+  kpis:
+  - 发货准确率
+  - 订单准时交付率
+  - 客户投诉率
+  standards:
+  - EDI/EDIFACT
+  - GS1/EPCIS
+  data_objects:
+  - 发货单
+  - 载具
+  - 运输单
+  links_count: 6
+  archive_dir: systems/M4-12
+  archive_files:
+  - systems/M4-12/README.md
+  - systems/M4-12/docs/README.md
+  - systems/M4-12/data/README.md
+  - systems/M4-12/files/README.md
+- id: M5-01
+  name: 质量管理系统
+  abbr: QMS
+  category: M5
+  category_name: 质量与实验室
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P0
+  description: 把质量体系“搬进系统”：不合格品、纠正预防、内审、供应商质量、文件与记录，一套闭环留痕。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 40-200 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 医疗器械
+  - 通用
+  project:
+    owner: 质量部
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: Pilgrim QMS
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M3-01
+  - M1-15
+  downstream:
+  - M5-02
+  - M5-08
+  - M5-09
+  - M5-10
+  - M5-13
+  - M5-14
+  - M5-12
+  kpis:
+  - 客户PPM
+  - 问题关闭及时率
+  - 质量成本率
+  standards:
+  - ISO 9001
+  - IATF 16949
+  - ISO 13485
+  - VDA 6.3
+  data_objects:
+  - 不合格品单
+  - CAPA单
+  - 质量记录
+  - 缺陷代码
+  - 检验批
+  links_count: 6
+  archive_dir: systems/M5-01
+  archive_files:
+  - systems/M5-01/README.md
+  - systems/M5-01/docs/README.md
+  - systems/M5-01/data/README.md
+  - systems/M5-01/files/README.md
+- id: M5-02
+  name: 检验执行与检验计划
+  abbr: Inspection
+  category: M5
+  category_name: 质量与实验室
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 把检验标准变成可执行的检验任务：来料（IQC）、过程（IPQC）、成品（FQC）、出货（OQC）按计划抽样、录结果、判合格。
+  deploy: 本地/私有云
+  weeks: 8-20 周
+  budget: 30-120 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  - 通用
+  project:
+    owner: 质量部
+    status: 已上线
+    progress: 100
+    phase: 二期（第 2 年）
+    vendor_sim: 盘古信息
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M3-01
+  - M1-07
+  - M5-01
+  downstream:
+  - M5-03
+  - M5-08
+  - M3-01
+  - M4-01
+  - M5-13
+  kpis:
+  - 来料合格率
+  - 一次交检合格率
+  - 客户PPM
+  standards:
+  - AIAG PPAP
+  - ISO 9001
+  - IATF 16949
+  - ISO/IEC 17025
+  data_objects:
+  - 检验计划
+  - 抽样方案
+  - 检验批
+  - 质量记录
+  - 缺陷代码
+  links_count: 6
+  archive_dir: systems/M5-02
+  archive_files:
+  - systems/M5-02/README.md
+  - systems/M5-02/docs/README.md
+  - systems/M5-02/data/README.md
+  - systems/M5-02/files/README.md
+- id: M5-03
+  name: 统计过程控制
+  abbr: SPC
+  category: M5
+  category_name: 质量与实验室
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 用控制图与过程能力指数实时监控关键质量特性，区分“正常波动”与“异常波动”，提前预警。
+  deploy: 本地/私有云
+  weeks: 8-16 周
+  budget: 15-80 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  - 流程
+  project:
+    owner: 质量部
+    status: 建设中
+    progress: 78
+    phase: 二期（第 2 年）
+    vendor_sim: 太友QSmart
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M5-02
+  - M7-06
+  - M3-01
+  downstream:
+  - M5-14
+  - M5-08
+  - M5-01
+  - M6-05
+  kpis:
+  - Cpk
+  - 客户PPM
+  - 报废率
+  standards:
+  - AIAG SPC
+  - ISO 9001
+  data_objects:
+  - 质量记录
+  - 检验批
+  - 缺陷代码
+  - 时序数据点
+  links_count: 6
+  archive_dir: systems/M5-03
+  archive_files:
+  - systems/M5-03/README.md
+  - systems/M5-03/docs/README.md
+  - systems/M5-03/data/README.md
+  - systems/M5-03/files/README.md
+- id: M5-04
+  name: 测量系统分析
+  abbr: MSA
+  category: M5
+  category_name: 质量与实验室
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 评估量具与测量过程是否可靠：重复性、再现性（GR&R）、偏倚、线性、稳定性，确保“数据本身可信”。
+  deploy: 本地
+  weeks: 4-8 周
+  budget: 5-30 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  project:
+    owner: 质量部
+    status: 建设中
+    progress: 74
+    phase: 二期（第 2 年）
+    vendor_sim: Siemens Opcenter Quality
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M5-05
+  downstream:
+  - M5-03
+  - M5-02
+  kpis:
+  - Cpk
+  - 客户PPM
+  - 来料合格率
+  standards:
+  - AIAG MSA
+  - ISO/IEC 17025
+  data_objects:
+  - 检验计划
+  - 质量记录
+  - 检验批
+  - 计量器具
+  links_count: 6
+  archive_dir: systems/M5-04
+  archive_files:
+  - systems/M5-04/README.md
+  - systems/M5-04/docs/README.md
+  - systems/M5-04/data/README.md
+  - systems/M5-04/files/README.md
+- id: M5-05
+  name: 量检具与校准管理
+  abbr: Gauge & Calibration
+  category: M5
+  category_name: 质量与实验室
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 管理卡尺、千分尺、三坐标、检具、试验设备的台账、校准/检定计划、周期与合格状态。
+  deploy: 本地/SaaS
+  weeks: 6-12 周
+  budget: 10-40 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 通用
+  project:
+    owner: 质量部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: 用友
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M5-01
+  downstream:
+  - M5-04
+  - M5-02
+  kpis:
+  - 客户PPM
+  - 客户投诉率
+  - 问题关闭及时率
+  standards:
+  - ISO 10012
+  - ISO/IEC 17025
+  - IATF 16949
+  data_objects:
+  - 计量器具
+  - 计量单位
+  - 检验计划
+  - 质量记录
+  links_count: 6
+  archive_dir: systems/M5-05
+  archive_files:
+  - systems/M5-05/README.md
+  - systems/M5-05/docs/README.md
+  - systems/M5-05/data/README.md
+  - systems/M5-05/files/README.md
+- id: M5-06
+  name: 实验室信息管理系统
+  abbr: LIMS
+  category: M5
+  category_name: 质量与实验室
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 管理实验室的样品、检测任务、仪器数据采集、结果审核、报告与实验室资源（流程/医药/材料实验室核心）。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 40-200 万（参考）
+  industries:
+  - 流程
+  - 食品
+  - 医药
+  - 新能源
+  project:
+    owner: 质量部
+    status: 已上线
+    progress: 100
+    phase: 二期（第 2 年）
+    vendor_sim: LabWare
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M5-02
+  - M2-10
+  downstream:
+  - M5-03
+  - M5-09
+  - M1-13
+  - M5-12
+  kpis:
+  - 实验室报告周期
+  - 一次交检合格率
+  - 客户投诉率
+  standards:
+  - ISO/IEC 17025
+  - GMP
+  - 21 CFR Part 11
+  - ISO 13485
+  data_objects:
+  - 检验批
+  - 检验报告
+  - 试验任务
+  - 设备台账
+  links_count: 6
+  archive_dir: systems/M5-06
+  archive_files:
+  - systems/M5-06/README.md
+  - systems/M5-06/docs/README.md
+  - systems/M5-06/data/README.md
+  - systems/M5-06/files/README.md
+- id: M5-07
+  name: 可靠性试验与寿命测试管理
+  abbr: Reliability
+  category: M5
+  category_name: 质量与实验室
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 管理寿命、环境、振动、盐雾、高低温等可靠性试验的方案、样品、运行记录、失效分析与报告。
+  deploy: 本地
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  project:
+    owner: 质量部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: ANSYS Sherlock
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M1-13
+  - M5-06
+  downstream:
+  - M1-12
+  - M5-09
+  - M11-07
+  kpis:
+  - 保修成本率
+  - 客户投诉率
+  - 研发项目按期率
+  standards:
+  - ISO/IEC 17025
+  - IATF 16949
+  - ISO 13485
+  data_objects:
+  - 试验任务
+  - 试验报告
+  - 设备台账
+  - 质量记录
+  links_count: 6
+  archive_dir: systems/M5-07
+  archive_files:
+  - systems/M5-07/README.md
+  - systems/M5-07/docs/README.md
+  - systems/M5-07/data/README.md
+  - systems/M5-07/files/README.md
+- id: M5-08
+  name: 不合格品与MRB管理
+  abbr: NCR/MRB
+  category: M5
+  category_name: 质量与实验室
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 对来料、过程、成品的不合格品进行标识、隔离、评审（让步接收/返工/返修/报废）与处置跟踪。
+  deploy: 本地/私有云
+  weeks: 6-12 周
+  budget: 15-60 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 质量部
+    status: 已上线
+    progress: 100
+    phase: 二期（第 2 年）
+    vendor_sim: 摩尔元数
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M5-02
+  - M3-01
+  downstream:
+  - M5-09
+  - M4-01
+  - M3-01
+  - M2-10
+  kpis:
+  - 报废率
+  - 返工率
+  - 质量成本率
+  standards:
+  - ISO 9001
+  - IATF 16949
+  - GMP
+  data_objects:
+  - 不合格品单
+  - 检验批
+  - 工单
+  - 库存
+  links_count: 6
+  archive_dir: systems/M5-08
+  archive_files:
+  - systems/M5-08/README.md
+  - systems/M5-08/docs/README.md
+  - systems/M5-08/data/README.md
+  - systems/M5-08/files/README.md
+- id: M5-09
+  name: 纠正预防措施与8D
+  abbr: CAPA/8D
+  category: M5
+  category_name: 质量与实验室
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 针对已发生或潜在质量问题，用8D/5Why/鱼骨图做根因分析，制定纠正与预防措施并验证有效性。
+  deploy: 本地/云
+  weeks: 6-12 周
+  budget: 15-60 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 医疗器械
+  - 通用
+  project:
+    owner: 质量部
+    status: 建设中
+    progress: 70
+    phase: 二期（第 2 年）
+    vendor_sim: ETQ Reliance
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M5-08
+  - M5-10
+  - M11-11
+  downstream:
+  - M5-01
+  - M1-12
+  - M5-03
+  - M5-06
+  - M2-10
+  kpis:
+  - 问题关闭及时率
+  - 客户PPM
+  - 客户投诉率
+  standards:
+  - ISO 9001
+  - IATF 16949
+  - VDA 6.3
+  data_objects:
+  - CAPA单
+  - 不合格品单
+  - 缺陷代码
+  - 质量记录
+  links_count: 6
+  archive_dir: systems/M5-09
+  archive_files:
+  - systems/M5-09/README.md
+  - systems/M5-09/docs/README.md
+  - systems/M5-09/data/README.md
+  - systems/M5-09/files/README.md
+- id: M5-10
+  name: 供应商质量管理
+  abbr: SQM/SCAR
+  category: M5
+  category_name: 质量与实验室
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 管理供应商质量准入、来料质量绩效、质量问题整改（SCAR/8D）与供应商审核、辅导。
+  deploy: 本地/SaaS
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  project:
+    owner: 质量部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: 企企通
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M2-10
+  - M5-08
+  downstream:
+  - M2-10
+  - M5-09
+  - M5-02
+  - M2-09
+  kpis:
+  - 来料合格率
+  - 供应商准时交付率
+  - 采购降本率
+  standards:
+  - IATF 16949
+  - VDA 6.3
+  - ISO 9001
+  data_objects:
+  - 供应商主数据
+  - 检验批
+  - CAPA单
+  - 质量记录
+  links_count: 6
+  archive_dir: systems/M5-10
+  archive_files:
+  - systems/M5-10/README.md
+  - systems/M5-10/docs/README.md
+  - systems/M5-10/data/README.md
+  - systems/M5-10/files/README.md
+- id: M5-11
+  name: 质量成本管理
+  abbr: COQ
+  category: M5
+  category_name: 质量与实验室
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 把预防成本、鉴定成本、内部损失、外部损失按产品/产线/缺陷归类，算清“质量到底花了多少钱”。
+  deploy: 随ERP/BI
+  weeks: 6-12 周
+  budget: 10-40 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 质量部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: Pilgrim QMS
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M5-01
+  - M10-02
+  - M5-08
+  downstream:
+  - M10-02
+  - M5-14
+  kpis:
+  - 质量成本率
+  - 报废率
+  - 返工率
+  standards:
+  - ISO 9001
+  data_objects:
+  - 质量成本
+  - 缺陷代码
+  - 报废记录
+  - 质量记录
+  links_count: 6
+  archive_dir: systems/M5-11
+  archive_files:
+  - systems/M5-11/README.md
+  - systems/M5-11/docs/README.md
+  - systems/M5-11/data/README.md
+  - systems/M5-11/files/README.md
+- id: M5-12
+  name: 质量追溯与召回管理
+  abbr: Recall
+  category: M5
+  category_name: 质量与实验室
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 基于批次/序列号族谱快速圈定受影响产品范围，管理召回、客户通知、返修/换货与监管报告。
+  deploy: 本地/私有云
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 汽车
+  - 食品
+  - 医药
+  - 医疗器械
+  project:
+    owner: 质量部
+    status: 建设中
+    progress: 68
+    phase: 二期（第 2 年）
+    vendor_sim: TraceLink
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M3-09
+  - M3-08
+  - M5-02
+  - M5-06
+  downstream:
+  - M11-07
+  - M11-04
+  - M5-01
+  kpis:
+  - 追溯完成时间
+  - 客户投诉率
+  - 客户PPM
+  standards:
+  - GS1/EPCIS
+  - ISO 13485
+  - ISO 22000
+  - UDI
+  data_objects:
+  - 序列号
+  - 批次
+  - 发货单
+  - 客户主数据
+  links_count: 6
+  archive_dir: systems/M5-12
+  archive_files:
+  - systems/M5-12/README.md
+  - systems/M5-12/docs/README.md
+  - systems/M5-12/data/README.md
+  - systems/M5-12/files/README.md
+- id: M5-13
+  name: 质量门与放行管理
+  abbr: Quality Gate
+  category: M5
+  category_name: 质量与实验室
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 在关键工序/新品阶段设置质量门：不满足条件不放行、不转序、不发货，把问题拦在门内。
+  deploy: 随MES/QMS
+  weeks: 6-12 周
+  budget: 15-60 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 医药
+  project:
+    owner: 质量部
+    status: 建设中
+    progress: 49
+    phase: 二期（第 2 年）
+    vendor_sim: 赛意
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M5-02
+  - M3-01
+  - M1-12
+  downstream:
+  - M4-01
+  - M3-01
+  - M5-01
+  kpis:
+  - 客户PPM
+  - 一次交检合格率
+  - 报废率
+  standards:
+  - AIAG APQP
+  - IATF 16949
+  - ISO 9001
+  data_objects:
+  - 质量门
+  - 工单
+  - 检验批
+  - 变更单ECN
+  links_count: 6
+  archive_dir: systems/M5-13
+  archive_files:
+  - systems/M5-13/README.md
+  - systems/M5-13/docs/README.md
+  - systems/M5-13/data/README.md
+  - systems/M5-13/files/README.md
+- id: M5-14
+  name: 质量分析与预警平台
+  abbr: Quality Analytics
+  category: M5
+  category_name: 质量与实验室
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 把检验、SPC、设备、售后、供应商质量数据汇总，做质量趋势、缺陷帕累托、预警与质量成本分析。
+  deploy: 私有云/SaaS
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 质量部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: SAP Analytics Cloud
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M5-03
+  - M5-08
+  - M5-11
+  - M3-09
+  downstream:
+  - M5-01
+  - M5-13
+  - M7-11
+  kpis:
+  - 客户PPM
+  - 报废率
+  - 质量成本率
+  standards:
+  - ISO 22400
+  - ISO 9001
+  data_objects:
+  - 质量记录
+  - 缺陷代码
+  - 指标定义
+  - 质量成本
+  links_count: 6
+  archive_dir: systems/M5-14
+  archive_files:
+  - systems/M5-14/README.md
+  - systems/M5-14/docs/README.md
+  - systems/M5-14/data/README.md
+  - systems/M5-14/files/README.md
+- id: M5-15
+  name: 在线测量与检测数据采集
+  abbr: EDC
+  category: M5
+  category_name: 质量与实验室
+  layer: L2
+  layer_name: L2 监控与数据采集层
+  priority: P2
+  description: 把三坐标、影像仪、在线量仪、气动量仪等检测设备的数据自动采进系统，替代手工誊写。
+  deploy: 本地
+  weeks: 8-16 周
+  budget: 15-60 万（参考）
+  industries:
+  - 汽车
+  - 机械加工
+  - 电子
+  project:
+    owner: 质量部
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: 思瑞测量
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M7-01
+  - M7-03
+  downstream:
+  - M5-03
+  - M5-02
+  - M3-01
+  kpis:
+  - 数据采集完整率
+  - 一次交检合格率
+  - 检验效率
+  standards:
+  - OPC UA/IEC 62541
+  - ISO 10012
+  data_objects:
+  - 质量记录
+  - 检验批
+  - 时序数据点
+  links_count: 6
+  archive_dir: systems/M5-15
+  archive_files:
+  - systems/M5-15/README.md
+  - systems/M5-15/docs/README.md
+  - systems/M5-15/data/README.md
+  - systems/M5-15/files/README.md
+- id: M5-16
+  name: 首件检验管理
+  abbr: FAI
+  category: M5
+  category_name: 质量与实验室
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 换型/换班/换料/首件加工后的第一件必须全尺寸或关键尺寸检验，确认合格后才能批量生产。
+  deploy: 随MES/QMS
+  weeks: 6-12 周
+  budget: 10-40 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  - 航空
+  project:
+    owner: 质量部
+    status: 建设中
+    progress: 45
+    phase: 二期（第 2 年）
+    vendor_sim: 摩尔元数
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M3-01
+  - M3-17
+  - M1-11
+  downstream:
+  - M5-02
+  - M3-01
+  kpis:
+  - 报废率
+  - 一次交检合格率
+  - 客户PPM
+  standards:
+  - AIAG PPAP
+  - IATF 16949
+  - AS9100
+  data_objects:
+  - 检验批
+  - 工单
+  - 质量记录
+  - 检验计划
+  links_count: 6
+  archive_dir: systems/M5-16
+  archive_files:
+  - systems/M5-16/README.md
+  - systems/M5-16/docs/README.md
+  - systems/M5-16/data/README.md
+  - systems/M5-16/files/README.md
+- id: M6-01
+  name: 企业资产管理
+  abbr: EAM
+  category: M6
+  category_name: 设备资产与能源
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 管理设备、厂房、设施等资产的全生命周期：采购验收、台账、折旧、变动、维修、报废。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 40-150 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 设备能源部
+    status: 建设中
+    progress: 53
+    phase: 二期（第 2 年）
+    vendor_sim: AVEVA APM
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M6-02
+  - M10-13
+  downstream:
+  - M6-02
+  - M6-03
+  - M6-06
+  - M6-10
+  kpis:
+  - 设备可用率
+  - 资产利用率
+  - 维修成本
+  standards:
+  - ISO 55001
+  - ISO 9001
+  data_objects:
+  - 资产卡片
+  - 设备台账
+  - 功能位置
+  - 维修工单
+  links_count: 6
+  archive_dir: systems/M6-01
+  archive_files:
+  - systems/M6-01/README.md
+  - systems/M6-01/docs/README.md
+  - systems/M6-01/data/README.md
+  - systems/M6-01/files/README.md
+- id: M6-02
+  name: 设备维护管理
+  abbr: CMMS
+  category: M6
+  category_name: 设备资产与能源
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P0
+  description: 设备维保的核心系统：报修、派工、维修工单、预防性维护计划、备件消耗与维修成本。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 40-180 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 设备能源部
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: Infor EAM
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M6-01
+  - M3-06
+  downstream:
+  - M3-01
+  - M6-04
+  - M6-05
+  - M6-06
+  - M3-10
+  kpis:
+  - MTBF
+  - MTTR
+  - 设备可用率
+  - 设备故障停机时间
+  standards:
+  - ISO 55001
+  - ISO 9001
+  data_objects:
+  - 维修工单
+  - 设备台账
+  - 备件
+  - 故障代码
+  links_count: 6
+  archive_dir: systems/M6-02
+  archive_files:
+  - systems/M6-02/README.md
+  - systems/M6-02/docs/README.md
+  - systems/M6-02/data/README.md
+  - systems/M6-02/files/README.md
+- id: M6-03
+  name: TPM点检与自主保养
+  abbr: TPM
+  category: M6
+  category_name: 设备资产与能源
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 把设备点检、润滑、清洁、紧固等日常保养任务落到班组长和操作工，扫码打卡、异常上报。
+  deploy: 本地/SaaS
+  weeks: 6-12 周
+  budget: 10-50 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 设备能源部
+    status: 建设中
+    progress: 74
+    phase: 二期（第 2 年）
+    vendor_sim: SAP PM
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M6-02
+  - M6-01
+  downstream:
+  - M6-02
+  - M6-05
+  kpis:
+  - 设备可用率
+  - 隐患整改率
+  - MTBF
+  standards:
+  - ISO 55001
+  - ISO 9001
+  data_objects:
+  - 点检项
+  - 点检记录
+  - 设备台账
+  - 维修工单
+  links_count: 6
+  archive_dir: systems/M6-03
+  archive_files:
+  - systems/M6-03/README.md
+  - systems/M6-03/docs/README.md
+  - systems/M6-03/data/README.md
+  - systems/M6-03/files/README.md
+- id: M6-04
+  name: 设备联网与数据采集
+  abbr: MDC/DNC
+  category: M6
+  category_name: 设备资产与能源
+  layer: L2
+  layer_name: L2 监控与数据采集层
+  priority: P0
+  description: 通过OPC UA/Modbus/MTConnect/PLC采集机床、产线、仪表的状态、产量、报警与工艺参数，并做程序下发（DNC）。
+  deploy: 边缘/本地
+  weeks: 8-20 周
+  budget: 20-120 万（参考）
+  industries:
+  - 机械加工
+  - 汽车
+  - 电子
+  - 通用
+  project:
+    owner: 设备能源部
+    status: 试运行
+    progress: 90
+    phase: 一期（第 1 年）
+    vendor_sim: Dassault DELMIA Apriso
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M7-01
+  - M7-05
+  - M7-03
+  downstream:
+  - M3-01
+  - M3-10
+  - M6-05
+  - M7-06
+  kpis:
+  - 设备联网率
+  - 数据采集完整率
+  - OEE
+  standards:
+  - OPC UA/IEC 62541
+  - MTConnect
+  - Modbus
+  - IEC 61131-3
+  - IEC 62443
+  data_objects:
+  - 设备报警
+  - 时序数据点
+  - 程序文件NC
+  - 设备台账
+  links_count: 6
+  archive_dir: systems/M6-04
+  archive_files:
+  - systems/M6-04/README.md
+  - systems/M6-04/docs/README.md
+  - systems/M6-04/data/README.md
+  - systems/M6-04/files/README.md
+- id: M6-05
+  name: 预测性维护与设备健康管理
+  abbr: PHM
+  category: M6
+  category_name: 设备资产与能源
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 用振动、温度、电流、油液、工艺参数等数据建健康模型，预测设备劣化趋势，安排“恰好在坏之前”的维修。
+  deploy: 边缘+云
+  weeks: 16-32 周
+  budget: 50-300 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 流程
+  - 新能源
+  project:
+    owner: 设备能源部
+    status: 建设中
+    progress: 35
+    phase: 二期（第 2 年）
+    vendor_sim: 蘑菇物联
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M6-04
+  - M6-02
+  - M6-03
+  - M7-06
+  downstream:
+  - M6-02
+  - M3-01
+  kpis:
+  - MTBF
+  - 设备故障停机时间
+  - 设备可用率
+  standards:
+  - ISO 55001
+  - OPC UA/IEC 62541
+  data_objects:
+  - 设备台账
+  - 时序数据点
+  - 维修工单
+  - 报警记录
+  links_count: 6
+  archive_dir: systems/M6-05
+  archive_files:
+  - systems/M6-05/README.md
+  - systems/M6-05/docs/README.md
+  - systems/M6-05/data/README.md
+  - systems/M6-05/files/README.md
+- id: M6-06
+  name: 备件管理与库存优化
+  abbr: Spare Parts
+  category: M6
+  category_name: 设备资产与能源
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 管理维修备件的目录、库存水位、关键备件安全库存、领用与呆滞，保证维修不等件。
+  deploy: 随EAM/ERP
+  weeks: 8-16 周
+  budget: 15-60 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 设备能源部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: 朗坤智慧
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M6-01
+  - M6-02
+  - M2-02
+  downstream:
+  - M6-02
+  - M4-01
+  - M2-01
+  kpis:
+  - 设备可用率
+  - 库存周转天数
+  - 库存呆滞率
+  standards:
+  - ISO 55001
+  data_objects:
+  - 备件
+  - 库存
+  - 维修工单
+  - 物料主数据
+  links_count: 6
+  archive_dir: systems/M6-06
+  archive_files:
+  - systems/M6-06/README.md
+  - systems/M6-06/docs/README.md
+  - systems/M6-06/data/README.md
+  - systems/M6-06/files/README.md
+- id: M6-07
+  name: 能源管理系统
+  abbr: EMS
+  category: M6
+  category_name: 设备资产与能源
+  layer: L2
+  layer_name: L2 监控与数据采集层
+  priority: P1
+  description: 采集电、水、气、汽、压缩空气等能源数据，按车间/产线/产品核算单耗，做能效分析与节能管理。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 40-200 万（参考）
+  industries:
+  - 流程
+  - 汽车
+  - 电子
+  - 新能源
+  project:
+    owner: 设备能源部
+    status: 建设中
+    progress: 56
+    phase: 二期（第 2 年）
+    vendor_sim: 蘑菇物联
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M6-08
+  - M7-06
+  - M3-01
+  downstream:
+  - M3-10
+  - M8-10
+  - M6-09
+  - M7-11
+  kpis:
+  - 能耗单耗
+  - 碳排放强度
+  - 能源成本占比
+  standards:
+  - ISO 50001
+  - GB/T 36132
+  data_objects:
+  - 能源表计读数
+  - 能源成本
+  - 设备台账
+  - 指标定义
+  links_count: 6
+  archive_dir: systems/M6-07
+  archive_files:
+  - systems/M6-07/README.md
+  - systems/M6-07/docs/README.md
+  - systems/M6-07/data/README.md
+  - systems/M6-07/files/README.md
+- id: M6-08
+  name: 能源计量与分项采集
+  abbr: Metering
+  category: M6
+  category_name: 设备资产与能源
+  layer: L2
+  layer_name: L2 监控与数据采集层
+  priority: P1
+  description: 能源管理的数据底座：智能电表、水表、气表、流量计、传感器联网与数据采集。
+  deploy: 边缘/本地
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 设备能源部
+    status: 建设中
+    progress: 78
+    phase: 二期（第 2 年）
+    vendor_sim: 林洋能源
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M7-01
+  - M7-05
+  downstream:
+  - M6-07
+  - M6-09
+  kpis:
+  - 数据采集完整率
+  - 能耗单耗
+  standards:
+  - Modbus
+  - OPC UA/IEC 62541
+  data_objects:
+  - 能源表计读数
+  - 时序数据点
+  - 设备台账
+  links_count: 6
+  archive_dir: systems/M6-08
+  archive_files:
+  - systems/M6-08/README.md
+  - systems/M6-08/docs/README.md
+  - systems/M6-08/data/README.md
+  - systems/M6-08/files/README.md
+- id: M6-09
+  name: 碳管理与产品碳足迹
+  abbr: Carbon/PCF
+  category: M6
+  category_name: 设备资产与能源
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 按ISO 14064/GHG Protocol核算企业碳排放，按产品核算碳足迹，应对客户碳披露与欧盟CBAM。
+  deploy: SaaS/私有云
+  weeks: 12-24 周
+  budget: 30-150 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 新能源
+  - 出口型
+  project:
+    owner: 设备能源部
+    status: 建设中
+    progress: 55
+    phase: 二期（第 2 年）
+    vendor_sim: 阿里云
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M6-07
+  - M6-08
+  - M2-01
+  downstream:
+  - M7-11
+  - M12-15
+  kpis:
+  - 碳排放强度
+  - 能耗单耗
+  standards:
+  - ISO 14064/14067
+  - GHG Protocol
+  - ISO 14001
+  data_objects:
+  - 碳排因子
+  - 能源表计读数
+  - BOM
+  - 供应商主数据
+  links_count: 6
+  archive_dir: systems/M6-09
+  archive_files:
+  - systems/M6-09/README.md
+  - systems/M6-09/docs/README.md
+  - systems/M6-09/data/README.md
+  - systems/M6-09/files/README.md
+- id: M6-10
+  name: 特种设备与安全设施管理
+  abbr: Special Equipment
+  category: M6
+  category_name: 设备资产与能源
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 管理锅炉、压力容器、电梯、起重机械、叉车等特种设备的登记、检验、操作人员持证与安全检查。
+  deploy: 本地/SaaS
+  weeks: 6-12 周
+  budget: 10-40 万（参考）
+  industries:
+  - 流程
+  - 装备
+  - 通用
+  project:
+    owner: 设备能源部
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: 安元科技
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M6-01
+  - M6-03
+  downstream:
+  - M9-11
+  - M6-02
+  kpis:
+  - 隐患整改率
+  - 特种设备检验合格率
+  standards:
+  - GB/T 33000
+  - ISO 45001
+  data_objects:
+  - 设备台账
+  - 点检记录
+  - 隐患整改单
+  - 员工
+  links_count: 6
+  archive_dir: systems/M6-10
+  archive_files:
+  - systems/M6-10/README.md
+  - systems/M6-10/docs/README.md
+  - systems/M6-10/data/README.md
+  - systems/M6-10/files/README.md
+- id: M6-11
+  name: 设备可靠性分析
+  abbr: RAM/MTBF
+  category: M6
+  category_name: 设备资产与能源
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 用维修工单、故障代码与运行数据，分析设备/部件的MTBF、MTTR、故障模式与可靠性瓶颈。
+  deploy: 本地/BI
+  weeks: 8-16 周
+  budget: 15-60 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 设备能源部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: ReliaSoft
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M6-02
+  - M6-04
+  - M3-10
+  downstream:
+  - M6-02
+  - M3-03
+  - M7-11
+  kpis:
+  - MTBF
+  - MTTR
+  - 设备故障停机时间
+  standards:
+  - ISO 55001
+  - SEMI E10
+  data_objects:
+  - 维修工单
+  - 故障代码
+  - 设备台账
+  - 时序数据点
+  links_count: 6
+  archive_dir: systems/M6-11
+  archive_files:
+  - systems/M6-11/README.md
+  - systems/M6-11/docs/README.md
+  - systems/M6-11/data/README.md
+  - systems/M6-11/files/README.md
+- id: M7-01
+  name: 监控与数据采集系统
+  abbr: SCADA
+  category: M7
+  category_name: 工业数据与集成底座
+  layer: L2
+  layer_name: L2 监控与数据采集层
+  priority: P0
+  description: 面向产线/公用工程的实时监控：采集PLC与仪表数据，做流程图画面、报警、趋势与历史存储。
+  deploy: 本地/边缘
+  weeks: 8-20 周
+  budget: 30-150 万（参考）
+  industries:
+  - 流程
+  - 电子
+  - 汽车
+  - 通用
+  project:
+    owner: 数字化部 / IT 部
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: 力控
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M7-03
+  - M7-05
+  downstream:
+  - M3-06
+  - M6-04
+  - M7-06
+  - M5-15
+  - M6-08
+  - M7-07
+  kpis:
+  - 设备联网率
+  - 数据采集完整率
+  - OEE
+  standards:
+  - OPC UA/IEC 62541
+  - ISA-101
+  - ISA-18.2/IEC 62682
+  - IEC 62443
+  data_objects:
+  - 报警记录
+  - 时序数据点
+  - 设备台账
+  - 能源表计读数
+  links_count: 6
+  archive_dir: systems/M7-01
+  archive_files:
+  - systems/M7-01/README.md
+  - systems/M7-01/docs/README.md
+  - systems/M7-01/data/README.md
+  - systems/M7-01/files/README.md
+- id: M7-02
+  name: 集散控制系统
+  abbr: DCS
+  category: M7
+  category_name: 工业数据与集成底座
+  layer: L0/L1
+  layer_name: L0/L1 设备与控制层
+  priority: P0
+  description: 流程工业的“大脑”：对连续/批量生产过程做分布式控制、联锁、批控与操作站监控（化工/冶金/食品/医药核心）。
+  deploy: 本地
+  weeks: 24-52 周
+  budget: 500-5000 万（参考，按装置）
+  industries:
+  - 流程
+  - 食品
+  - 医药
+  - 新能源
+  project:
+    owner: 数字化部 / IT 部
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: 中控技术
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M7-03
+  downstream:
+  - M7-01
+  - M7-06
+  - M1-16
+  - M12-11
+  kpis:
+  - 装置平稳率
+  - 能耗单耗
+  - 一次交检合格率
+  standards:
+  - ISA-88/IEC 61512
+  - IEC 61511/ISA-84
+  - IEC 62443
+  - ISA-18.2/IEC 62682
+  data_objects:
+  - 工艺配方
+  - 时序数据点
+  - 报警记录
+  - 批次
+  links_count: 6
+  archive_dir: systems/M7-02
+  archive_files:
+  - systems/M7-02/README.md
+  - systems/M7-02/docs/README.md
+  - systems/M7-02/data/README.md
+  - systems/M7-02/files/README.md
+- id: M7-03
+  name: 可编程逻辑控制器
+  abbr: PLC
+  category: M7
+  category_name: 工业数据与集成底座
+  layer: L0/L1
+  layer_name: L0/L1 设备与控制层
+  priority: P0
+  description: 设备自动化的核心控制器：按IEC 61131-3用梯形图/结构化文本等编写逻辑，控制设备动作、节拍与联锁。
+  deploy: 本地（产线）
+  weeks: 随设备
+  budget: 随设备（参考）
+  industries:
+  - 通用
+  project:
+    owner: 数字化部 / IT 部
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: 台达
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream: []
+  downstream:
+  - M7-01
+  - M7-02
+  - M6-04
+  - M7-05
+  - M3-16
+  kpis:
+  - 设备可用率
+  - OEE
+  - 数据采集完整率
+  standards:
+  - IEC 61131-3
+  - IEC 62443
+  - IEC 61511/ISA-84
+  data_objects:
+  - 程序文件NC
+  - 设备台账
+  - 报警记录
+  - 时序数据点
+  links_count: 6
+  archive_dir: systems/M7-03
+  archive_files:
+  - systems/M7-03/README.md
+  - systems/M7-03/docs/README.md
+  - systems/M7-03/data/README.md
+  - systems/M7-03/files/README.md
+- id: M7-04
+  name: 人机界面与操作站
+  abbr: HMI
+  category: M7
+  category_name: 工业数据与集成底座
+  layer: L0/L1
+  layer_name: L0/L1 设备与控制层
+  priority: P1
+  description: 操作工与设备之间的界面：参数设定、状态显示、报警提示与操作记录。
+  deploy: 本地（产线）
+  weeks: 随设备
+  budget: 随设备（参考）
+  industries:
+  - 通用
+  project:
+    owner: 数字化部 / IT 部
+    status: 建设中
+    progress: 40
+    phase: 二期（第 2 年）
+    vendor_sim: Weintek
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M7-03
+  downstream:
+  - M7-03
+  - M7-01
+  kpis:
+  - 一次交检合格率
+  - 设备可用率
+  standards:
+  - ISA-101
+  - IEC 61131-3
+  - 21 CFR Part 11
+  data_objects:
+  - 设备台账
+  - 报警记录
+  - 程序文件NC
+  - 质量记录
+  links_count: 6
+  archive_dir: systems/M7-04
+  archive_files:
+  - systems/M7-04/README.md
+  - systems/M7-04/docs/README.md
+  - systems/M7-04/data/README.md
+  - systems/M7-04/files/README.md
+- id: M7-05
+  name: 边缘网关与协议转换
+  abbr: Edge Gateway
+  category: M7
+  category_name: 工业数据与集成底座
+  layer: L2
+  layer_name: L2 监控与数据采集层
+  priority: P1
+  description: 部署在车间现场的“翻译官+边缘计算”：把PLC/仪表/机床的Modbus、PROFINET、OPC UA等协议转成MQTT/OPC UA上云，做数据清洗与边缘规则。
+  deploy: 边缘
+  weeks: 6-16 周
+  budget: 10-80 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 数字化部 / IT 部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: 蘑菇物联
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M7-03
+  - M7-01
+  downstream:
+  - M7-06
+  - M7-07
+  - M7-01
+  - M6-04
+  kpis:
+  - 设备联网率
+  - 数据采集完整率
+  - 接口成功率
+  standards:
+  - OPC UA/IEC 62541
+  - MQTT
+  - Modbus
+  - Sparkplug B
+  - IEC 62443
+  data_objects:
+  - 时序数据点
+  - 设备台账
+  - 接口消息
+  - 接口配置
+  links_count: 6
+  archive_dir: systems/M7-05
+  archive_files:
+  - systems/M7-05/README.md
+  - systems/M7-05/docs/README.md
+  - systems/M7-05/data/README.md
+  - systems/M7-05/files/README.md
+- id: M7-06
+  name: 工业时序数据库
+  abbr: Historian
+  category: M7
+  category_name: 工业数据与集成底座
+  layer: L2
+  layer_name: L2 监控与数据采集层
+  priority: P1
+  description: 专门存储高频时间序列数据的“工业记忆”：设备状态、温度、压力、电流、能耗，支持高压缩与快速查询。
+  deploy: 本地/私有云
+  weeks: 6-16 周
+  budget: 20-150 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 数字化部 / IT 部
+    status: 已上线
+    progress: 100
+    phase: 二期（第 2 年）
+    vendor_sim: AVEVA PI Server
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M7-01
+  - M7-05
+  - M7-02
+  downstream:
+  - M3-01
+  - M3-10
+  - M6-05
+  - M6-07
+  - M5-03
+  kpis:
+  - 数据采集完整率
+  - 系统可用率
+  standards:
+  - OPC UA/IEC 62541
+  - ISO 22400
+  data_objects:
+  - 时序数据点
+  - 报警记录
+  - 接口消息
+  links_count: 6
+  archive_dir: systems/M7-06
+  archive_files:
+  - systems/M7-06/README.md
+  - systems/M7-06/docs/README.md
+  - systems/M7-06/data/README.md
+  - systems/M7-06/files/README.md
+- id: M7-07
+  name: 工业互联网平台
+  abbr: IIoT
+  category: M7
+  category_name: 工业数据与集成底座
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 设备接入、物模型、数据存储、分析与应用开发的PaaS底座，把“设备数据”变成可复用的服务。
+  deploy: 私有云/公有云
+  weeks: 16-32 周
+  budget: 100-500 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 数字化部 / IT 部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: AWS IoT SiteWise
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M7-05
+  - M7-06
+  - M7-01
+  downstream:
+  - M8-01
+  - M8-03
+  - M8-04
+  - M8-05
+  - M7-08
+  - M11-09
+  kpis:
+  - 设备联网率
+  - 接口成功率
+  - 数据采集完整率
+  standards:
+  - MQTT
+  - Sparkplug B
+  - OPC UA/IEC 62541
+  - IEC 62443
+  data_objects:
+  - 时序数据点
+  - 接口消息
+  - 设备台账
+  - 模型版本
+  links_count: 6
+  archive_dir: systems/M7-07
+  archive_files:
+  - systems/M7-07/README.md
+  - systems/M7-07/docs/README.md
+  - systems/M7-07/data/README.md
+  - systems/M7-07/files/README.md
+- id: M7-08
+  name: 制造数据中台与工业数据湖
+  abbr: Data Platform
+  category: M7
+  category_name: 工业数据与集成底座
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 把ERP、MES、WMS、QMS、设备、能源的数据集中入湖/入仓，分层建模，支撑指标、报表与AI应用。
+  deploy: 私有云/混合云
+  weeks: 20-40 周
+  budget: 100-500 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 数字化部 / IT 部
+    status: 建设中
+    progress: 50
+    phase: 二期（第 2 年）
+    vendor_sim: SAP Data Sphere
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M7-07
+  - M7-10
+  - M2-01
+  - M3-01
+  - M7-09
+  downstream:
+  - M7-11
+  - M7-12
+  - M8-12
+  - M8-04
+  kpis:
+  - 数据采集完整率
+  - 报表按时率
+  - 接口成功率
+  standards:
+  - GB/T 36073 DCMM
+  - ISO 22400
+  data_objects:
+  - 指标定义
+  - 数据资产目录
+  - 接口消息
+  - 时序数据点
+  links_count: 6
+  archive_dir: systems/M7-08
+  archive_files:
+  - systems/M7-08/README.md
+  - systems/M7-08/docs/README.md
+  - systems/M7-08/data/README.md
+  - systems/M7-08/files/README.md
+- id: M7-09
+  name: 主数据管理
+  abbr: MDM
+  category: M7
+  category_name: 工业数据与集成底座
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P0
+  description: 统一物料、客户、供应商、设备、工序、人员等核心主数据的标准、编码、审批与分发，是系统集成的“共同语言”。
+  deploy: 本地/私有云
+  weeks: 12-32 周
+  budget: 60-300 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 数字化部 / IT 部
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: 普元信息
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M2-01
+  - M1-01
+  downstream:
+  - M2-01
+  - M3-01
+  - M4-01
+  - M7-08
+  - M7-10
+  kpis:
+  - 主数据准确率
+  - 库存准确率
+  - BOM准确率
+  standards:
+  - GB/T 36073 DCMM
+  - IEC 61360/ECLASS
+  data_objects:
+  - 物料主数据
+  - 客户主数据
+  - 供应商主数据
+  - 主数据映射
+  - 计量单位
+  links_count: 6
+  archive_dir: systems/M7-09
+  archive_files:
+  - systems/M7-09/README.md
+  - systems/M7-09/docs/README.md
+  - systems/M7-09/data/README.md
+  - systems/M7-09/files/README.md
+- id: M7-10
+  name: ESB与API集成平台
+  abbr: Integration
+  category: M7
+  category_name: 工业数据与集成底座
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P0
+  description: 系统之间的“高速公路与立交桥”：统一接口网关、消息路由、协议转换、监控告警与权限。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 50-250 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 数字化部 / IT 部
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: 华为云ROMA
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M7-09
+  downstream:
+  - M3-01
+  - M4-01
+  - M2-01
+  - M7-07
+  - M3-19
+  - M7-08
+  kpis:
+  - 接口成功率
+  - 系统可用率
+  - 接口平均恢复时间
+  standards:
+  - B2MML
+  - ISA-95/IEC 62264
+  - IEC 62443
+  data_objects:
+  - 接口消息
+  - 接口配置
+  - 主数据映射
+  - 数据接口日志
+  links_count: 6
+  archive_dir: systems/M7-10
+  archive_files:
+  - systems/M7-10/README.md
+  - systems/M7-10/docs/README.md
+  - systems/M7-10/data/README.md
+  - systems/M7-10/files/README.md
+- id: M7-11
+  name: 指标平台与经营分析
+  abbr: BI/KPI
+  category: M7
+  category_name: 工业数据与集成底座
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 把经营、生产、质量、供应链、能源指标统一口径、自动计算、可视化呈现，支撑经营例会与驾驶舱。
+  deploy: 本地/SaaS
+  weeks: 8-20 周
+  budget: 30-150 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 数字化部 / IT 部
+    status: 已上线
+    progress: 100
+    phase: 二期（第 2 年）
+    vendor_sim: 用友
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M7-08
+  - M3-10
+  - M10-01
+  - M6-07
+  downstream:
+  - M8-04
+  - M10-02
+  kpis:
+  - 报表按时率
+  - OEE
+  - 订单准时交付率
+  standards:
+  - ISO 22400
+  - GB/T 36073 DCMM
+  data_objects:
+  - 指标定义
+  - 数据资产目录
+  - 质量成本
+  - 预算
+  links_count: 6
+  archive_dir: systems/M7-11
+  archive_files:
+  - systems/M7-11/README.md
+  - systems/M7-11/docs/README.md
+  - systems/M7-11/data/README.md
+  - systems/M7-11/files/README.md
+- id: M7-12
+  name: 数据治理与数据质量
+  abbr: Data Governance
+  category: M7
+  category_name: 工业数据与集成底座
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 给数据立规矩：数据标准、质量规则、责任归属、血缘与安全分级，让数据“可信、可查、可追责”。
+  deploy: 私有云
+  weeks: 16-32 周
+  budget: 50-250 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 数字化部 / IT 部
+    status: 建设中
+    progress: 49
+    phase: 二期（第 2 年）
+    vendor_sim: 阿里云
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M7-08
+  - M7-09
+  downstream:
+  - M7-11
+  - M7-08
+  - M8-12
+  kpis:
+  - 数据采集完整率
+  - 主数据准确率
+  - 报表按时率
+  standards:
+  - GB/T 36073 DCMM
+  - ISO/IEC 27001
+  data_objects:
+  - 数据资产目录
+  - 指标定义
+  - 数据质量规则
+  - 主数据映射
+  links_count: 6
+  archive_dir: systems/M7-12
+  archive_files:
+  - systems/M7-12/README.md
+  - systems/M7-12/docs/README.md
+  - systems/M7-12/data/README.md
+  - systems/M7-12/files/README.md
+- id: M7-13
+  name: OPC UA信息模型与语义建模
+  abbr: Information Model
+  category: M7
+  category_name: 工业数据与集成底座
+  layer: L2
+  layer_name: L2 监控与数据采集层
+  priority: P2
+  description: 用OPC UA的地址空间与配套规范（设备/机器视觉/机器人等）给设备数据建统一“语义模型”，让数据可被理解而不只是被读取。
+  deploy: 边缘/本地
+  weeks: 8-16 周
+  budget: 15-60 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  project:
+    owner: 数字化部 / IT 部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 中控技术
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M7-03
+  downstream:
+  - M7-05
+  - M7-07
+  - M8-05
+  kpis:
+  - 设备联网率
+  - 数据采集完整率
+  - 接口成功率
+  standards:
+  - OPC UA/IEC 62541
+  - OPC UA PubSub
+  - IEC 63278 AAS
+  data_objects:
+  - 设备台账
+  - 接口配置
+  - 时序数据点
+  - 模型版本
+  links_count: 6
+  archive_dir: systems/M7-13
+  archive_files:
+  - systems/M7-13/README.md
+  - systems/M7-13/docs/README.md
+  - systems/M7-13/data/README.md
+  - systems/M7-13/files/README.md
+- id: M7-14
+  name: 工业互联网标识解析
+  abbr: Identifier Resolution
+  category: M7
+  category_name: 工业数据与集成底座
+  layer: L5
+  layer_name: L5 生态协同层
+  priority: P2
+  description: 给产品、零部件、设备、工序发“身份证”（Handle/GS1/Ecode），实现跨企业、跨环节的扫码溯源与数据互通。
+  deploy: 云
+  weeks: 8-16 周
+  budget: 20-80 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 装备
+  project:
+    owner: 数字化部 / IT 部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: GS1
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M7-07
+  downstream:
+  - M3-09
+  - M5-12
+  - M4-11
+  kpis:
+  - 追溯完成时间
+  - 客户投诉率
+  standards:
+  - GS1/EPCIS
+  - IEC 63278 AAS
+  data_objects:
+  - 序列号
+  - 批次
+  - 发货单
+  - 主数据映射
+  links_count: 6
+  archive_dir: systems/M7-14
+  archive_files:
+  - systems/M7-14/README.md
+  - systems/M7-14/docs/README.md
+  - systems/M7-14/data/README.md
+  - systems/M7-14/files/README.md
+- id: M7-15
+  name: 云边协同与边缘容器平台
+  abbr: Edge Cloud
+  category: M7
+  category_name: 工业数据与集成底座
+  layer: L2
+  layer_name: L2 监控与数据采集层
+  priority: P2
+  description: 用容器/K8s统一管理分布在多个工厂的边缘节点与AI推理应用，实现模型与应用的远程下发升级。
+  deploy: 边缘/云
+  weeks: 12-24 周
+  budget: 50-200 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 数字化部 / IT 部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 青云科技
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M7-07
+  downstream:
+  - M7-05
+  - M8-01
+  - M8-12
+  kpis:
+  - 系统可用率
+  - 设备联网率
+  - 模型上线周期
+  standards:
+  - IEC 62443
+  - ISO/IEC 27001
+  data_objects:
+  - 模型版本
+  - 时序数据点
+  - 接口配置
+  - 设备台账
+  links_count: 6
+  archive_dir: systems/M7-15
+  archive_files:
+  - systems/M7-15/README.md
+  - systems/M7-15/docs/README.md
+  - systems/M7-15/data/README.md
+  - systems/M7-15/files/README.md
+- id: M8-01
+  name: 机器视觉与AI质检
+  abbr: AI Vision
+  category: M8
+  category_name: 智能应用与工业AI
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 用工业相机+深度学习检测外观缺陷、尺寸、装配漏装与字符识别，替代人眼目检。
+  deploy: 边缘+本地
+  weeks: 8-20 周
+  budget: 30-200 万（参考）
+  industries:
+  - 电子
+  - 汽车
+  - 新能源
+  - 医药
+  project:
+    owner: 数字化部（AI 小组）
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: Cognex In-Sight
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M7-07
+  - M5-02
+  - M3-01
+  - M7-15
+  downstream:
+  - M5-08
+  - M3-01
+  - M5-03
+  kpis:
+  - 客户PPM
+  - 报废率
+  - 漏检率
+  standards:
+  - ISO 9001
+  - IATF 16949
+  - ISO/IEC 17025
+  data_objects:
+  - 质检图片
+  - 缺陷代码
+  - 检验批
+  - 模型版本
+  links_count: 6
+  archive_dir: systems/M8-01
+  archive_files:
+  - systems/M8-01/README.md
+  - systems/M8-01/docs/README.md
+  - systems/M8-01/data/README.md
+  - systems/M8-01/files/README.md
+- id: M8-02
+  name: 运筹优化排程引擎
+  abbr: OR Scheduling
+  category: M8
+  category_name: 智能应用与工业AI
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 在APS业务规则之上，用混合整数规划/约束规划/启发式算法求解复杂排程（多目标：交期、换型、负载）。
+  deploy: 本地/云
+  weeks: 12-24 周
+  budget: 50-200 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 电子
+  project:
+    owner: 数字化部（AI 小组）
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: CPLEX
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M2-03
+  - M3-01
+  downstream:
+  - M2-03
+  - M3-03
+  kpis:
+  - 订单准时交付率
+  - 换型时间
+  - 产能利用率
+  standards:
+  - ISA-95/IEC 62264
+  - ISO 22400
+  data_objects:
+  - 工单
+  - 工作中心
+  - 工艺路线
+  - 资源
+  links_count: 6
+  archive_dir: systems/M8-02
+  archive_files:
+  - systems/M8-02/README.md
+  - systems/M8-02/docs/README.md
+  - systems/M8-02/data/README.md
+  - systems/M8-02/files/README.md
+- id: M8-03
+  name: 工艺参数推荐与质量预测
+  abbr: Quality Prediction
+  category: M8
+  category_name: 智能应用与工业AI
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 用历史工艺参数与质量结果建模，实时预测质量风险并推荐参数窗口（黄金批次/参数寻优）。
+  deploy: 私有云/边缘
+  weeks: 16-32 周
+  budget: 50-300 万（参考）
+  industries:
+  - 流程
+  - 新能源
+  - 汽车
+  - 电子
+  project:
+    owner: 数字化部（AI 小组）
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: 格创东智
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M7-06
+  - M5-03
+  - M7-07
+  - M8-12
+  downstream:
+  - M3-01
+  - M5-03
+  - M1-16
+  kpis:
+  - 一次交检合格率
+  - 报废率
+  - 能耗单耗
+  standards:
+  - ISA-88/IEC 61512
+  - ISO 9001
+  data_objects:
+  - 工艺配方
+  - 时序数据点
+  - 质量记录
+  - 模型版本
+  links_count: 6
+  archive_dir: systems/M8-03
+  archive_files:
+  - systems/M8-03/README.md
+  - systems/M8-03/docs/README.md
+  - systems/M8-03/data/README.md
+  - systems/M8-03/files/README.md
+- id: M8-04
+  name: 工业大模型与知识助手
+  abbr: Industrial LLM
+  category: M8
+  category_name: 智能应用与工业AI
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 把设备手册、工艺文件、故障案例、质量报告做成企业知识库，用大模型做问答、报告生成与辅助排障。
+  deploy: 私有云/本地
+  weeks: 8-16 周
+  budget: 30-150 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 数字化部（AI 小组）
+    status: 建设中
+    progress: 56
+    phase: 二期（第 2 年）
+    vendor_sim: 阿里通义
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M7-08
+  - M7-11
+  - M1-15
+  - M5-01
+  downstream:
+  - M3-04
+  - M11-08
+  - M10-15
+  kpis:
+  - 问题关闭及时率
+  - 人均产值
+  - 维修响应时间
+  standards:
+  - ISO/IEC 27001
+  - ISO 9001
+  - IEC 62443
+  data_objects:
+  - 图文档
+  - 维修工单
+  - 质量记录
+  - 知识条目
+  links_count: 6
+  archive_dir: systems/M8-04
+  archive_files:
+  - systems/M8-04/README.md
+  - systems/M8-04/docs/README.md
+  - systems/M8-04/data/README.md
+  - systems/M8-04/files/README.md
+- id: M8-05
+  name: 工业数字孪生平台
+  abbr: Digital Twin
+  category: M8
+  category_name: 智能应用与工业AI
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P1
+  description: 把物理产线/设备/工厂映射为可计算的三维+数据模型，用于监控、仿真优化与预案演练。
+  deploy: 私有云/本地
+  weeks: 16-32 周
+  budget: 80-400 万（参考）
+  industries:
+  - 汽车
+  - 装备
+  - 电子
+  - 新能源
+  project:
+    owner: 数字化部（AI 小组）
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: 树根互联
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M7-07
+  - M1-17
+  - M7-13
+  - M3-01
+  downstream:
+  - M3-10
+  - M6-05
+  - M1-11
+  kpis:
+  - OEE
+  - 设备可用率
+  - NPI按期率
+  standards:
+  - IEC 63278 AAS
+  - AutomationML
+  - ISO 10303 STEP
+  data_objects:
+  - CAD模型
+  - 设备台账
+  - 时序数据点
+  - 模型版本
+  links_count: 6
+  archive_dir: systems/M8-05
+  archive_files:
+  - systems/M8-05/README.md
+  - systems/M8-05/docs/README.md
+  - systems/M8-05/data/README.md
+  - systems/M8-05/files/README.md
+- id: M8-06
+  name: AR远程运维与作业辅助
+  abbr: AR
+  category: M8
+  category_name: 智能应用与工业AI
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 一线人员用AR眼镜/平板看数字叠加信息、远程呼叫专家、按步骤引导维修与装配。
+  deploy: 边缘/SaaS
+  weeks: 8-16 周
+  budget: 20-100 万（参考）
+  industries:
+  - 装备
+  - 汽车
+  - 流程
+  project:
+    owner: 数字化部（AI 小组）
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: Scope AR
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M6-02
+  - M6-04
+  - M7-07
+  downstream:
+  - M6-02
+  - M3-04
+  - M11-09
+  kpis:
+  - MTTR
+  - 维修响应时间
+  - 人均产值
+  standards:
+  - ISO 45001
+  - ISO 9001
+  data_objects:
+  - 维修工单
+  - 图文档
+  - 设备台账
+  - 培训记录
+  links_count: 6
+  archive_dir: systems/M8-06
+  archive_files:
+  - systems/M8-06/README.md
+  - systems/M8-06/docs/README.md
+  - systems/M8-06/data/README.md
+  - systems/M8-06/files/README.md
+- id: M8-07
+  name: 流程自动化机器人
+  abbr: RPA
+  category: M8
+  category_name: 智能应用与工业AI
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P1
+  description: 用软件机器人模拟人工操作旧系统/Excel/邮件，做数据搬运、报表生成、对账等重复劳动。
+  deploy: 本地/SaaS
+  weeks: 6-12 周
+  budget: 10-60 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 数字化部（AI 小组）
+    status: 已上线
+    progress: 100
+    phase: 二期（第 2 年）
+    vendor_sim: Blue Prism
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M2-01
+  - M10-01
+  - M11-01
+  downstream:
+  - M2-01
+  - M10-01
+  - M4-01
+  kpis:
+  - 月结周期
+  - 费用报销周期
+  - 人均产值
+  standards:
+  - ISO/IEC 27001
+  data_objects:
+  - 采购订单
+  - 凭证
+  - 报表
+  - 接口消息
+  links_count: 6
+  archive_dir: systems/M8-07
+  archive_files:
+  - systems/M8-07/README.md
+  - systems/M8-07/docs/README.md
+  - systems/M8-07/data/README.md
+  - systems/M8-07/files/README.md
+- id: M8-08
+  name: 低代码开发平台
+  abbr: Low-Code
+  category: M8
+  category_name: 智能应用与工业AI
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 让业务人员和IT用拖拉拽快速搭建车间报工、巡检、审批、看板等长尾应用。
+  deploy: SaaS/私有云
+  weeks: 4-8 周
+  budget: 5-40 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 数字化部（AI 小组）
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 简道云
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M7-10
+  - M7-09
+  downstream:
+  - M2-11
+  - M3-20
+  - M9-11
+  - M10-09
+  kpis:
+  - 项目交付周期
+  - 接口成功率
+  standards:
+  - IEC 62443
+  - ISO/IEC 27001
+  data_objects:
+  - 接口配置
+  - 流程定义
+  - 数据资产目录
+  links_count: 6
+  archive_dir: systems/M8-08
+  archive_files:
+  - systems/M8-08/README.md
+  - systems/M8-08/docs/README.md
+  - systems/M8-08/data/README.md
+  - systems/M8-08/files/README.md
+- id: M8-09
+  name: 智能巡检
+  abbr: Inspection Robot
+  category: M8
+  category_name: 智能应用与工业AI
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 用巡检机器人/无人机/固定摄像头代替人工巡检设备、管廊、罐区、堆场，自动识别跑冒滴漏、仪表读数与异常。
+  deploy: 边缘/本地
+  weeks: 12-24 周
+  budget: 50-300 万（参考）
+  industries:
+  - 流程
+  - 能源
+  - 冶金
+  project:
+    owner: 数字化部（AI 小组）
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 云深处
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M7-07
+  - M6-03
+  - M9-06
+  downstream:
+  - M6-02
+  - M9-11
+  - M9-09
+  kpis:
+  - 隐患整改率
+  - 设备可用率
+  - 人均产值
+  standards:
+  - ISO 45001
+  - IEC 62443
+  data_objects:
+  - 报警记录
+  - 设备台账
+  - 质检图片
+  - 维修工单
+  links_count: 6
+  archive_dir: systems/M8-09
+  archive_files:
+  - systems/M8-09/README.md
+  - systems/M8-09/docs/README.md
+  - systems/M8-09/data/README.md
+  - systems/M8-09/files/README.md
+- id: M8-10
+  name: AI节能优化
+  abbr: AI Energy Saving
+  category: M8
+  category_name: 智能应用与工业AI
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 用设备与能源数据建立能耗模型，对空压机、中央空调、冷冻站、水泵等做优化控制与需量管理。
+  deploy: 边缘/私有云
+  weeks: 12-24 周
+  budget: 30-150 万（参考）
+  industries:
+  - 汽车
+  - 电子
+  - 流程
+  - 新能源
+  project:
+    owner: 数字化部（AI 小组）
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 华为云
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M6-07
+  - M6-08
+  - M7-06
+  downstream:
+  - M6-07
+  - M6-09
+  kpis:
+  - 能耗单耗
+  - 碳排放强度
+  - 能源成本占比
+  standards:
+  - ISO 50001
+  data_objects:
+  - 能源表计读数
+  - 时序数据点
+  - 工艺配方
+  - 设备台账
+  links_count: 6
+  archive_dir: systems/M8-10
+  archive_files:
+  - systems/M8-10/README.md
+  - systems/M8-10/docs/README.md
+  - systems/M8-10/data/README.md
+  - systems/M8-10/files/README.md
+- id: M8-11
+  name: 智能报价与成本估算
+  abbr: Cost Estimation
+  category: M8
+  category_name: 智能应用与工业AI
+  layer: L4
+  layer_name: L4 经营管理层（ERP）
+  priority: P2
+  description: 按客户需求、图纸、工艺路线与历史成本，快速估算成本与报价，支撑销售“接不接单、报多少钱”。
+  deploy: 本地
+  weeks: 12-24 周
+  budget: 20-100 万（参考）
+  industries:
+  - 装备
+  - 机械加工
+  - 模具
+  project:
+    owner: 数字化部（AI 小组）
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: 华天软件
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M1-07
+  - M2-01
+  - M1-03
+  downstream:
+  - M11-03
+  - M11-01
+  kpis:
+  - 报价准确率
+  - 订单准时交付率
+  - 采购降本率
+  standards:
+  - ISO 9001
+  data_objects:
+  - BOM
+  - 工艺路线
+  - 成本中心
+  - 历史报价
+  links_count: 6
+  archive_dir: systems/M8-11
+  archive_files:
+  - systems/M8-11/README.md
+  - systems/M8-11/docs/README.md
+  - systems/M8-11/data/README.md
+  - systems/M8-11/files/README.md
+- id: M8-12
+  name: 工业算法平台与MLOps
+  abbr: MLOps
+  category: M8
+  category_name: 智能应用与工业AI
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 管理工业AI模型的训练、评估、部署、监控与再训练，让模型从“项目交付”变成“持续运营”。
+  deploy: 私有云
+  weeks: 12-24 周
+  budget: 50-200 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: 数字化部（AI 小组）
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: 星环科技
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M7-08
+  - M7-15
+  - M7-12
+  downstream:
+  - M8-01
+  - M8-03
+  - M8-10
+  - M8-02
+  kpis:
+  - 模型上线周期
+  - 模型准确率
+  - 系统可用率
+  standards:
+  - ISO/IEC 27001
+  - IEC 62443
+  data_objects:
+  - 模型版本
+  - 质检图片
+  - 指标定义
+  - 时序数据点
+  links_count: 6
+  archive_dir: systems/M8-12
+  archive_files:
+  - systems/M8-12/README.md
+  - systems/M8-12/docs/README.md
+  - systems/M8-12/data/README.md
+  - systems/M8-12/files/README.md
+- id: M8-13
+  name: VR安全与操作培训
+  abbr: VR Training
+  category: M8
+  category_name: 智能应用与工业AI
+  layer: L3
+  layer_name: L3 制造运营层（MOM）
+  priority: P2
+  description: 用VR沉浸式模拟危险作业、设备操作与应急处置，让新员工在“不冒险”的环境里练熟。
+  deploy: 本地
+  weeks: 12-24 周
+  budget: 30-150 万（参考）
+  industries:
+  - 流程
+  - 能源
+  - 装备
+  project:
+    owner: 数字化部（AI 小组）
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: Strivr
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M3-04
+  - M10-07
+  downstream:
+  - M3-18
+  - M9-11
+  kpis:
+  - 安全培训覆盖率
+  - 一次交检合格率
+  standards:
+  - ISO 45001
+  - ISO 9001
+  data_objects:
+  - 培训记录
+  - 技能资质
+  - 员工
+  links_count: 6
+  archive_dir: systems/M8-13
+  archive_files:
+  - systems/M8-13/README.md
+  - systems/M8-13/docs/README.md
+  - systems/M8-13/data/README.md
+  - systems/M8-13/files/README.md
+- id: M9-01
+  name: 工业网络安全与工控防火墙
+  abbr: OT Security
+  category: M9
+  category_name: 工厂基础设施与OT安全
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P0
+  description: 隔离IT与OT网络、深度解析工控协议、阻断异常指令，保护PLC/DCS/SCADA不被病毒与误操作攻破。
+  deploy: 本地
+  weeks: 8-20 周
+  budget: 30-200 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: EHS 部 / 信息安全部
+    status: 已上线
+    progress: 100
+    phase: 一期（第 1 年）
+    vendor_sim: 六方云
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream: []
+  downstream:
+  - M7-05
+  - M7-01
+  - M7-03
+  - M9-03
+  kpis:
+  - 隐患整改率
+  - 系统可用率
+  standards:
+  - IEC 62443
+  - 等保2.0
+  - NIST SP 800-82
+  - GB/T 33000
+  data_objects:
+  - 访问控制策略
+  - 审计日志
+  - 设备台账
+  - 接口配置
+  links_count: 6
+  archive_dir: systems/M9-01
+  archive_files:
+  - systems/M9-01/README.md
+  - systems/M9-01/docs/README.md
+  - systems/M9-01/data/README.md
+  - systems/M9-01/files/README.md
+- id: M9-02
+  name: 工业网络与TSN
+  abbr: Industrial Network
+  category: M9
+  category_name: 工厂基础设施与OT安全
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P1
+  description: 工厂的“神经系统”：工业以太网、PROFINET/EtherCAT、TSN、交换机环网与无线覆盖的规划与运维。
+  deploy: 本地
+  weeks: 随产线
+  budget: 随产线（参考）
+  industries:
+  - 通用
+  project:
+    owner: EHS 部 / 信息安全部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: 新华三
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M9-01
+  downstream:
+  - M7-01
+  - M7-03
+  - M7-05
+  - M4-04
+  - M9-15
+  kpis:
+  - 系统可用率
+  - 设备联网率
+  standards:
+  - PROFINET
+  - EtherCAT
+  - EtherNet/IP
+  - IEC 62443
+  data_objects:
+  - 设备台账
+  - 接口配置
+  - 网络拓扑
+  - 访问控制策略
+  links_count: 6
+  archive_dir: systems/M9-02
+  archive_files:
+  - systems/M9-02/README.md
+  - systems/M9-02/docs/README.md
+  - systems/M9-02/data/README.md
+  - systems/M9-02/files/README.md
+- id: M9-03
+  name: OT资产测绘与漏洞管理
+  abbr: OT Asset Visibility
+  category: M9
+  category_name: 工厂基础设施与OT安全
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P1
+  description: 自动发现车间里的PLC、HMI、交换机、工控机等资产，识别型号、固件、开放端口与漏洞，形成OT资产台账。
+  deploy: 本地
+  weeks: 4-12 周
+  budget: 20-100 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: EHS 部 / 信息安全部
+    status: 建设中
+    progress: 56
+    phase: 二期（第 2 年）
+    vendor_sim: 绿盟科技
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M9-01
+  - M9-02
+  downstream:
+  - M9-04
+  - M9-01
+  - M6-04
+  kpis:
+  - 隐患整改率
+  - 系统可用率
+  - 设备联网率
+  standards:
+  - IEC 62443
+  - NIST SP 800-82
+  - 等保2.0
+  data_objects:
+  - 设备台账
+  - 审计日志
+  - 访问控制策略
+  - 接口配置
+  links_count: 6
+  archive_dir: systems/M9-03
+  archive_files:
+  - systems/M9-03/README.md
+  - systems/M9-03/docs/README.md
+  - systems/M9-03/data/README.md
+  - systems/M9-03/files/README.md
+- id: M9-04
+  name: 网络安全等保合规与审计
+  abbr: Compliance/Audit
+  category: M9
+  category_name: 工厂基础设施与OT安全
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P1
+  description: 按等级保护2.0与IEC 62443做差距评估、整改、测评与日志审计，满足监管与客户审核要求。
+  deploy: 本地
+  weeks: 12-24 周
+  budget: 30-150 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: EHS 部 / 信息安全部
+    status: 建设中
+    progress: 56
+    phase: 二期（第 2 年）
+    vendor_sim: 绿盟科技
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M9-01
+  - M9-03
+  - M9-05
+  downstream:
+  - M9-01
+  - M7-08
+  kpis:
+  - 隐患整改率
+  standards:
+  - 等保2.0
+  - IEC 62443
+  - ISO/IEC 27001
+  data_objects:
+  - 审计日志
+  - 访问控制策略
+  - 隐患整改单
+  - 安全事件记录
+  links_count: 6
+  archive_dir: systems/M9-04
+  archive_files:
+  - systems/M9-04/README.md
+  - systems/M9-04/docs/README.md
+  - systems/M9-04/data/README.md
+  - systems/M9-04/files/README.md
+- id: M9-05
+  name: 统一身份认证与权限管理
+  abbr: IAM/SSO
+  category: M9
+  category_name: 工厂基础设施与OT安全
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P1
+  description: 员工一个账号登录ERP/MES/PLM等所有系统，按岗位/组织自动授权，离职即回收，操作留痕。
+  deploy: 本地/私有云
+  weeks: 12-24 周
+  budget: 30-150 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: EHS 部 / 信息安全部
+    status: 已上线
+    progress: 100
+    phase: 二期（第 2 年）
+    vendor_sim: 竹云科技
+    milestone: 已验收；下一步：与周边系统接口对账、指标上线复盘
+  upstream:
+  - M10-07
+  downstream:
+  - M3-01
+  - M2-01
+  - M7-10
+  - M9-04
+  - M10-09
+  kpis:
+  - 系统可用率
+  - 隐患整改率
+  standards:
+  - 等保2.0
+  - ISO/IEC 27001
+  - IEC 62443
+  data_objects:
+  - 员工
+  - 访问控制策略
+  - 审计日志
+  - 组织架构
+  links_count: 6
+  archive_dir: systems/M9-05
+  archive_files:
+  - systems/M9-05/README.md
+  - systems/M9-05/docs/README.md
+  - systems/M9-05/data/README.md
+  - systems/M9-05/files/README.md
+- id: M9-06
+  name: 视频监控与智能安防
+  abbr: CCTV
+  category: M9
+  category_name: 工厂基础设施与OT安全
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P1
+  description: 厂区、车间、仓库的AI视频监控：周界入侵、人员越界、未戴安全帽、烟火识别与录像回查。
+  deploy: 本地/私有云
+  weeks: 8-16 周
+  budget: 30-200 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: EHS 部 / 信息安全部
+    status: 建设中
+    progress: 67
+    phase: 二期（第 2 年）
+    vendor_sim: Axis Communications
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream: []
+  downstream:
+  - M8-09
+  - M9-07
+  - M9-08
+  - M9-11
+  kpis:
+  - 隐患整改率
+  - 安全事件数
+  standards:
+  - 等保2.0
+  - ISO 45001
+  - IEC 62443
+  data_objects:
+  - 视频事件
+  - 审计日志
+  - 设备台账
+  - 隐患整改单
+  links_count: 6
+  archive_dir: systems/M9-06
+  archive_files:
+  - systems/M9-06/README.md
+  - systems/M9-06/docs/README.md
+  - systems/M9-06/data/README.md
+  - systems/M9-06/files/README.md
+- id: M9-07
+  name: 门禁与人员定位
+  abbr: Access/RTLS
+  category: M9
+  category_name: 工厂基础设施与OT安全
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P1
+  description: 管理厂区人员出入权限与关键区域（危化品库、高温高压区）人数控制，支持UWB/RFID人员定位与轨迹回放。
+  deploy: 本地/私有云
+  weeks: 8-16 周
+  budget: 30-150 万（参考）
+  industries:
+  - 流程
+  - 装备
+  - 通用
+  project:
+    owner: EHS 部 / 信息安全部
+    status: 建设中
+    progress: 48
+    phase: 二期（第 2 年）
+    vendor_sim: 寻息科技
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M9-06
+  downstream:
+  - M9-11
+  - M10-07
+  - M8-09
+  kpis:
+  - 隐患整改率
+  - 安全事件数
+  standards:
+  - ISO 45001
+  - 等保2.0
+  - IEC 62443
+  data_objects:
+  - 员工
+  - 访问控制策略
+  - 视频事件
+  - 隐患整改单
+  links_count: 6
+  archive_dir: systems/M9-07
+  archive_files:
+  - systems/M9-07/README.md
+  - systems/M9-07/docs/README.md
+  - systems/M9-07/data/README.md
+  - systems/M9-07/files/README.md
+- id: M9-08
+  name: 消防与应急指挥
+  abbr: Fire & Emergency
+  category: M9
+  category_name: 工厂基础设施与OT安全
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P2
+  description: 消防报警、可燃/有毒气体探测、应急广播与指挥调度联动，发生事件时一键启动预案。
+  deploy: 本地
+  weeks: 8-16 周
+  budget: 20-100 万（参考）
+  industries:
+  - 流程
+  - 通用
+  project:
+    owner: EHS 部 / 信息安全部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: 青鸟消防
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M9-06
+  - M9-07
+  downstream:
+  - M9-11
+  - M9-10
+  kpis:
+  - 隐患整改率
+  - 应急响应时间
+  standards:
+  - GB/T 33000
+  - ISO 45001
+  - 等保2.0
+  data_objects:
+  - 报警记录
+  - 隐患整改单
+  - 视频事件
+  - 应急事件
+  links_count: 6
+  archive_dir: systems/M9-08
+  archive_files:
+  - systems/M9-08/README.md
+  - systems/M9-08/docs/README.md
+  - systems/M9-08/data/README.md
+  - systems/M9-08/files/README.md
+- id: M9-09
+  name: 环保在线监测
+  abbr: CEMS/VOCs
+  category: M9
+  category_name: 工厂基础设施与OT安全
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P1
+  description: 废水、废气（CEMS/VOCs）、噪声、固废的在线监测与数据上报，满足排污许可与环保监管要求。
+  deploy: 本地
+  weeks: 8-16 周
+  budget: 20-100 万（参考）
+  industries:
+  - 流程
+  - 食品
+  - 通用
+  project:
+    owner: EHS 部 / 信息安全部
+    status: 建设中
+    progress: 59
+    phase: 二期（第 2 年）
+    vendor_sim: 先河环保
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M7-01
+  - M7-05
+  downstream:
+  - M6-07
+  - M9-11
+  - M6-09
+  - M12-15
+  kpis:
+  - 排放达标率
+  - 隐患整改率
+  - 碳排放强度
+  standards:
+  - ISO 14001
+  - GB/T 33000
+  data_objects:
+  - 排污监测记录
+  - 能源表计读数
+  - 隐患整改单
+  - 审计日志
+  links_count: 6
+  archive_dir: systems/M9-09
+  archive_files:
+  - systems/M9-09/README.md
+  - systems/M9-09/docs/README.md
+  - systems/M9-09/data/README.md
+  - systems/M9-09/files/README.md
+- id: M9-10
+  name: 危化品与重大危险源管理
+  abbr: Hazmat
+  category: M9
+  category_name: 工厂基础设施与OT安全
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P1
+  description: 管理危化品采购、入库、储存、领用、使用、废弃全流程，以及重大危险源的监测预警与包保责任制。
+  deploy: 本地
+  weeks: 12-24 周
+  budget: 30-150 万（参考）
+  industries:
+  - 流程
+  - 新能源
+  project:
+    owner: EHS 部 / 信息安全部
+    status: 建设中
+    progress: 56
+    phase: 二期（第 2 年）
+    vendor_sim: Sphera
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M2-01
+  - M7-01
+  downstream:
+  - M9-11
+  - M9-08
+  kpis:
+  - 隐患整改率
+  - 安全事件数
+  standards:
+  - GB/T 33000
+  - ISO 45001
+  - ISO 14001
+  data_objects:
+  - 物料主数据
+  - 库存
+  - 排污监测记录
+  - 隐患整改单
+  links_count: 6
+  archive_dir: systems/M9-10
+  archive_files:
+  - systems/M9-10/README.md
+  - systems/M9-10/docs/README.md
+  - systems/M9-10/data/README.md
+  - systems/M9-10/files/README.md
+- id: M9-11
+  name: 安全生产双控与作业许可
+  abbr: EHS
+  category: M9
+  category_name: 工厂基础设施与OT安全
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P1
+  description: 风险分级管控 + 隐患排查治理“双控”，加上动火、受限空间、高处、临时用电等特殊作业许可全流程。
+  deploy: SaaS/本地
+  weeks: 8-20 周
+  budget: 20-100 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: EHS 部 / 信息安全部
+    status: 试运行
+    progress: 85
+    phase: 二期（第 2 年）
+    vendor_sim: Cority
+    milestone: 完成 UAT，正在试运行；待办：数据核对、用户培训、正式切换
+  upstream:
+  - M9-06
+  - M9-07
+  - M9-10
+  - M6-10
+  downstream:
+  - M9-12
+  - M10-07
+  - M8-13
+  - M8-08
+  kpis:
+  - 隐患整改率
+  - 安全事件数
+  - 安全培训覆盖率
+  standards:
+  - GB/T 33000
+  - ISO 45001
+  - ISO 14001
+  data_objects:
+  - 风险分级管控清单
+  - 隐患整改单
+  - 作业许可票
+  - 培训记录
+  links_count: 6
+  archive_dir: systems/M9-11
+  archive_files:
+  - systems/M9-11/README.md
+  - systems/M9-11/docs/README.md
+  - systems/M9-11/data/README.md
+  - systems/M9-11/files/README.md
+- id: M9-12
+  name: 职业健康管理
+  abbr: Occupational Health
+  category: M9
+  category_name: 工厂基础设施与OT安全
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P2
+  description: 管理职业危害因素检测、员工职业健康体检、劳保用品发放与职业禁忌人员调岗。
+  deploy: 本地/SaaS
+  weeks: 6-12 周
+  budget: 10-40 万（参考）
+  industries:
+  - 流程
+  - 装备
+  - 通用
+  project:
+    owner: EHS 部 / 信息安全部
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: Cority
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M10-07
+  - M9-11
+  downstream:
+  - M9-11
+  - M10-07
+  kpis:
+  - 安全培训覆盖率
+  - 隐患整改率
+  standards:
+  - ISO 45001
+  - GB/T 33000
+  data_objects:
+  - 员工
+  - 培训记录
+  - 隐患整改单
+  - 职业健康档案
+  links_count: 6
+  archive_dir: systems/M9-12
+  archive_files:
+  - systems/M9-12/README.md
+  - systems/M9-12/docs/README.md
+  - systems/M9-12/data/README.md
+  - systems/M9-12/files/README.md
+- id: M9-13
+  name: 访客与车辆管理
+  abbr: Visitor/Vehicle
+  category: M9
+  category_name: 工厂基础设施与OT安全
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P2
+  description: 访客预约、登记、临时门禁、厂内车辆与物流车辆进出、称重计量与放行管理。
+  deploy: 本地/SaaS
+  weeks: 6-12 周
+  budget: 10-40 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: EHS 部 / 信息安全部
+    status: 规划中
+    progress: 0
+    phase: 三期（第 3 年）
+    vendor_sim: Johnson Controls
+    milestone: 已列入 3 年蓝图；待办：业务痛点量化、ROI 测算、排优先级
+  upstream:
+  - M9-06
+  downstream:
+  - M9-07
+  - M9-11
+  - M4-08
+  kpis:
+  - 隐患整改率
+  standards:
+  - 等保2.0
+  - GB/T 33000
+  data_objects:
+  - 访客记录
+  - 运输单
+  - 收货单
+  - 视频事件
+  links_count: 6
+  archive_dir: systems/M9-13
+  archive_files:
+  - systems/M9-13/README.md
+  - systems/M9-13/docs/README.md
+  - systems/M9-13/data/README.md
+  - systems/M9-13/files/README.md
+- id: M9-14
+  name: 数据中心与容灾
+  abbr: Data Center/DR
+  category: M9
+  category_name: 工厂基础设施与OT安全
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P1
+  description: 工厂机房/私有云/边缘机房的服务器、存储、网络、备份与容灾，保障MES/ERP等核心系统“不停摆”。
+  deploy: 本地
+  weeks: 12-24 周
+  budget: 50-300 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: EHS 部 / 信息安全部
+    status: 建设中
+    progress: 67
+    phase: 二期（第 2 年）
+    vendor_sim: VMware
+    milestone: 需求已确认，开发/配置中；待办：接口联调、主数据清洗、UAT
+  upstream:
+  - M7-08
+  - M7-10
+  - M7-01
+  downstream:
+  - M3-01
+  - M2-01
+  - M7-10
+  - M7-08
+  - M9-04
+  kpis:
+  - 系统可用率
+  standards:
+  - ISO 22301
+  - 等保2.0
+  - ISO/IEC 27001
+  data_objects:
+  - 资产卡片
+  - 审计日志
+  - 接口配置
+  - 设备台账
+  links_count: 6
+  archive_dir: systems/M9-14
+  archive_files:
+  - systems/M9-14/README.md
+  - systems/M9-14/docs/README.md
+  - systems/M9-14/data/README.md
+  - systems/M9-14/files/README.md
+- id: M9-15
+  name: 5G专网与工业无线
+  abbr: 5G/Wireless
+  category: M9
+  category_name: 工厂基础设施与OT安全
+  layer: X-安全
+  layer_name: 横向 · 基础设施与安全
+  priority: P2
+  description: 用5G专网/Wi-Fi 6覆盖车间、仓库、港口等，承载AGV、移动终端、机器视觉与设备联网。
+  deploy: 本地
+  weeks: 8-16 周
+  budget: 50-300 万（参考）
+  industries:
+  - 通用
+  project:
+    owner: EHS 部 / 信息安全部
+    status: 立项中
+    progress: 10
+    phase: 三期（第 3 年）
+    vendor_sim: Ericsson
+    milestone: 已完成立项与预算评审；待办：选型 POC、实施商招标
+  upstream:
+  - M9-02
+  downstream:
+  - M4-04
+  - M6-04
+  - M7-05
+  - M8-09
+  kpis:
+  - 系统可用率
+  - 设备联网率
+  - 网络中断次数
+  standards:
+  - IEC 62443
+  data_objects:
+  - 设备台账
+  - 接口配置
+  - 时序数据点
+  - 网络拓扑
+  links_count: 6
+  archive_dir: systems/M9-15
+  archive_files:
+  - systems/M9-15/README.md
+  - systems/M9-15/docs/README.md
+  - systems/M9-15/data/README.md
+  - systems/M9-15/files/README.md

@@ -1,0 +1,27 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-54
+name: 班次
+en: Shift
+kind: 配置 / 主数据
+owner_system: M3-05
+owner_name: 报工与工时管理
+definition: 生产组织的作息单元（早/中/晚班）及其起止时间、休息时间、归属日历，是产量、OEE、工时、能耗所有按班统计指标的共同维度。
+fields:
+- 班次代码
+- 班次名称
+- 开始时间
+- 结束时间
+- 跨天标识
+- 休息时段
+- 适用产线
+- 归属工作日历
+- 是否有效
+pitfall: 不同系统班次边界不同（8:00 vs 7:30），产量和工时永远对不平；跨天夜班归属日期不一致，日报月报差一天；休息时间没扣，OEE 计划时间虚高。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

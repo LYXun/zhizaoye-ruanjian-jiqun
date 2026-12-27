@@ -1,0 +1,33 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-25
+name: 接口配置
+en: Interface Registry
+kind: 数据 / 配置
+owner_system: M7-10
+owner_name: ESB与API集成平台
+definition: 接口的技术与业务配置：接口编号、源/目标系统、协议、地址、触发方式、频率、字段映射、负责人。
+fields:
+- 接口编码
+- 名称
+- 源系统
+- 目标系统
+- 协议(REST
+- SOAP
+- 文件
+- 中间表
+- MQ)
+- 触发方式(实时
+- 定时)
+- 频率
+- 字段映射
+- 负责人
+- 启用状态
+pitfall: 接口靠"某个离职同事写的定时任务"在跑，没人知道它什么时候会挂；接口清单和实际不一样，出问题找不到人。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

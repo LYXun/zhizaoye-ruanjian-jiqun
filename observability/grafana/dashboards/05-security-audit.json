@@ -1,0 +1,64 @@
+{
+  "uid": "mfg-05",
+  "title": "制造业软件集群 · 安全与审计",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "timezone": "browser",
+  "tags": [
+    "mfg-cluster",
+    "skeleton"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "越权拒绝速率",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "rate(mfg_authz_denied_total[5m])",
+          "legendFormat": "越权拒绝速率"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "审计写入速率",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "rate(mfg_audit_event_total[5m])",
+          "legendFormat": "审计写入速率"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "主数据越权写入拒绝",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(mfg_master_owner_denied_total[5m])",
+          "legendFormat": "主数据越权写入拒绝"
+        }
+      ]
+    }
+  ]
+}

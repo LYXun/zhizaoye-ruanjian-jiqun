@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>系统全景 · 制造业软件集群</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="apple.css">
+</head>
+<body>
+<script>try{if(localStorage.getItem('mfg_atlas_theme')!=='industrial')document.body.classList.add('apple')}catch(e){document.body.classList.add('apple')}</script>
+<div id="topbar"></div>
+<div class="wrap">
+  <section class="hero">
+    <h1>制造业软件 <em>180 系统全景图</em></h1>
+    <p>以「汽车零部件 Tier-1 离散制造集团」为参照场景，覆盖研发设计、计划运营、制造执行、供应链物流、质量追溯、设备能源、数据集成、安全合规等 12 大类。点任意卡片看它的业务痛点、上下游、指标、标准、厂商与公开资源。</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <!-- 子系统建设总纲模块 -->
+  <section class="pm-block" id="pmBlock" aria-label="子系统建设总纲"></section>
+
+  <div class="toolbar" id="toolbar">
+    <input type="search" id="q" placeholder="搜索系统名 / 缩写 / 功能 / 指标 / 厂商…" style="flex:1;min-width:200px">
+    <select id="fCat"><option value="">全部大类</option></select>
+    <select id="fLayer"><option value="">全部层级</option></select>
+    <select id="fPrio"><option value="">全部优先级</option><option>P0</option><option>P1</option><option>P2</option></select>
+    <select id="fStatus"><option value="">全部状态</option></select>
+    <select id="sortBy">
+      <option value="id">按编号</option>
+      <option value="prio">按优先级</option>
+      <option value="progress">按建设进度</option>
+      <option value="name">按名称</option>
+    </select>
+    <label class="small muted" style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="onlyDone">只看已学</label>
+    <button class="btn sm" id="reset">重置</button>
+    <button class="btn sm" id="cmpOpen" title="选择 2~3 个系统并列比较差异">选型对比 <span id="cmpCount" class="dim">(0/3)</span></button>
+    <span id="count" class="small dim"></span>
+  </div>
+
+  <div class="chips" id="catChips" style="margin-bottom:12px"></div>
+  <div class="cards" id="cards"></div>
+  <div id="empty" class="empty" style="display:none">没有匹配的系统，换个关键词或清空筛选条件。</div>
+</div>
+
+<!-- 选型对比托盘 -->
+<div class="cmp-tray" id="cmpTray">
+  <span class="lbl">已选对比</span>
+  <div class="sel" id="cmpSel"></div>
+  <button class="btn sm primary" id="cmpStart" disabled>开始对比（至少选 2 个）</button>
+  <button class="btn sm" id="cmpClear">清空</button>
+</div>
+
+<!-- 选型对比器 -->
+<div class="cmp-modal" id="cmpModal" aria-hidden="true">
+  <div class="cmp-panel">
+    <header>
+      <h3>选型对比器 · 2~3 个系统并列看差异</h3>
+      <label class="small muted" style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="cmpOnlyDiff">只看有差异的维度</label>
+      <span class="spacer"></span>
+      <span class="small dim" id="cmpTip">点卡片右上角「＋对比」可继续加入，最多 3 个</span>
+      <button class="close" id="cmpClose" title="关闭">×</button>
+    </header>
+    <div class="body">
+      <div class="cmp-add">
+        <select id="cmpAddSel"></select>
+        <button class="btn sm" id="cmpAddBtn">＋ 加入对比</button>
+        <span class="small dim">也可直接访问 <code>index.html#cmp=M3-01,M3-02</code></span>
+      </div>
+      <div id="cmpBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <header>
+    <div>
+      <div class="small mono dim" id="dSid"></div>
+      <h3 id="dName"></h3>
+      <div class="chips" id="dTags" style="margin-top:6px"></div>
+    </div>
+    <button class="close" id="dClose" title="关闭">×</button>
+  </header>
+  <div class="tabs" id="dTabs"></div>
+  <div class="body" id="dBody"></div>
+</aside>
+
+<footer class="foot wrap" style="padding-left:0;padding-right:0">
+  <span>制造业软件集群 · 系统全景（离线版，数据来自 data/systems.yaml）</span>
+  <span>状态/进度/归口部门为学习模拟数据，不涉及任何真实企业</span>
+</footer>
+
+<script src="systems-data.js"></script>
+<script src="wiki-data.js"></script>
+<script src="knowledge-data.js"></script>
+<script src="pm-data.js"></script>
+<script src="common.js"></script>
+<script src="js/pm-block.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

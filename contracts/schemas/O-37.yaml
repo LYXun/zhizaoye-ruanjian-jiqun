@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-37
+name: 能源表计读数
+en: Meter Reading
+kind: 数据 / 时序
+owner_system: M6-08
+owner_name: 能源计量与分项采集
+definition: 水、电、气、蒸汽等表计按小时/班次/日采集的读数及换算后的能耗值。
+fields:
+- 表计编号
+- 能源类型
+- 安装位置(馈线
+- 产线
+- 设备)
+- 读数时间
+- 累计读数
+- 用量
+- 倍率
+- 单价
+- 成本
+pitfall: 只有总表没有分项计量，车间能耗按面积平摊，谁节能谁吃亏；抄表靠人工，时间点不固定导致峰谷电价算不准。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

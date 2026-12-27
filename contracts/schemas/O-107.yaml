@@ -1,0 +1,27 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-107
+name: 报表
+en: Report / Dashboard
+kind: 数据 / 分析
+owner_system: M7-11
+owner_name: 指标平台与经营分析
+definition: 基于业务数据生成的固定或自助分析报表：指标口径、数据来源、刷新频率、维度筛选、受众与发布渠道。
+fields:
+- 报表ID
+- 名称与分类
+- 业务负责人
+- 指标与口径
+- 数据来源与刷新频率
+- 维度与筛选
+- 权限与受众
+- 发布渠道
+- 最后访问时间
+pitfall: 同一指标多张报表数字打架；报表堆成山没人看，领导还在群里要 Excel；口径变更无版本管理，旧报表仍在用。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

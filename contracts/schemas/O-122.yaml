@@ -1,0 +1,27 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-122
+name: 用印记录
+en: Seal Usage Record
+kind: 事务 / 行政
+owner_system: M10-09
+owner_name: 协同办公与流程审批
+definition: 公章、合同章、财务专用章等印章每次使用的申请、审批与登记记录：用印文件、事由、份数、经办人、归还时间。
+fields:
+- 记录ID
+- 印章类型
+- 用印文件与份数
+- 用印事由
+- 申请人与部门
+- 审批人
+- 用印时间
+- 是否外带与归还
+- 关联合同或证照
+pitfall: 用印登记本手写，谁盖了什么不知道；合同章外带未归还；用印与合同审批不关联，有一份合同两个版本都盖了章。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

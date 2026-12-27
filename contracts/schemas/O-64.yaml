@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-64
+name: 资源
+en: Resource (Capacity)
+kind: 主数据 / 计划
+owner_system: M2-06
+owner_name: 产能规划与负荷平衡
+definition: 产能与资源能力模型中的可计划资源：产线、设备、模具、人力、班次工时等，用于 CRP 粗能力校验与排程约束。
+fields:
+- 资源ID
+- 名称
+- 类型(设备
+- 产线
+- 人力
+- 模具)
+- 所属工作中心
+- 可用产能与日历
+- 效率系数
+- 是否瓶颈资源
+- 替代资源
+pitfall: 产能按理论值填，不扣点检、换型、维护；工作日历与 HR/设备系统不同步；共享模具没纳入约束，计划排得漂亮但第二天没模具用。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,31 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-44
+name: 合同
+en: Contract
+kind: 事务
+owner_system: M10-10
+owner_name: 合同管理
+definition: 与客户/供应商签署的法律性协议：标的、价格、期限、付款、质保、违约责任、变更条款。
+fields:
+- 合同编号
+- 对方单位
+- 类型(销售
+- 采购
+- 服务)
+- 金额
+- 有效期
+- 付款条款
+- 交付条款
+- 质保条款
+- 关联订单
+- 状态
+- 用印记录
+pitfall: 合同金额和订单金额对不上；合同里"按季调价"条款没人跟踪，采购/销售用的还是老价格。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

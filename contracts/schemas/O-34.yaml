@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-34
+name: 缺陷代码
+en: Defect Code
+kind: 配置 / 主数据
+owner_system: M5-01
+owner_name: 质量管理系统
+definition: 对不良现象的标准分类编码（如"划伤-外观-表面"、"虚焊-焊接-电气"），用于报工、巡检、客诉时统一口径，是质量分析和 AI 视觉分类的标签体系基础。
+fields:
+- 缺陷代码
+- 缺陷名称
+- 缺陷大类
+- 中类
+- 小类
+- 严重度
+- 责任工序
+- 责任部门
+- 是否可返修
+- 关联 FMEA 失效模式
+- 启用状态
+pitfall: 各车间自己叫"毛刺/披锋/翻边"，汇总时口径对不上；缺陷代码几百个但没人维护映射到 FMEA；报工时随手选"其他"，数据分析全是"其他"。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

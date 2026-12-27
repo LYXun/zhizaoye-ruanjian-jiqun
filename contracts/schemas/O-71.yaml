@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-71
+name: 保修索赔单
+en: Warranty Claim
+kind: 事务
+owner_system: M11-07
+owner_name: 保修索赔管理
+definition: 客户或经销商就故障件提出的保修赔付申请：故障件、序列号、故障代码、索赔工时与金额、是否批准。
+fields:
+- 索赔单号
+- 客户
+- 经销商
+- 产品序列号
+- 故障件
+- 故障日期
+- 故障代码
+- 索赔金额
+- 审核结果
+- 旧件回运
+- 关联批次
+pitfall: 保修索赔不分析失效模式（FRACAS），只付钱了事，不知道损失来自哪道工序、哪批外购件。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

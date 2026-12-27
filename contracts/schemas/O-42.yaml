@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-42
+name: 收货单
+en: Goods Receipt
+kind: 事务
+owner_system: M4-01
+owner_name: 仓储管理系统
+definition: 物料到货后点数、核对、报检并入库的凭证，是应付账款确认与来料检验的触发点。
+fields:
+- 收货单号
+- 采购单号
+- 供应商
+- 物料
+- 到货数量
+- 实收数量
+- 批次
+- 到货日期
+- 检验状态
+- 库位
+- 收货人
+pitfall: 实物没到先"做单据"入账（月底冲量），库存准确率一有审计就崩；收货数量与检验放行数量没分开管理。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

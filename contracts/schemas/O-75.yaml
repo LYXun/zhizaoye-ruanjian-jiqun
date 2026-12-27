@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-75
+name: 上料记录
+en: Feeder / Loading Record
+kind: 事务 / 追溯
+owner_system: M3-14
+owner_name: 上料防错与料站管理
+definition: SMT/自动化产线每盘料上料时扫描校验的记录：料号、批次、Feeder 料站位号、上料时间、操作员、扫码校验结果。
+fields:
+- 记录ID
+- 产线或设备
+- 料站位号
+- 料号
+- 批次
+- Feeder编号
+- 上料时间
+- 操作员
+- 校验结果
+- 下料时间
+- 剩余数量
+pitfall: 错料靠人眼看，换料没扫码；同一料号多批次混放，追溯不到具体批次；上料记录不与产品序列号关联，客诉时无法界定影响范围。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

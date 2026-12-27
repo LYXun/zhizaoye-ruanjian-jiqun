@@ -1,0 +1,28 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-99
+name: 抽样方案
+en: Sampling Plan
+kind: 配置 / 质量
+owner_system: M5-02
+owner_name: 检验执行与检验计划
+definition: 规定检验抽样数量与接收判定的规则（如 GB/T 2828.1 AQL 抽样）：批量范围、样本量字码、抽样数量、Ac/Re、AQL 值。
+fields:
+- 方案编号
+- 适用检验类型与物料
+- 依据标准
+- 批量范围
+- 样本量
+- AQL 或判定准则
+- 检验水平
+- 接收数 Ac
+- 拒收数 Re
+- 版本
+pitfall: 抽样方案凭经验"抽 5 件"，无统计依据；不同检验员抽的样本量不一样，批合格判定不可复现；方案不随物料风险等级调整。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

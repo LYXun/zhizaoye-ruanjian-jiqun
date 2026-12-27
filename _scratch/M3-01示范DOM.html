@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M3-01 制造执行系统 · 示范版本 · 制造业软件集群</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <span class="mark"></span>
+    <span class="brand">制造执行系统 MES</span>
+    <span class="sub-brand">示范版本 3.1.0 · 端口 22079 · 契约 IF-0001</span>
+    <span class="spacer"></span>
+    <div class="top-actions">
+      <button class="btn primary sm" id="btnScenario">演示剧本</button>
+      <button class="btn sm" id="btnReset">复位数据</button>
+      <a class="btn sm" href="/docs" target="_blank">OpenAPI</a>
+      <a class="btn sm" href="http://127.0.0.1:20010/app/template.html" target="_blank">验收中心</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">DEMO SUBSYSTEM · M3-01 · 22079</div>
+    <h1>把一张工单，从计划走到<em>可追溯的成品</em></h1>
+    <p>这是全集群首个实建示范子系统：真实 API、SQLite 持久化、工序级报工、质检联动异常与跨工单批次谱系。所有写操作强制鉴权、契约头、幂等键与审计留痕。</p>
+    <div class="chips">
+      <span class="chip"><i class="dot"></i><b>运行态就绪</b> SQLite 演示库</span>
+      <span class="chip">默认 <b>DENY</b> · DEV 占位令牌仅本机</span>
+      <span class="chip">门禁 <b>G0→G8</b> · 11 阶段项目文件夹</span>
+      <span class="chip">合成演示数据 · 不涉及真实企业</span>
+    </div>
+  </section>
+
+  <div class="kpis" id="kpis"></div>
+  <div class="seg" id="seg"><button type="button" data-view="overview" class="on">总览看板</button><button type="button" data-view="orders" class="">工单与工序</button><button type="button" data-view="report" class="">报工与质检</button><button type="button" data-view="trace" class="">批次追溯</button><button type="button" data-view="audit" class="">异常与审计</button></div>
+  <div id="view"><div class="card"><div class="card-head"><h2>工单状态分布</h2><span class="muted">种子 3.1.0-demo-3 · </span></div>
+        <div class="stack"><span style="width:12.5%;background:#e5e5ea" title="CANCELLED: 1"></span><span style="width:12.5%;background:#c7c7cc" title="CLOSED: 1"></span><span style="width:12.5%;background:#34c759" title="COMPLETED: 1"></span><span style="width:12.5%;background:#d1d1d6" title="CREATED: 1"></span><span style="width:37.5%;background:#0071e3" title="IN_PROGRESS: 3"></span><span style="width:12.5%;background:#5ac8fa" title="RELEASED: 1"></span></div>
+        <div class="chips" style="margin-top:8px"><span class="chip"><span class="pill gray">CANCELLED</span> <b>1</b> 张</span><span class="chip"><span class="pill gray">CLOSED</span> <b>1</b> 张</span><span class="chip"><span class="pill green">COMPLETED</span> <b>1</b> 张</span><span class="chip"><span class="pill gray">CREATED</span> <b>1</b> 张</span><span class="chip"><span class="pill blue">IN_PROGRESS</span> <b>3</b> 张</span><span class="chip"><span class="pill blue">RELEASED</span> <b>1</b> 张</span></div>
+        <p class="desc" style="margin:14px 0 0">演示口径（可用率×性能×质量），按合成种子折算，非真实设备采集</p></div>
+       <div class="grid g2">
+         <div class="card"><h3>产线产出进度</h3><div class="bar-row"><span class="name">LINE-A</span>
+              <div class="bar-track"><div class="bar-fill " style="width:81.1%"></div></div>
+              <span class="val">300/370</span></div><div class="bar-row"><span class="name">LINE-B</span>
+              <div class="bar-track"><div class="bar-fill " style="width:51.1%"></div></div>
+              <span class="val">92/180</span></div><div class="bar-row"><span class="name">LINE-C</span>
+              <div class="bar-track"><div class="bar-fill " style="width:52.6%"></div></div>
+              <span class="val">200/380</span></div><p class="muted" style="margin-top:12px">每张产线含 3 / 3 / 2 张工单</p></div>
+         <div class="card"><div class="card-head"><h3>待处理异常</h3><button class="link-btn" data-act="go-audit">查看全部 →</button></div>
+           <div class="step" style="margin-bottom:8px"><div class="n" style="background:var(--red-soft);color:var(--red)">!</div>
+             <div><b>EX-2612-001 · QUALITY <span class="pill red">HIGH</span></b>
+             <span>工单 WO-2612-004：批次 FG-2612-C041 尺寸超差（DIM-OUT），待隔离与复检</span></div></div></div>
+       </div>
+       <div class="card"><div class="card-head"><h3>最近审计（append-only）</h3><button class="link-btn" data-act="go-audit">审计台账 →</button></div>
+         <div class="table-wrap"><table><thead><tr><th>动作</th><th>目标</th><th>操作者</th><th>契约</th><th>trace_id</th><th>时间</th></tr></thead><tbody>
+           <tr><td><b>SEED_DEMO</b></td><td><code>示范工厂 DEMO-01</code></td>
+             <td>system:seed</td><td><code>IF-0001</code></td>
+             <td><code>0000000000</code></td><td class="muted">10:56:33</td></tr>
+         </tbody></table></div></div></div>
+  <footer class="foot">
+    <span>制造业软件集群 · M3-01 示范版本（22079）· 验收同意后以本版本为基线复制其余 179 个子系统</span>
+    <span>演示指标按合成种子折算，非真实设备采集</span>
+  </footer>
+</main>
+
+<div class="gov-bar">
+  <div class="wrap" id="govBar"><span><b>契约治理观察</b></span><span>GET <code>/v1/audit?limit=8</code></span><span>HTTP <b>200</b> · <b>OK</b></span><span>trace <code>ea435626c1e4</code></span><span>contract <code>—</code></span></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="modalRoot"></div>
+
+<script src="/web/app.js"></script>
+
+
+</body></html>

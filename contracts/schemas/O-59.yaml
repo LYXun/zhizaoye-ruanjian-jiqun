@@ -1,0 +1,32 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-59
+name: 工装
+en: Tooling & Fixture
+kind: 主数据 / 资产
+owner_system: M3-13
+owner_name: 工装夹具与治具管理
+definition: 生产过程中除机床外所有工装夹具、检具、模具、刀盘的统称，决定"能不能定位、能不能装对"，是换型时间与防错能力的关键。
+fields:
+- 工装编码
+- 名称
+- 类型(夹具
+- 检具
+- 模具
+- 治具)
+- 适用零件与工序
+- 设计寿命与累计使用次数
+- 状态(在用
+- 待用
+- 维修
+- 报废)
+- 存放库位
+- 校准周期(检具)
+pitfall: 工装没有独立台账，挂在设备名下；换型时找夹具靠老师傅记忆；检具未按期校准导致误判；工装寿命无计数器，磨损后批量超差才发现。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

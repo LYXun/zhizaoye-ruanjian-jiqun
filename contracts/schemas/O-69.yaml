@@ -1,0 +1,28 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-69
+name: 派工单
+en: Dispatch List
+kind: 事务
+owner_system: M3-03
+owner_name: 车间排产与派工调度
+definition: 把工单/工序分配到具体班次、设备、人员执行的任务清单，常由车间排产自动生成并下发到工位终端。
+fields:
+- 派工单号
+- 班次
+- 工作中心
+- 设备
+- 操作工
+- 工单工序
+- 计划开始结束
+- 顺序号
+- 实际开始结束
+- 状态
+pitfall: 排产结果（派工单）与现场实际执行"两张皮"：急单靠吼、插单不走系统，派工单变成摆设。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

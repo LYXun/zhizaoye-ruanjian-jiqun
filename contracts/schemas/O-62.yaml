@@ -1,0 +1,32 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-62
+name: 不合格品单
+en: NCR / Nonconformance
+kind: 事务
+owner_system: M5-08
+owner_name: 不合格品与MRB管理
+definition: 发现不合格品后的隔离、评审与处置记录：谁发现、哪批、什么问题、评审结论（返工/返修/让步接收/报废/退供应商）。
+fields:
+- 不合格单号
+- 物料
+- 批次
+- 数量
+- 来源工序
+- 供应商
+- 缺陷代码
+- 缺陷描述
+- 发现人
+- 评审人
+- 处置意见
+- 责任方
+- 状态
+- 处置成本
+pitfall: 现场的不良品放在一边没有开单，被车间私下返工了；让步接收没有客户/工程审批记录。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

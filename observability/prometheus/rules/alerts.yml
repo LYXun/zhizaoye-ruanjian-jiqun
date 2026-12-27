@@ -1,0 +1,36 @@
+# 告警规则（每条关联 Runbook），阈值需在压测后按 SLO 复核
+groups:
+  - name: mfg-cluster-slo
+    rules:
+      - alert: GatewayAvailabilityLow
+        expr: up{job="api-gateway"} == 0
+        for: 2m
+        labels: { severity: critical, runbook: "skeleton/templates/runbooks/incident.md" }
+        annotations:
+          summary: "统一网关不可达"
+          description: "连续 2 分钟抓取失败；按 incident.md 执行分级响应与回退判定。"
+      - alert: GatewayLatencyHigh
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{job="api-gateway"}[5m])) by (le, route)) > 0.5
+        for: 5m
+        labels: { severity: warning, runbook: "skeleton/17-部署与运维Runbook.md" }
+        annotations:
+          summary: "网关 P95 延迟超过 0.5s"
+      - alert: OutboxBacklogGrowing
+        expr: mfg_outbox_pending_count > 1000
+        for: 10m
+        labels: { severity: warning, runbook: "skeleton/13-集成与事件契约规范.md" }
+        annotations:
+          summary: "Outbox 待发布积压超过 1000"
+          description: "检查集成底座消费者、RabbitMQ 与死信队列。"
+      - alert: ReconciliationDiff
+        expr: mfg_reconciliation_diff_count > 0
+        for: 5m
+        labels: { severity: warning, runbook: "skeleton/13-集成与事件契约规范.md" }
+        annotations:
+          summary: "日终对账出现差异"
+      - alert: AuthzDeniedSpike
+        expr: sum(rate(mfg_authz_denied_total[5m])) > 10
+        for: 5m
+        labels: { severity: critical, runbook: "skeleton/19-安全合规与威胁建模.md" }
+        annotations:
+          summary: "越权拒绝突增，疑似未授权探测或权限配置错误"

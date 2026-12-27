@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-24
+name: 指标定义
+en: Metric Definition
+kind: 数据 / 元数据
+owner_system: M7-11
+owner_name: 指标平台与经营分析
+definition: 一个业务指标的统一口径说明：计算公式、分子分母、数据来源、统计维度、负责人、更新频率。
+fields:
+- 指标编码
+- 名称
+- 定义
+- 计算公式
+- 单位
+- 统计维度
+- 数据来源表
+- 责任人
+- 更新频率
+- 目标值
+- 版本
+pitfall: 同一个"OEE"在财务、生产、车间三张报表里三个数，因为口径不同（是否含计划停机）且没人写清楚。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,28 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-94
+name: 银行账户
+en: Bank Account
+kind: 主数据 / 财务
+owner_system: M10-04
+owner_name: 资金管理与司库
+definition: 企业用于收付款的银行账户档案：开户行、账号、币种、账户性质（基本户/一般户/专户）、是否资金池归集、用途与权限。
+fields:
+- 账户编号
+- 开户行与支行
+- 账号
+- 币种
+- 账户性质
+- 是否基本户
+- 申万业务范围
+- 资金池层级
+- 网银U盾保管人
+- 启用与销户日期
+pitfall: 账户清单没统一台账，网银分散在不同人手里；收款账户与客户档案不匹配，回款认领靠人工；销户后仍有自动扣款。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

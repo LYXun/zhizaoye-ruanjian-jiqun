@@ -1,0 +1,35 @@
+# GitHub Actions 映射模板（门禁唯一定义见 templates/ci/checks.yaml）
+# 用法：复制为 .github/workflows/ci.yml，按实际 Runner 与私有镜像仓库替换占位。
+name: MFG Cluster Quality Gates
+on:
+  push:
+    branches: [main, "release/**"]
+  pull_request:
+jobs:
+  gates:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: G0/G1 资料与数据一致性
+        run: |
+          python scripts/build_skeleton_pack.py
+          python scripts/audit_ledger.py
+      - name: G2 契约一致性
+        run: python -c "import yaml;[yaml.safe_load(open(p,encoding='utf-8')) for p in ['skeleton/contracts/openapi.yaml','skeleton/contracts/events.yaml','skeleton/config/base.yaml']]"
+      - name: G3 静态与语法
+        run: |
+          python -m compileall -q scripts
+          node --check app/common.js
+          for f in app/js/*.js; do node --check "$$f"; done
+      - name: G4 敏感信息与依赖漏洞
+        run: |
+          python scripts/audit_ledger.py
+          pip install pip-audit && pip-audit --strict
+      - name: G5 Must 用例与契约测试
+        run: |
+          pip install -e '.[dev]'
+          pytest -q -m "must or contract"
+      - name: G6 发布产物与巡检报告
+        run: test "$(head -3 _scratch/台账巡检报告.md | grep -c '通过')" -ge 1

@@ -1,0 +1,31 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-45
+name: 载具
+en: Container / Pallet
+kind: 事务/资产
+owner_system: M4-07
+owner_name: 托盘与循环载具管理
+definition: 周转箱、托盘、料架、台车等可循环使用的搬运载具，需要跟踪位置、状态、归属与循环次数。
+fields:
+- 载具编码
+- 类型
+- 规格
+- 归属(自有
+- 客户
+- 供应商)
+- 当前位置
+- 状态(空
+- 满
+- 在途
+- 维修)
+- 循环次数
+- 最后一次流转时间
+pitfall: 载具出去就"回不来"，对不上数；供应商/客户处的寄售载具没有对账，损失算不清。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

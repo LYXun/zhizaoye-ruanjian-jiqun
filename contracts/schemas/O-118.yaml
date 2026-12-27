@@ -1,0 +1,27 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-118
+name: 预算调整单
+en: Budget Adjustment
+kind: 事务 / 财务
+owner_system: M10-03
+owner_name: 全面预算管理
+definition: 在年度预算执行中因业务变化申请增加/减少/调剂的审批单，含原因、金额、资金来源、审批链与预算余额变化。
+fields:
+- 调整单号
+- 预算年度与科目
+- 调整金额与方向
+- 调整原因
+- 资金来源或调剂去向
+- 申请人与部门
+- 审批链
+- 调整前后预算
+- 生效期间
+pitfall: 预算调整走线下邮件，系统预算数不更新，超支才发现；调整多为年底补救而非事前审批；没有与合同/费用配置关联，预算形同虚设。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-09
+name: BOM
+en: Bill of Materials
+kind: 主数据 / 结构
+owner_system: M1-01
+owner_name: 产品生命周期管理
+definition: 产品的多层级结构清单：父项（产品/半成品）下挂子项（零件/材料）及用量、损耗率、层级、生效/失效日期。ERP 的 BOM 偏成本与计划，MES
+  的 BOM 偏实际投料。
+fields:
+- 父项编码
+- 子项编码
+- 用量(基本单位)
+- 损耗率
+- 层级
+- 工序号
+- 生效日期
+- 失效日期
+- 替代料组
+- 版本
+- 配置特征
+pitfall: EBOM 与 MBOM 不分，导致"图纸上的料"和"车间领的料"两套账；有替代料但没维护替代关系，MRP 一直报缺料；BOM 变更多版本并行，领料按旧版。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

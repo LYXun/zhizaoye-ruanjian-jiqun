@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-79
+name: 网络拓扑
+en: Network Topology
+kind: 配置 / 基础设施
+owner_system: M9-02
+owner_name: 工业网络与TSN
+definition: 工厂 IT 与 OT 网络的结构图与配置：区域划分、交换机/防火墙/网关位置、VLAN、IP 段、链路冗余、与 DMZ 隔离关系。
+fields:
+- 区域(IT
+- OT
+- DMZ)
+- 设备节点
+- 连接关系
+- VLAN与IP网段
+- 防火墙策略
+- 所属安全等级(等保
+- IEC 62443 SL)
+- 变更记录
+- 责任人
+pitfall: 拓扑图画在 PPT 里，改线不改图；OT 与 IT 直接连通无隔离，勒索软件一打一片；IP 地址分配无台账，设备冲突靠拔网线找。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

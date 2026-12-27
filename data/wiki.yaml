@@ -1,0 +1,9630 @@
+meta:
+  version: '1.0'
+  updated_at: '2026-12-26'
+  counts:
+    layers: 7
+    categories: 12
+    glossary: 164
+    kpis: 79
+    objects: 125
+    standards: 67
+    industries: 8
+    patterns: 14
+    vendors: 50
+    roadmap_days: 30
+    roles: 8
+  note: 百科知识源由 scripts/wiki_mfg 人工编写，并与 180 个系统清单交叉校验（KPI/标准/数据对象与系统互链）；引用的指标公式为行业常见口径，企业落地时请以自身《指标定义》为准。
+  data_mode: learning_simulation
+layers:
+- code: L0/L1
+  name: 设备与现场控制层
+  en: Field & Control
+  short: 设备 / PLC / DCS
+  desc: 车间最底层：PLC、DCS、HMI、仪表、机器人、立体库设备。它直接驱动电磁阀、电机和机械手，决定"下一秒机器做什么动作"。
+  question: 设备能不能按工艺要求稳定地动起来？
+  data: 毫秒～秒级的实时信号、设定值、报警位；数据不落库、不留痕是常态
+  tip: 这一层通常由设备厂商和自动化集成商交付，信息化团队别抢着管，但必须要求它"开放接口"（OPC UA / Modbus / 数据库表）——这是后面所有系统的地基。
+  count: 4
+  systems:
+  - M4-03
+  - M7-02
+  - M7-03
+  - M7-04
+- code: L2
+  name: 监控与边缘层
+  en: Supervisory & Edge
+  short: SCADA / 采集 / 边缘
+  desc: 把设备的电信号翻译成人能看懂的数据：SCADA 组态画面、数据采集（MDC）、边缘网关、协议转换、时序数据库、能源计量。
+  question: 设备现在在干什么？数据采全了吗、准吗、能不能被上层用？
+  data: 秒级时序数据、报警事件、设备状态；数据量大、写入频繁、要按时间序列存储
+  tip: 最容易做成"孤岛"的一层：先统一设备编码和点位命名（谁、按什么口径采），再谈平台；别一上来就买一堆网关。
+  count: 15
+  systems:
+  - M4-06
+  - M5-15
+  - M6-04
+  - M6-07
+  - M6-08
+  - M7-01
+  - M7-05
+  - M7-06
+  - M7-13
+  - M7-15
+  - M12-02
+  - M12-04
+  - M12-05
+  - M12-10
+  - M12-11
+- code: L3
+  name: 制造运营层
+  en: Manufacturing Operations
+  short: MES / WMS / QMS / EAM
+  desc: 工厂的"现场指挥部"：MES 管工单与工序、WMS 管库位与批次、QMS 管检验与不合格、EAM/CMMS 管设备、APS 排产、Andon 响应异常。
+  question: 今天这批订单，在哪个工位、用哪批料、谁做的、合格吗？出问题找谁、多久修好？
+  data: 分钟～小时级的业务单据：工单、报工、检验批、批次、维修工单；一对多、有状态流转
+  tip: 投入产出比最高、也最容易做失败的一层。成功关键不是软件，而是"现场数据谁录入、录不准怎么办"；先做一个车间/一条线跑通再复制（多工厂模板）。
+  count: 74
+  systems:
+  - M2-03
+  - M3-01
+  - M3-02
+  - M3-03
+  - M3-04
+  - M3-05
+  - M3-06
+  - M3-07
+  - M3-08
+  - M3-09
+  - M3-10
+  - M3-11
+  - M3-12
+  - M3-13
+  - M3-14
+  - M3-15
+  - M3-16
+  - M3-17
+  - M3-18
+  - M3-19
+  - M3-20
+  - M4-01
+  - M4-02
+  - M4-04
+  - M4-05
+  - M4-07
+  - M4-08
+  - M4-09
+  - M4-12
+  - M5-01
+  - M5-02
+  - M5-03
+  - M5-04
+  - M5-05
+  - M5-06
+  - M5-07
+  - M5-08
+  - M5-09
+  - M5-10
+  - M5-11
+  - M5-12
+  - M5-13
+  - M5-14
+  - M5-16
+  - M6-01
+  - M6-02
+  - M6-03
+  - M6-05
+  - M6-06
+  - M6-10
+  - M6-11
+  - M7-07
+  - M7-08
+  - M7-10
+  - M8-01
+  - M8-02
+  - M8-03
+  - M8-04
+  - M8-05
+  - M8-06
+  - M8-08
+  - M8-09
+  - M8-10
+  - M8-12
+  - M8-13
+  - M12-01
+  - M12-03
+  - M12-06
+  - M12-07
+  - M12-08
+  - M12-09
+  - M12-12
+  - M12-13
+  - M12-14
+- code: L4
+  name: 经营管理层
+  en: Business / ERP
+  short: ERP / 财务 / 人力
+  desc: 企业的"账本和大管家"：ERP（财务、采购、销售、库存、成本）、MRP 运算、预算、资金、税务、人力、OA 审批、月结与合并报表。
+  question: 钱花在哪、赚没赚、料够不够、下个月能不能按期交货？
+  data: 天～月级的财务与单据数据；强一致、强审计、对"账实相符"负责
+  tip: ERP 是全公司的地基而不是"财务软件"。上线顺序上 ERP 主数据（物料/客户/供应商/科目）必须先立规矩，否则 L3 的系统全部跟着乱。
+  count: 31
+  systems:
+  - M2-01
+  - M2-02
+  - M2-04
+  - M2-05
+  - M2-06
+  - M2-07
+  - M2-08
+  - M2-12
+  - M2-14
+  - M2-16
+  - M6-09
+  - M7-09
+  - M7-11
+  - M7-12
+  - M8-07
+  - M8-11
+  - M10-01
+  - M10-02
+  - M10-03
+  - M10-04
+  - M10-05
+  - M10-06
+  - M10-07
+  - M10-08
+  - M10-09
+  - M10-10
+  - M10-11
+  - M10-12
+  - M10-13
+  - M10-14
+  - M10-15
+- code: L5
+  name: 生态协同层
+  en: Ecosystem & Customer
+  short: SRM / CRM / 门户
+  desc: 把客户、供应商、经销商、承运商、售后网点拉进同一张网：CRM、SRM、供应商门户、客户门户、B2B 订货、TMS 在途、供应链控制塔、标识解析。
+  question: 客户要什么、供应商能不能按时给、货到哪了、售后出了什么问题？
+  data: 跨组织数据流：订单、预测、ASN、回执、工单；跨企业边界，标准化（EDI/EDIFACT、GS1/EPCIS、API）是命门
+  tip: 协同层的难点在"别人愿不愿意配合"：能用门户/Excel 模板解决的先别急着上重型平台；供应商协同的关键是给对手方省事，不是给自己加报表。
+  count: 20
+  systems:
+  - M2-09
+  - M2-10
+  - M2-11
+  - M2-13
+  - M2-15
+  - M4-10
+  - M4-11
+  - M7-14
+  - M11-01
+  - M11-02
+  - M11-03
+  - M11-04
+  - M11-05
+  - M11-06
+  - M11-07
+  - M11-08
+  - M11-09
+  - M11-10
+  - M11-11
+  - M11-12
+- code: X-研发
+  name: 研发设计主线（横向）
+  en: R&D / Engineering
+  short: PLM / CAD / CAPP / APQP
+  desc: 贯穿所有层的"产品定义源头"：PLM/PDM 管图文档与 BOM，CAD/CAE/CAM 做设计与仿真，CAPP/MPM 把设计 BOM 变成制造 BOM 与工艺路线，APQP/FMEA 管新品导入与风险。
+  question: 产品是怎么被设计出来的？EBOM 怎么变成 MBOM、工艺、程序和检验标准？改一处，后面哪些地方要跟着改？
+  data: 产品结构树（BOM）、图文档、变更单、工艺路线；版本多、关系复杂、生命周期长
+  tip: 制造业软件里"最值钱也最被低估"的一段：研发数据不准，MES 的路线、ERP 的物料、采购的成本全是错的。汽车/装备行业的新品导入（NPI）尤其吃这一块。
+  count: 18
+  systems:
+  - M1-01
+  - M1-02
+  - M1-03
+  - M1-04
+  - M1-05
+  - M1-06
+  - M1-07
+  - M1-08
+  - M1-09
+  - M1-10
+  - M1-11
+  - M1-12
+  - M1-13
+  - M1-14
+  - M1-15
+  - M1-16
+  - M1-17
+  - M1-18
+- code: X-安全
+  name: 安全与治理（横向）
+  en: Security, EHS & Governance
+  short: OT安全 / EHS / 治理评估
+  desc: 横切所有层的"护栏"：工业网络安全（工控防火墙、OT 资产测绘、等保、IEC 62443）、安全生产（EHS、双重预防、作业许可）、数据合规与成熟度评估（CMMM、DCMM、两化融合）。
+  question: 设备联网之后会不会被攻击？工人会不会受伤？数据合不合规？我们离智能制造到底差多远？
+  data: 日志、告警、隐患单、评估报告；强合规、强留痕、出事要能倒查
+  tip: 安全不是"加个插件"：OT 安全第一原则是"先摸清资产再谈防护"，别在生产网直接扫端口；EHS 是"法定动作"，不做会被处罚，做了能顺手拿到真实生产数据。
+  count: 18
+  systems:
+  - M9-01
+  - M9-02
+  - M9-03
+  - M9-04
+  - M9-05
+  - M9-06
+  - M9-07
+  - M9-08
+  - M9-09
+  - M9-10
+  - M9-11
+  - M9-12
+  - M9-13
+  - M9-14
+  - M9-15
+  - M12-15
+  - M12-16
+  - M12-17
+categories:
+- code: M1
+  name: 研发设计与产品工程
+  en: R&D & Product Engineering
+  tagline: 产品从"想法"到"能造出来"的全套图纸、BOM、工艺与验证
+  desc: 管的是产品的"定义"：需求、设计、仿真、工艺、BOM、变更、试验与合规。它决定后面所有系统里的物料长什么样、工序怎么排、检验按什么标准。
+  question: 我们到底造什么？每个零件什么规格、怎么装、怎么检、改一处影响谁？
+  build_tip: 先上 PLM（或 PDM）把图文档和 BOM 管住，再打通 ECN 变更；APQP/FMEA 是汽车与装备行业的"入场券"。
+  count: 18
+  systems:
+  - M1-01
+  - M1-02
+  - M1-03
+  - M1-04
+  - M1-05
+  - M1-06
+  - M1-07
+  - M1-08
+  - M1-09
+  - M1-10
+  - M1-11
+  - M1-12
+  - M1-13
+  - M1-14
+  - M1-15
+  - M1-16
+  - M1-17
+  - M1-18
+- code: M2
+  name: 计划与供应链
+  en: Planning & Supply Chain
+  tagline: 从客户订单/预测出发，算清"买什么、买多少、什么时候做、能不能交"
+  desc: 把销售需求翻译成主计划、物料需求、采购订单、委外单与交期承诺。制造企业里"交不了货"和"库存太高"往往同时发生，根子多半在这一层。
+  question: 客户明天要的货，料齐吗、产能够吗、哪天能交？
+  build_tip: 别跳过主数据谈 APS；先让 ERP 的 MRP 跑准（BOM、提前期、库存准确），再考虑 APS 优化排程。
+  count: 16
+  systems:
+  - M2-01
+  - M2-02
+  - M2-03
+  - M2-04
+  - M2-05
+  - M2-06
+  - M2-07
+  - M2-08
+  - M2-09
+  - M2-10
+  - M2-11
+  - M2-12
+  - M2-13
+  - M2-14
+  - M2-15
+  - M2-16
+- code: M3
+  name: 生产运营与制造执行
+  en: Manufacturing Execution
+  tagline: 把计划落到每个工位、每台设备、每个人、每一分钟
+  desc: 制造业软件的主战场：工单、派工、报工、在制品、防错、追溯、安灯、绩效。它向上接计划，向下接设备，横向接质量、仓储、设备。
+  question: 订单现在做到哪一步？谁做的？用的哪批料？为什么停线？
+  build_tip: MES 不是"买来就灵"：先定义清楚要采集哪些数据、谁来采、采了干什么；建议按"工单→报工→追溯→OEE"的顺序小步快跑。
+  count: 20
+  systems:
+  - M3-01
+  - M3-02
+  - M3-03
+  - M3-04
+  - M3-05
+  - M3-06
+  - M3-07
+  - M3-08
+  - M3-09
+  - M3-10
+  - M3-11
+  - M3-12
+  - M3-13
+  - M3-14
+  - M3-15
+  - M3-16
+  - M3-17
+  - M3-18
+  - M3-19
+  - M3-20
+- code: M4
+  name: 仓储物流与场内配送
+  en: Warehouse & Intralogistics
+  tagline: 让正确的料、在正确的时间、以正确的数量到达正确的工位
+  desc: 覆盖收货、上架、拣选、配送、载具、月台、发运、在途。离散制造里"找料、等料、送错料"是最大的隐性浪费之一。
+  question: 料在哪？账实相符吗？线边要用的料能不能准点送到？
+  build_tip: 先把库位和批次管起来（WMS），再谈 AGV/立库自动化；账实不符时上自动化只会把错误放大。
+  count: 12
+  systems:
+  - M4-01
+  - M4-02
+  - M4-03
+  - M4-04
+  - M4-05
+  - M4-06
+  - M4-07
+  - M4-08
+  - M4-09
+  - M4-10
+  - M4-11
+  - M4-12
+- code: M5
+  name: 质量与实验室
+  en: Quality & Laboratory
+  tagline: 从进料检验到客户投诉，把"合格"变成可证明、可追溯、可改进
+  desc: QMS、检验执行、SPC、MSA、LIMS、不合格品、8D/CAPA、供应商质量、追溯召回。汽车行业（IATF 16949）和医药（GMP）对它的要求最严。
+  question: 这批货凭什么说合格？问题出在哪道工序、哪批料、哪个人？下次怎么不再犯？
+  build_tip: 质量系统要挂在 MES 的工序和批次上才有生命力；孤立的 QMS 最后会退化成"存 Word 报告的网盘"。
+  count: 16
+  systems:
+  - M5-01
+  - M5-02
+  - M5-03
+  - M5-04
+  - M5-05
+  - M5-06
+  - M5-07
+  - M5-08
+  - M5-09
+  - M5-10
+  - M5-11
+  - M5-12
+  - M5-13
+  - M5-14
+  - M5-15
+  - M5-16
+- code: M6
+  name: 设备资产与能源
+  en: Assets, Maintenance & Energy
+  tagline: 设备不趴窝、备件不压库、能耗看得清、碳排算得准
+  desc: EAM/CMMS、点检保养、设备联网（MDC）、预测性维护、备件、能源管理、碳足迹、特种设备。设备是制造企业的"印钞机"，停机一分钟都是钱。
+  question: 设备什么时候会坏？上次为什么坏？这个月电费花在哪条线？
+  build_tip: 先做设备台账 + 点检 + 维修工单（CMMS），再谈联网采集与预测性维护；没有历史维修记录，AI 也预测不了。
+  count: 11
+  systems:
+  - M6-01
+  - M6-02
+  - M6-03
+  - M6-04
+  - M6-05
+  - M6-06
+  - M6-07
+  - M6-08
+  - M6-09
+  - M6-10
+  - M6-11
+- code: M7
+  name: 工业数据与集成底座
+  en: Industrial Data & Integration
+  tagline: 让 180 个系统说同一种话：主数据、接口、时序库、数据中台、指标体系
+  desc: MDM、ESB/API、工业互联网平台、时序数据库、数据中台、数据治理、BI。它不直接造产品，但决定了所有系统的数据能不能对得上、算得准。
+  question: 同一个"物料编码"在 ERP、MES、WMS 里是不是同一个东西？报表的数为什么对不上？
+  build_tip: 主数据管理是所有项目里"最不出彩但最救命"的：先统一物料、客户、供应商、BOM 四类主数据编码规则。
+  count: 15
+  systems:
+  - M7-01
+  - M7-02
+  - M7-03
+  - M7-04
+  - M7-05
+  - M7-06
+  - M7-07
+  - M7-08
+  - M7-09
+  - M7-10
+  - M7-11
+  - M7-12
+  - M7-13
+  - M7-14
+  - M7-15
+- code: M8
+  name: 智能应用与工业AI
+  en: Industrial AI & Intelligence
+  tagline: 机器视觉、预测、优化、大模型 —— 给已经数字化的流程再加一层"聪明"
+  desc: AI 质检、运筹优化排程、工艺参数推荐、工业大模型、数字孪生、AR、RPA、低代码、MLOps。
+  question: 哪些重复劳动/靠老师傅经验的判断，可以交给算法？
+  build_tip: AI 项目失败的共同原因是"没有好数据"。先把 MES/质量/设备数据攒够、标好，再选一个边界清晰的小场景（如表面缺陷检测）试点。
+  count: 13
+  systems:
+  - M8-01
+  - M8-02
+  - M8-03
+  - M8-04
+  - M8-05
+  - M8-06
+  - M8-07
+  - M8-08
+  - M8-09
+  - M8-10
+  - M8-11
+  - M8-12
+  - M8-13
+- code: M9
+  name: 工厂基础设施与OT安全
+  en: OT Infrastructure & Security
+  tagline: 设备联网前的"看家护院"：工控安全、网络、监控、门禁、环保、EHS
+  desc: 工控防火墙、工业网络（TSN/5G）、OT 资产测绘、等保合规、IAM、视频监控、门禁、消防、环保在线监测、危化品、安全生产双控、职业健康、容灾。
+  question: 生产网能不能被随便插 U 盘？出了安全事故能不能提前知道、事后可追溯？
+  build_tip: 等保 2.0 和 IEC 62443 是硬要求；先做资产清单和网络分区（IT/OT 隔离），再上安全设备。
+  count: 15
+  systems:
+  - M9-01
+  - M9-02
+  - M9-03
+  - M9-04
+  - M9-05
+  - M9-06
+  - M9-07
+  - M9-08
+  - M9-09
+  - M9-10
+  - M9-11
+  - M9-12
+  - M9-13
+  - M9-14
+  - M9-15
+- code: M10
+  name: 运营管理与财经人力
+  en: Finance, HR & Corporate
+  tagline: 把工厂里发生的事，翻译成老板看得懂的利润、成本和现金
+  desc: 财务共享、成本核算、全面预算、资金、报销、税务、HRM、薪酬绩效、OA、合同、内控、项目组合、固定资产、合并报表、知识库。
+  question: 这一单到底赚不赚钱？成本超在哪？人效怎么算？
+  build_tip: 制造业的成本核算要能"卷"到工单/批次/工序级别（与 MES 报工打通），否则永远只能月底估一个数。
+  count: 15
+  systems:
+  - M10-01
+  - M10-02
+  - M10-03
+  - M10-04
+  - M10-05
+  - M10-06
+  - M10-07
+  - M10-08
+  - M10-09
+  - M10-10
+  - M10-11
+  - M10-12
+  - M10-13
+  - M10-14
+  - M10-15
+- code: M11
+  name: 营销客户与售后服务
+  en: CRM & After-sales Service
+  tagline: 从线索到回款，从交付到保修：把一次性买卖做成长期生意
+  desc: CRM、经销商、CPQ 配置报价、客户门户、售后工单、备件目录、保修索赔、呼叫中心、远程运维、B2B 订货、客户质量与满意度、防伪溯源。
+  question: 客户是谁、要什么配置、多少钱能接？卖出去后坏了谁修、保修成本多高？
+  build_tip: 装备类企业最有价值的是"服务型制造"：设备联网数据回传 + 售后工单 + 备件目录，能形成新的收入曲线。
+  count: 12
+  systems:
+  - M11-01
+  - M11-02
+  - M11-03
+  - M11-04
+  - M11-05
+  - M11-06
+  - M11-07
+  - M11-08
+  - M11-09
+  - M11-10
+  - M11-11
+  - M11-12
+- code: M12
+  name: 行业专用与转型治理
+  en: Industry Solutions & Transformation
+  tagline: 半导体、锂电、制药、食品、冶金、化工的特殊玩法，以及成熟度评估与转型规划
+  desc: 面向流程/半导体/制药/食品/冶金/化工/ETO/模具/增材等行业的专用系统，加上 CMMM 成熟度评估、数字化转型规划、两化融合/DCMM 评估等治理类系统。
+  question: 我们这行的"特殊规矩"是什么？转型应该从哪一年、哪一步、哪个指标开始？
+  build_tip: 先做一次 CMMM 自评估（不用花钱请咨询），把短板对应的系统排进 3 年预算；行业专用系统通常作为 MES 的行业扩展包来选。
+  count: 17
+  systems:
+  - M12-01
+  - M12-02
+  - M12-03
+  - M12-04
+  - M12-05
+  - M12-06
+  - M12-07
+  - M12-08
+  - M12-09
+  - M12-10
+  - M12-11
+  - M12-12
+  - M12-13
+  - M12-14
+  - M12-15
+  - M12-16
+  - M12-17
+glossary:
+- id: G-001
+  term: 工业软件
+  en: Industrial Software
+  cat: 基础认知
+  def: 用在工业产品全生命周期（研发、计划、生产、质量、设备、供应链）里的软件的统称，和办公软件、互联网软件最大的区别是：它必须对上物理世界的设备、物料和工艺。
+  analogy: 消费软件是"人在用"，工业软件是"人和机器一起用，还要对得上车间的真实现场"。
+  related:
+  - M2-01
+  - M3-01
+  - M1-01
+- id: G-002
+  term: ISA-95
+  en: ISA-95 / IEC 62264
+  cat: 基础认知
+  def: 国际自动化学会定义的企业-控制系统集成标准，把工厂信息系统分成 5 层（L0 设备到 L4 企业），并规定了层与层之间该交换什么数据。它是理解"制造业软件全家桶"最常用的一张地图。
+  analogy: 就像一栋 5 层楼：下面两层是机器和值班室（PLC/SCADA），三楼是车间调度（MES），四楼是公司管理层（ERP），五楼是跟客户供应商打交道的。
+  related:
+  - M3-01
+  - M2-01
+  - M7-10
+- id: G-003
+  term: ISA-88
+  en: ISA-88 / IEC 61512
+  cat: 基础认知
+  def: 面向流程行业（化工、制药、食品）的批次控制标准，定义了"配方—批次—单元过程—阶段—操作"的层级模型。批次生产离不开它。
+  analogy: 像做菜的标准菜谱：菜系→菜→步骤→火候，换个厨师也能照着做出同一个味道。
+  related:
+  - M1-16
+  - M7-02
+  - M12-08
+- id: G-004
+  term: 三层模型
+  en: 设备层 / 执行层 / 管理层
+  cat: 基础认知
+  def: 国内信息化最常用的简化分层：设备层（PLC/SCADA/采集）负责控制，执行层（MES/WMS/QMS）负责现场调度与记录，管理层（ERP/财务/HR）负责接单、算账、决策。
+  analogy: 设备层是手和脚，执行层是现场的班组长，管理层是总经理。
+  related:
+  - M3-01
+  - M2-01
+  - M7-01
+- id: G-005
+  term: OT / IT / ET
+  en: Operation / Information / Engineering Technology
+  cat: 基础认知
+  def: OT 是生产现场的运营技术（PLC、SCADA、仪表），IT 是企业信息技术（ERP、网络、服务器），ET 是工程技术（CAD、CAE、工艺）。三者的融合就是"两化融合/智能制造"的技术本质。
+  analogy: OT 管"机器怎么转"，IT 管"账怎么算"，ET 管"东西怎么设计"。
+  related:
+  - M7-10
+  - M9-01
+  - M1-01
+- id: G-006
+  term: MES
+  en: Manufacturing Execution System
+  cat: 基础认知
+  def: 制造执行系统，位于 L3 车间层：把 ERP 下达的工单拆到工序，派给工位和人，采集报工数据，管在制品、防错、质量与追溯。
+  analogy: ERP 是"接单和算账的大脑"，MES 是"安排谁在几点几分干哪道工序的班长"。
+  related:
+  - M3-01
+  - M3-03
+  - M3-05
+- id: G-007
+  term: MOM
+  en: Manufacturing Operations Management
+  cat: 基础认知
+  def: 制造运营管理，是 MES 的"升级版"概念：把生产、质量、仓储、设备维护、能源统一在一套运营平台上管理，强调跨业务协同而不是单点执行。
+  analogy: MES 像只管车间生产的车间主任，MOM 像把生产、质检、仓库、维修都拢在一起管的厂长。
+  related:
+  - M3-02
+  - M3-01
+  - M5-01
+  - M6-02
+- id: G-008
+  term: ERP
+  en: Enterprise Resource Planning
+  cat: 基础认知
+  def: 企业资源计划，企业的"大账本 + 总调度"：财务、销售、采购、库存、成本、计划、人事都在里面，核心是按"钱"和"单"记录并核算企业所有经营活动。
+  analogy: 像整个集团的财务部+计划部+采购部+销售部的联合办公室。
+  related:
+  - M2-01
+  - M10-01
+  - M2-02
+- id: G-009
+  term: APS
+  en: Advanced Planning and Scheduling
+  cat: 基础认知
+  def: 高级计划与排程，用算法在"设备产能、模具、人员、交期、换型时间"等一堆约束下，算出订单该排到哪条线、哪天几点的班。
+  analogy: 像给全厂排一张巨大的"课程表"：老师（设备）不能同时上两节课，学生（订单）还不能迟到。
+  related:
+  - M2-03
+  - M3-03
+  - M8-02
+- id: G-010
+  term: SCADA
+  en: Supervisory Control and Data Acquisition
+  cat: 基础认知
+  def: 数据采集与监视控制系统，连接 PLC/仪表，把设备状态画成组态画面，供操作员监视和下达设定值。
+  analogy: 工厂设备版的"控制室大屏"，有仪表盘、报警灯和遥控按钮。
+  related:
+  - M7-01
+  - M7-03
+  - M7-04
+- id: G-011
+  term: PLC
+  en: Programmable Logic Controller
+  cat: 基础认知
+  def: 可编程逻辑控制器，贴在设备旁边的工控机，用梯形图等语言写"如果传感器 X 触发，就打开电磁阀 Y"这类确定性逻辑，控制机器的具体动作。
+  analogy: 设备的手：反应快、不思考、只按写好的规则精准重复动作。
+  related:
+  - M7-03
+  - M7-04
+  - M1-05
+- id: G-012
+  term: DCS
+  en: Distributed Control System
+  cat: 基础认知
+  def: 集散控制系统，流程行业（化工/制药/冶金）的大脑：把一个装置成百上千个控制回路分散到现场控制器上，在控制室集中监控。
+  analogy: 连续生产的工厂离不开它，像给一个巨大的化学反应锅装了无数个自动恒温、恒压的小管家。
+  related:
+  - M7-02
+  - M12-11
+  - M1-16
+- id: G-013
+  term: HMI
+  en: Human Machine Interface
+  cat: 基础认知
+  def: 人机界面，装在设备旁边的触摸屏，操作工用来启停设备、看参数、确认报警。
+  analogy: 设备跟人说话的"脸"和"按钮"。
+  related:
+  - M7-04
+  - M7-03
+  - M7-01
+- id: G-014
+  term: 组态软件
+  en: SCADA Configuration Software
+  cat: 基础认知
+  def: 拖拖拽拽画监控画面的软件（如 WinCC、组态王、Ignition），把 PLC 的变量绑定到画面上的液位罐、指示灯、按钮。
+  analogy: 像给设备监控搭一个 PPT，但点按钮真能让 PLC 动作。
+  related:
+  - M7-01
+  - M7-04
+- id: G-015
+  term: 工业互联网平台
+  en: Industrial Internet Platform
+  cat: 基础认知
+  def: 在设备接入和数据采集之上，提供设备管理、数据分析、应用开发和生态能力的平台，本质是"云的工业版"。
+  analogy: 原来是每家工厂各自搭机房，现在是把所有工厂的设备连到一张大网上统一看、统一算。
+  related:
+  - M7-07
+  - M7-05
+  - M7-06
+- id: G-016
+  term: 数字孪生
+  en: Digital Twin
+  cat: 基础认知
+  def: 在电脑里给物理设备/产线建一个"会跟着实时数据动"的虚拟镜像，能用来监控、仿真、预测和优化。
+  analogy: 像给工厂装了一面实时照着的"魔镜"，还能在镜子里试错。
+  related:
+  - M8-05
+  - M1-17
+  - M7-13
+- id: G-017
+  term: 智能制造
+  en: Smart Manufacturing
+  cat: 基础认知
+  def: 把数字化、网络化、智能化技术用到制造全过程，使工厂能"自感知、自决策、自优化"。它是一个持续演进的能力，不是买一套软件就能达成的状态。
+  analogy: 自动化是让机器自己动，数字化是让过程留痕，智能化是让系统自己判断该怎么动。
+  related:
+  - M12-15
+  - M12-16
+  - M7-07
+- id: G-018
+  term: 两化融合
+  en: Integration of Informatization and Industrialization
+  cat: 基础认知
+  def: 工信部主导的"信息化与工业化融合"评估体系（GB/T 23001），核心是看企业把信息技术真正"融"进业务的程度，而不只是买了多少设备。
+  analogy: 像给企业做一场"体检"，看信息化有没有长在业务的骨头里。
+  related:
+  - M12-17
+  - M12-16
+- id: G-019
+  term: CMMM
+  en: GB/T 39116 智能制造能力成熟度
+  cat: 基础认知
+  def: 中国智能制造能力成熟度模型，分 1-5 级：规划级、规范级、集成级、优化级、引领级。企业可按 12 个能力域自评或申请官方评估。
+  analogy: 给工厂的智能化水平打游戏段位：1 级青铜（有规划），3 级黄金（系统集成），5 级王者（自优化）。
+  related:
+  - M12-15
+  - M12-17
+  - M7-11
+- id: G-020
+  term: 灯塔工厂
+  en: Lighthouse Factory
+  cat: 基础认知
+  def: 世界经济论坛评选的全球智能制造标杆工厂，用来展示哪些数字化用例真正产生了可量化的效益。它不是认证，别拿它当"评级"用。
+  analogy: 制造业的"米其林三星"，是荣誉也是标杆，但摘星要靠真金白银的效益说话。
+  related:
+  - M12-16
+  - M8-05
+- id: G-021
+  term: 数字化项目制
+  en: Project-based Digitalization
+  cat: 基础认知
+  def: 制造业数字化项目常见的"预算+立项+验收"推进方式，和互联网产品的快速迭代不同，它更强调：先算 ROI、再分期交付、每期要能验收。
+  analogy: 像装修房子：先出设计图、签合同、分期施工、验收付款，中途大改会超预算。
+  related:
+  - M12-16
+  - M10-12
+- id: G-022
+  term: PLM
+  en: Product Lifecycle Management
+  cat: 研发设计
+  def: 产品生命周期管理，管产品从需求、设计、工艺、试制、量产、变更到退市的全生命周期数据，核心是 BOM、图文档、变更流程和项目。
+  analogy: 产品的"户口本+档案馆+流程中心"，查一个零件的前世今生都靠它。
+  related:
+  - M1-01
+  - M1-02
+  - M1-14
+- id: G-023
+  term: PDM
+  en: Product Data Management
+  cat: 研发设计
+  def: 产品数据管理，PLM 的核心子集，重点管图纸、模型、文档的存储、版本、权限与审批发布。
+  analogy: PLM 管产品的一生，PDM 先管好"图纸和文件"这一沓纸。
+  related:
+  - M1-02
+  - M1-15
+- id: G-024
+  term: CAD
+  en: Computer-Aided Design
+  cat: 研发设计
+  def: 计算机辅助设计，用三维/二维软件画产品零件与装配图。
+  analogy: 像工程师的"数字画板"，画的不是平面图，而是带尺寸、公差、材料属性的三维模型。
+  related:
+  - M1-03
+  - M1-02
+  - M1-05
+- id: G-025
+  term: CAE
+  en: Computer-Aided Engineering
+  cat: 研发设计
+  def: 计算机辅助工程仿真，用有限元、流体等数值方法在电脑里"试"结构强度、碰撞、散热、寿命，减少实物试验。
+  analogy: 让产品在电脑里先挨揍一万次，看哪一次会坏。
+  related:
+  - M1-04
+  - M1-13
+  - M1-12
+- id: G-026
+  term: CAM
+  en: Computer-Aided Manufacturing
+  cat: 研发设计
+  def: 计算机辅助制造，把 CAD 模型转成数控机床能读的加工程序（G 代码），并规划刀具路径。
+  analogy: 把设计图纸翻译成"机床听得懂的菜谱"。
+  related:
+  - M1-05
+  - M7-03
+  - M3-16
+- id: G-027
+  term: CAPP
+  en: Computer-Aided Process Planning
+  cat: 研发设计
+  def: 计算机辅助工艺规划，把设计 BOM 转成工艺路线（先车后铣、几道工序、用哪台设备、几号工装），是连接设计与制造的桥。
+  analogy: PLM 的工程师画了图纸，CAPP 坐下来说"这零件要这么加工"。
+  related:
+  - M1-06
+  - M1-07
+  - M1-05
+- id: G-028
+  term: MPM / BOP
+  en: Manufacturing Process Management / Bill of Process
+  cat: 研发设计
+  def: 制造工艺管理与工艺清单：用一个结构化的"工艺树"描述每道工序用什么设备、工装、工时、检验要求，常与 MBOM 一起管理。
+  analogy: BOP 是"做这道菜的工序卡"，比单张工艺卡更结构化，能直接驱动 MES。
+  related:
+  - M1-07
+  - M3-01
+  - M1-14
+- id: G-029
+  term: EBOM
+  en: Engineering BOM
+  cat: 研发设计
+  def: 设计 BOM，按产品功能结构组织零件清单（哪个零件装在哪个总成里），强调"设计上由什么组成"。
+  analogy: 按"功能"拆的零件清单：发动机下面有气缸体、活塞、曲轴……
+  related:
+  - M1-01
+  - M1-06
+  - M1-14
+- id: G-030
+  term: MBOM
+  en: Manufacturing BOM
+  cat: 研发设计
+  def: 制造 BOM，按实际装配顺序和工艺路线组织的物料清单，多了工艺辅料、胶水、螺钉和虚拟件，强调"怎么装出来"。
+  analogy: EBOM 说"车由什么组成"，MBOM 说"先装什么、后装什么、装配时需要哪些辅料"。
+  related:
+  - M1-07
+  - M1-01
+  - M3-01
+- id: G-031
+  term: SBOM
+  en: Service BOM
+  cat: 研发设计
+  def: 服务 BOM，面向售后维修的零件清单，按维修层级拆到可更换单元，常与服务备件目录、保修索赔集成。
+  analogy: 车主修车时看的那张"零件图与价目表"。
+  related:
+  - M11-06
+  - M11-07
+  - M1-01
+- id: G-032
+  term: BOM
+  en: Bill of Materials
+  cat: 研发设计
+  def: 物料清单，描述一个产品由哪些物料、多少数量、什么层级构成的结构化清单。它是制造业数据模型的"脊梁骨"，ERP、MES、采购、成本、PLM 全靠它。
+  analogy: 一份多层的"配料表+结构树"，改了父项，子项的成本、库存、需求全跟着变。
+  related:
+  - M1-01
+  - M2-02
+  - M2-01
+  - M3-01
+  - M10-02
+- id: G-033
+  term: 设计变更 ECN / ECO
+  en: Engineering Change Notice / Order
+  cat: 研发设计
+  def: ECN 是正式的设计变更通知，ECO 是执行变更的单据。它控制"改图纸、改 BOM、改工艺、改在制品"的整个链条，防止改了设计但车间还在按旧图生产。
+  analogy: 产品界的"施工变更单"：不签发这张单，谁也不能动。
+  related:
+  - M1-14
+  - M1-01
+  - M2-01
+  - M3-01
+- id: G-034
+  term: APQP
+  en: Advanced Product Quality Planning
+  cat: 研发设计
+  def: 产品质量先期策划，汽车行业（AIAG）的新品导入（NPI）框架，把产品从概念到量产的 5 个阶段、每个阶段的交付物和评审门固定下来。
+  analogy: 新产品上市的"通关地图"，每一关都有一张 checklist 要过。
+  related:
+  - M1-11
+  - M5-01
+  - M1-12
+- id: G-035
+  term: PPAP
+  en: Production Part Approval Process
+  cat: 研发设计
+  def: 生产件批准程序，供应商在大批量供货前，必须向客户提交一整套样品、检测报告、过程能力等证据以获得批准。
+  analogy: 汽车供应链的"开学考"：考不过就别想批量供货。
+  related:
+  - M1-11
+  - M5-01
+  - M5-16
+- id: G-036
+  term: FMEA
+  en: Failure Mode and Effects Analysis
+  cat: 研发设计
+  def: 失效模式与影响分析，在设计和工艺阶段前瞻性列出"哪里可能坏、坏了会怎样、风险分多少、怎么防"，是 IATF 16949 的强制要求。
+  analogy: 提前给产品开"风险清单"，把可能出问题的地方提前堵上。
+  related:
+  - M1-12
+  - M5-09
+  - M1-11
+- id: G-037
+  term: DVP&R
+  en: Design Verification Plan and Report
+  cat: 研发设计
+  def: 设计验证计划与报告，逐条把"设计指标→试验项目→试验条件→结果"列成表，证明设计真的达标。
+  analogy: 产品的"体检项目表"，每一项都有标准、方法和结论。
+  related:
+  - M1-13
+  - M5-07
+  - M1-11
+- id: G-038
+  term: DFM / DFA
+  en: Design for Manufacturing / Assembly
+  cat: 研发设计
+  def: 面向制造/装配的设计：设计时就要考虑好不好加工、好不好装配，减少工序、降低公差要求和装配出错率。
+  analogy: 别画一个焊接厂根本焊不出来、工人手伸不进去的零件。
+  related:
+  - M1-08
+  - M1-07
+  - M1-12
+- id: G-039
+  term: 产品族谱 Genealogy
+  en: Genealogy / As-built Tree
+  cat: 研发设计
+  def: 产品族谱（也叫 As-built 结构）：记录每一台成品实际用了哪批原料、哪批半成品、哪台设备、哪一天谁做的，等于"这台产品的出生证明"。
+  analogy: 这批酸奶是哪头牛哪天产的奶做的，召回时全靠它。
+  related:
+  - M3-09
+  - M3-08
+  - M5-12
+- id: G-040
+  term: 受控文档 DCC
+  en: Document Control Center
+  cat: 研发设计
+  def: 对企业体系文件、图纸、工艺文件进行受控发布（版本、发放范围、回收作废）的管理，是 ISO 9001/ IATF 16949 的基本要求。
+  analogy: 车间墙上贴的那张作业指导书，必须是受控版本，作废的要收回。
+  related:
+  - M1-15
+  - M3-04
+  - M5-01
+- id: G-041
+  term: 试制 / 样件
+  en: Prototype / Sample Build
+  cat: 研发设计
+  def: 新产品在量产前的小批量试做，目的是验证设计、工艺和工装，产出的样件常需送客户做 PPAP 样件认可。
+  analogy: ''
+  related:
+  - M3-17
+  - M1-13
+  - M5-16
+- id: G-042
+  term: IMDS / REACH / RoHS
+  en: Material Compliance
+  cat: 研发设计
+  def: 汽车行业材料数据系统 IMDS + 欧盟化学品法规 REACH + 有害物质限制 RoHS：要求整机厂和供应商申报每个零件的材质和有害物含量。
+  analogy: 产品的"化学成分表"，出口欧洲的通行证。
+  related:
+  - M1-18
+  - M2-10
+  - M5-01
+- id: G-043
+  term: MRP
+  en: Material Requirements Planning
+  cat: 计划供应链
+  def: 物料需求计划：用"主生产计划 - 现有库存 + 已下订单"，按 BOM 逐层算出一个物料需要多少、什么时候买/做，是最经典的计划算法。
+  analogy: 像做菜前按菜谱和冰箱存货，倒推每样食材还要买多少、什么时候买。
+  related:
+  - M2-02
+  - M2-01
+  - M2-06
+- id: G-044
+  term: MPS
+  en: Master Production Schedule
+  cat: 计划供应链
+  def: 主生产计划，决定"哪一天生产哪个产品、生产多少"的粗计划，是 MRP 的输入。
+  analogy: 未来 3 个月的"生产课程表"。
+  related:
+  - M2-02
+  - M2-04
+  - M2-03
+- id: G-045
+  term: S&OP
+  en: Sales and Operations Planning
+  cat: 计划供应链
+  def: 产销协同计划：每月把销售预测、生产产能、库存和财务目标拉到一张桌子上对齐，输出统一的主计划。
+  analogy: 销售说"要卖 1 万"，生产说"最多做 8 千"，大家坐下来谈出一个能落地的数。
+  related:
+  - M2-04
+  - M2-05
+  - M2-06
+- id: G-046
+  term: ATP / CTP
+  en: Available-to-Promise / Capable-to-Promise
+  cat: 计划供应链
+  def: 可承诺量：客户来问"我下 500 台，什么时候能交？"系统根据现有库存和未来产能算出一个可信的交期。
+  analogy: 接单前先问系统一句"我们到底还能接多少、哪天能交"，而不是拍脑袋答应。
+  related:
+  - M2-07
+  - M2-08
+  - M2-03
+- id: G-047
+  term: CRP / RCCP
+  en: Capacity Requirements Planning
+  cat: 计划供应链
+  def: 产能需求计划：算 MRP 生成的订单在各工作中心需要多少工时、超没超产能，是发现"料够但做不完"的工具。
+  analogy: 料齐了但只有 2 台机床、却有 20 单活，CRP 负责告诉你排不下。
+  related:
+  - M2-06
+  - M2-03
+  - M3-01
+- id: G-048
+  term: 安全库存
+  en: Safety Stock
+  cat: 计划供应链
+  def: 为应对需求波动和供应延迟而额外保留的库存，常用公式：安全库存 = Z × 需求标准差 × √提前期。
+  analogy: 家里的"米缸底"：不是今天要吃，而是防着明天客人突然来。
+  related:
+  - M2-14
+  - M4-01
+  - M2-02
+- id: G-049
+  term: EOQ
+  en: Economic Order Quantity
+  cat: 计划供应链
+  def: 经济订货批量，平衡"每次订货的固定成本和囤货的持有成本"的最优订货量，公式 √(2DS/H)。
+  analogy: 一次买太多占资金、买太少不够运费，EOQ 是中间那个最划算的点。
+  related:
+  - M2-14
+  - M2-02
+  - M2-09
+- id: G-050
+  term: 提前期 Lead Time
+  en: Lead Time
+  cat: 计划供应链
+  def: 从下单到到货/完工的总时间。制造业的提前期往往包含排队时间，不可压缩的是加工时间，可压缩的是等待。
+  analogy: 今天想喝奶茶，点外卖到手上要 40 分钟，这 40 分钟就是提前期。
+  related:
+  - M2-02
+  - M2-06
+  - M2-03
+- id: G-051
+  term: 齐套
+  en: Kit / Material Readiness
+  cat: 计划供应链
+  def: 一张工单需要的所有物料按数量全部到齐、可被配套领用。齐套检查能防止"料到了 99%，却因缺一颗螺丝不能开工"。
+  analogy: 拼乐高前先检查零件够不够，少一块就拼不起来。
+  related:
+  - M2-02
+  - M3-01
+  - M4-05
+- id: G-052
+  term: 呆滞库存
+  en: Slow-moving / Obsolete Inventory
+  cat: 计划供应链
+  def: 长期没有出入库、无法被正常消耗的库存，通常按库龄（90/180/365 天）统计，是库存管理的重灾区。
+  analogy: 仓库角落里落了灰的那堆料，账上是钱，实际是废铁。
+  related:
+  - M2-14
+  - M4-01
+  - M10-02
+- id: G-053
+  term: 库存周转天数
+  en: Inventory Days of Supply
+  cat: 计划供应链
+  def: 库存周转天数 = 平均库存金额 ÷ 总成本 × 天数，反映存货从入仓到卖掉的平均时间，越短越好（但太短会断料）。
+  analogy: 这批货要在仓库里"住"多少天才能卖出去。
+  related:
+  - M2-14
+  - M4-01
+  - M10-02
+- id: G-054
+  term: OTD
+  en: On-Time Delivery
+  cat: 计划供应链
+  def: 准时交付率 = 按客户承诺日期或更早交付的订单数 ÷ 总订单数。注意口径：按承诺日还是按客户要求日，差很多。
+  analogy: 答应客户周五交货，是不是真的周五交了。
+  related:
+  - M2-07
+  - M2-13
+  - M11-01
+- id: G-055
+  term: MTO / MTS / ATO / ETO
+  en: Make-to-Order / Stock / Assemble / Engineer
+  cat: 计划供应链
+  def: 四种生产模式：MTO 按订单生产、MTS 备货生产、ATO 按订单装配、ETO 按订单设计（项目型制造）。同一家企业的不同产品线可能是不同模式。
+  analogy: MTS 是超市先做好备着，MTO 是点菜才下锅，ETO 是连菜谱都得按你的口味重新写。
+  related:
+  - M2-01
+  - M2-08
+  - M12-12
+- id: G-056
+  term: 牛鞭效应
+  en: Bullwhip Effect
+  cat: 计划供应链
+  def: 因为信息不透明和层层加码，需求波动从终端客户传到供应商会被逐级放大：客户多要 10%，到了上游材料厂可能要加 50%。
+  analogy: 你轻轻甩一下手腕，鞭子另一头甩出老远。
+  related:
+  - M2-05
+  - M2-13
+  - M2-11
+- id: G-057
+  term: 委外加工
+  en: Subcontracting
+  cat: 计划供应链
+  def: 把工序或产品交给外协供应商加工，企业需要发料、跟踪进度、核销来料与成品。
+  analogy: 自己的厨师不够，请外援帮炒一半菜，但要管好自己送出去的原材料。
+  related:
+  - M2-12
+  - M4-01
+  - M2-10
+- id: G-058
+  term: VMI
+  en: Vendor Managed Inventory
+  cat: 计划供应链
+  def: 供应商管理库存：供应商看到你的库存和消耗数据，自己决定什么时候补货，库存放在你的仓库里但仍归供应商所有。
+  analogy: 牛奶供应商每天看你家冰箱，快没了就自动补一瓶，喝多少月底再结算。
+  related:
+  - M4-10
+  - M2-11
+  - M4-01
+- id: G-059
+  term: 寄售 / Consignment
+  en: Consignment
+  cat: 计划供应链
+  def: 供应商把货放在你的仓库，你领用时才产生结算义务，可以降低采购方资金占用，但需要严格的库存与结算对账。
+  analogy: ''
+  related:
+  - M4-10
+  - M10-01
+  - M4-01
+- id: G-060
+  term: 询比价 / e-Sourcing
+  en: e-Sourcing
+  cat: 计划供应链
+  def: 把采购需求在线发给多个供应商报价、比价、评审定标的流程，目的是透明、可比、留痕。
+  analogy: ''
+  related:
+  - M2-09
+  - M2-10
+  - M2-16
+- id: G-061
+  term: 战略采购
+  en: Strategic Sourcing
+  cat: 计划供应链
+  def: 按物料品类做供应市场分析、供应商分类（杠杆/战略/瓶颈/一般）和长期协议，不只是"哪家便宜买哪家"。
+  analogy: ''
+  related:
+  - M2-10
+  - M2-09
+  - M10-10
+- id: G-062
+  term: 关务合规 GTS
+  en: Global Trade Services
+  cat: 计划供应链
+  def: 管理进出口报关、原产地证、关税与贸易管制（出口管制/制裁名单筛查），跨境采购与出口企业的必备。
+  analogy: ''
+  related:
+  - M2-15
+  - M4-12
+  - M4-09
+- id: G-063
+  term: 滚动预测
+  en: Rolling Forecast
+  cat: 计划供应链
+  def: 每月/每周往后顺延一个周期的预测，结合历史销量、季节性和客户订单不断修正，是 S&OP 和采购备料的输入。
+  analogy: ''
+  related:
+  - M2-05
+  - M2-04
+  - M2-02
+- id: G-064
+  term: 工单 / 生产订单
+  en: Work Order / Production Order
+  cat: 生产执行
+  def: 工厂执行生产的最小单位：一个工单对应"要生产多少某产品、用哪份 BOM 和工艺路线、什么时候完工"。ERP 下达、MES 执行。
+  analogy: ERP 开出的"任务单"，MES 负责把它拆给具体的人和设备。
+  related:
+  - M3-01
+  - M2-01
+  - M3-03
+- id: G-065
+  term: 派工
+  en: Dispatching
+  cat: 生产执行
+  def: 车间调度员或系统把工单/工序分配到具体工位、设备、班组和班次，并排出先后顺序。
+  analogy: ''
+  related:
+  - M3-03
+  - M3-01
+  - M3-20
+- id: G-066
+  term: 工序 / 工艺路线
+  en: Operation / Routing
+  cat: 生产执行
+  def: 工艺路线是一张零件加工要经过的工序序列（下料→粗车→热处理→精磨→检验），每道工序带工作中心、标准工时和检验要求。
+  analogy: '"加工导航路线"，告诉料该按什么顺序经过哪些工位。'
+  related:
+  - M3-01
+  - M1-06
+  - M1-07
+- id: G-067
+  term: 工作中心
+  en: Work Center
+  cat: 生产执行
+  def: 执行工序的产能单元，可以是一台设备、一条产线、一个班组或一个外协供应商。排产、产能、成本都以它为单位。
+  analogy: ''
+  related:
+  - M3-01
+  - M2-06
+  - M1-07
+- id: G-068
+  term: 节拍 Takt Time
+  en: Takt Time
+  cat: 生产执行
+  def: 为满足客户需求，产线必须每隔多久产出一件：节拍 = 可用生产时间 ÷ 客户需求量。它是产线设计的"心跳"。
+  analogy: 客户每 60 秒要一台，产线就得 60 秒出一台，这是由需求决定的节拍。
+  related:
+  - M3-11
+  - M3-01
+  - M3-10
+- id: G-069
+  term: 循环时间 Cycle Time
+  en: Cycle Time
+  cat: 生产执行
+  def: 一件产品在某个工位实际花费的时间（加工+装卸+等待），和节拍是两回事：节拍是"必须多久出一件"，循环时间是"实际多久出一件"。
+  analogy: 节拍是要求的步伐，循环时间是你实际迈出的步子。
+  related:
+  - M3-11
+  - M3-10
+  - M3-01
+- id: G-070
+  term: SMED / 快速换型
+  en: Single-Minute Exchange of Dies
+  cat: 生产执行
+  def: 把换模具/换产品的时间压缩到十分钟以内的方法：把"内部作业"（必须停机做的）转成"外部作业"（不停机也能准备的）。
+  analogy: F1 赛车进站换胎：车停下之前，轮胎、工具、人员已经全部就位。
+  related:
+  - M3-12
+  - M3-03
+  - M3-10
+- id: G-071
+  term: OEE
+  en: Overall Equipment Effectiveness
+  cat: 生产执行
+  def: 设备综合效率 = 可用率 × 性能率 × 质量率。它回答"这台设备理论上能产 100 件，实际上合格产出了多少件"。
+  analogy: 把设备一天的时间切成碎片，看有多少是真正用来做出合格品的。
+  related:
+  - M3-10
+  - M6-04
+  - M3-01
+- id: G-072
+  term: 在制品 WIP
+  en: Work In Process
+  cat: 生产执行
+  def: 已经投产但还没完工入库的半成品/在制件，既占资金又占场地，是精益生产重点压缩的对象。
+  analogy: 流水线上正在加工、停在工位之间的那些"半拉子"产品。
+  related:
+  - M3-07
+  - M3-01
+  - M3-05
+- id: G-073
+  term: 报工
+  en: Labor / Operation Reporting
+  cat: 生产执行
+  def: 工人或设备把"某工序完成了多少件、用了多少工时、报废多少"登记回系统的动作，是 MES 数据的主要来源。
+  analogy: 车间版的"打卡+产量登记"。
+  related:
+  - M3-05
+  - M3-01
+  - M3-20
+- id: G-074
+  term: 安灯 Andon
+  en: Andon
+  cat: 生产执行
+  def: 产线上的异常呼叫系统：工人一按按钮，灯光/看板亮起，班组长、维修、质量按响应时限到场处理，并记录停线时间。
+  analogy: 工厂版的"呼叫铃"，响了就必须有人来。
+  related:
+  - M3-06
+  - M3-01
+  - M7-01
+- id: G-075
+  term: 防错 Poka-Yoke
+  en: Poka-Yoke / Error Proofing
+  cat: 生产执行
+  def: 用物理装置或系统校验，让错误"想做也做不成"：如扫码枪不对物料就不放行、工装设计成装反了插不进去。
+  analogy: 插头做成不对称的，想插反都插不进去。
+  related:
+  - M3-07
+  - M3-14
+  - M3-01
+- id: G-076
+  term: 序列号
+  en: Serial Number
+  cat: 生产执行
+  def: 给每一台产品（或关键部件）分配唯一的个体编号，实现"单件级"追溯，区别于只追到批次的批号管理。
+  analogy: 批次像一箱鸡蛋的编号，序列号像每台车的车架号 VIN。
+  related:
+  - M3-08
+  - M3-09
+  - M5-12
+- id: G-077
+  term: 批次 / 批号
+  en: Lot / Batch Number
+  cat: 生产执行
+  def: 同一工艺条件下生产出来的一组产品的编号，追溯、召回、FIFO 发料都以批次为最小单位。
+  analogy: ''
+  related:
+  - M3-09
+  - M5-12
+  - M4-01
+- id: G-078
+  term: 正向/反向追溯
+  en: Forward / Backward Traceability
+  cat: 生产执行
+  def: 反向追溯：从问题成品倒查用了哪批料、哪台设备、哪个人；正向追溯：从问题原料顺查它流到了哪些成品和客户。
+  analogy: 反向是"这盘菜为什么坏了"，正向是"这批坏鸡蛋做成了哪些菜、卖给了谁"。
+  related:
+  - M3-09
+  - M5-12
+  - M3-08
+- id: G-079
+  term: 上料防错
+  en: Material Setup Verification
+  cat: 生产执行
+  def: 在 SMT、装配等工位，用扫码或感应校验"料站上的物料是否与工单 BOM 一致"，防止贴错料、装错件。
+  analogy: ''
+  related:
+  - M3-14
+  - M3-07
+  - M4-05
+- id: G-080
+  term: eSOP
+  en: Electronic Standard Operating Procedure
+  cat: 生产执行
+  def: 电子作业指导书：把纸质 SOP、图纸、工艺参数放到工位上方的屏幕上，随工单自动切换版本，必要时强制确认。
+  analogy: ''
+  related:
+  - M3-04
+  - M1-15
+  - M3-20
+- id: G-081
+  term: 首件检验 FAI
+  en: First Article Inspection
+  cat: 生产执行
+  def: 每批/每班/换型后生产的前几件必须先经质量确认合格，才能继续批量生产，是防止批量性报废的关键闸门。
+  analogy: ''
+  related:
+  - M5-16
+  - M3-01
+  - M1-11
+- id: G-082
+  term: 电子看板
+  en: e-Kanban
+  cat: 生产执行
+  def: 用电子信号替代传统看板卡片触发补货/生产，常见于精益拉动生产（Pull）体系，与 WMS、MES、SRM 联动。
+  analogy: ''
+  related:
+  - M3-01
+  - M4-01
+  - M2-11
+- id: G-083
+  term: 多工厂模板
+  en: Multi-site Template
+  cat: 生产执行
+  def: 集团型企业在多个工厂复制同一套 MES/业务流程时，用统一的流程模板+可配置项来实现，避免每个厂各搞一套无法比较。
+  analogy: ''
+  related:
+  - M3-19
+  - M3-01
+  - M7-10
+- id: G-084
+  term: WMS
+  en: Warehouse Management System
+  cat: 仓储物流
+  def: 仓储管理系统：管收货、上架、库位、拣选、复核、发货、盘点、批次与效期，核心是"库存准确 + 动线最优"。
+  analogy: WMS 管"货在哪个格子里、下一步往哪搬"，自动化设备只是它的手。
+  related:
+  - M4-01
+  - M4-02
+  - M4-05
+- id: G-085
+  term: WCS
+  en: Warehouse Control System
+  cat: 仓储物流
+  def: 仓库控制系统，夹在 WMS 与自动化设备（输送线、堆垛机、AGV）之间，把调度指令翻译成设备的动作序列。
+  analogy: ''
+  related:
+  - M4-02
+  - M4-03
+  - M4-04
+- id: G-086
+  term: AS/RS
+  en: Automated Storage and Retrieval System
+  cat: 仓储物流
+  def: 自动化立体仓库，用高层货架+堆垛机/穿梭车自动存取托盘或料箱，适合大批量、高频次、标准化包装的存储。
+  analogy: ''
+  related:
+  - M4-03
+  - M4-02
+  - M4-01
+- id: G-087
+  term: AGV / AMR / RCS
+  en: Automated Guided Vehicle / Autonomous Mobile Robot / Robot Control System
+  cat: 仓储物流
+  def: AGV 按固定磁条/激光导引搬运，AMR 能自主规划路径；RCS 是调度多台机器人不撞车的"交通指挥中心"。
+  analogy: ''
+  related:
+  - M4-04
+  - M4-05
+  - M4-01
+- id: G-088
+  term: 线边库
+  en: Line-side Store
+  cat: 仓储物流
+  def: 设在产线旁边的小型库存区，放置该工位几小时用量内的物料，由配送系统按节拍补货。
+  analogy: ''
+  related:
+  - M4-05
+  - M3-01
+  - M4-01
+- id: G-089
+  term: Milk-run / 循环取货
+  en: Milk-run
+  cat: 仓储物流
+  def: 像送奶车一样按固定线路、固定时间窗，依次到各供应商或各工位取货/送货的循环配送模式，能显著降低运输与线边库存。
+  analogy: ''
+  related:
+  - M4-05
+  - M4-08
+  - M4-09
+- id: G-090
+  term: 波次拣货
+  en: Wave Picking
+  cat: 仓储物流
+  def: 把多个订单合并成一个"波次"，按路线批量拣选后再二次分播，提高拣货效率，常用于电商与成品仓。
+  analogy: ''
+  related:
+  - M4-01
+  - M4-06
+- id: G-091
+  term: PTL / DPS
+  en: Pick-to-Light / Digital Picking System
+  cat: 仓储物流
+  def: 电子标签拣选：货架上每个库位带灯，系统点亮该拣的格位和数量，人按灯操作，降低找货和看单出错。
+  analogy: ''
+  related:
+  - M4-06
+  - M4-01
+  - M4-02
+- id: G-092
+  term: 循环载具
+  en: Returnable Container
+  cat: 仓储物流
+  def: 可重复使用的周转箱、托盘、料架，需要跟踪"在哪、空了没、该谁还"，否则会神秘失踪。
+  analogy: ''
+  related:
+  - M4-07
+  - M4-01
+  - M4-12
+- id: G-093
+  term: 月台预约
+  en: Dock Scheduling
+  cat: 仓储物流
+  def: 对供应商送货车辆/承运商提货车辆进厂时间窗口的预约与调度，避免月台拥堵和卸货排队。
+  analogy: ''
+  related:
+  - M4-08
+  - M4-01
+  - M2-11
+- id: G-094
+  term: ASN
+  en: Advanced Shipping Note
+  cat: 仓储物流
+  def: 预先发货通知：供应商发货前先把"发什么、多少、哪批、哪个箱子"发给收货方，收货方据此快速收货、免检或抽检。
+  analogy: ''
+  related:
+  - M4-12
+  - M4-09
+  - M2-11
+- id: G-095
+  term: 运费单耗
+  en: Freight Cost per Unit
+  cat: 仓储物流
+  def: 单位产品/单位重量/单位金额分摊的运输费用，用来评价物流方案与承运商议价效果。
+  analogy: ''
+  related:
+  - M4-09
+  - M10-02
+  - M4-12
+- id: G-096
+  term: QMS
+  en: Quality Management System
+  cat: 质量
+  def: 质量管理系统：把检验、不合格品、CAPA、审核、文件、供应商质量、质量成本等流程统一管起来，满足 ISO 9001/IATF 16949/GMP。
+  analogy: 质量部的"总办公系统"，所有质量流程和记录都在这里留痕。
+  related:
+  - M5-01
+  - M5-09
+  - M5-13
+- id: G-097
+  term: SPC
+  en: Statistical Process Control
+  cat: 质量
+  def: 统计过程控制：用控制图（X-bar/R 图、单值移动极差图等）监控过程波动，区分"正常波动"和"异常波动"，在超差前预警。
+  analogy: 像给生产过程装了心电监护仪，曲线一跑出控制限就报警。
+  related:
+  - M5-03
+  - M5-02
+  - M5-14
+- id: G-098
+  term: Cpk
+  en: Process Capability Index
+  cat: 质量
+  def: 过程能力指数：衡量过程"稳定产出合格品的能力"，公式 Cpk = min[(USL-μ)/3σ, (μ-LSL)/3σ]，汽车行业通常要求 ≥1.33，关键特性 ≥1.67。
+  analogy: Cpk 1.33 意味着工艺的公差带比自然波动宽 4 倍以上，跑偏一点也不容易出界。
+  related:
+  - M5-03
+  - M5-04
+  - M5-02
+- id: G-099
+  term: MSA / GR&R
+  en: Measurement System Analysis / Gage R&R
+  cat: 质量
+  def: 测量系统分析，特别是重复性与再现性（GR&R）：先验证"量具和测量方法本身靠不靠谱"，再去信测量数据。一般 GR&R<10% 可接受。
+  analogy: 秤都不准，还谈什么减肥？MSA 就是先校准秤。
+  related:
+  - M5-04
+  - M5-05
+  - M5-02
+- id: G-100
+  term: 来料检验 IQC
+  en: Incoming Quality Control
+  cat: 质量
+  def: 对采购物料在入库前做的检验，可按 AQL 抽样，也可对关键件全检，结果直接决定该批料能否入库、是否触发供应商索赔。
+  analogy: ''
+  related:
+  - M5-02
+  - M4-01
+  - M5-10
+- id: G-101
+  term: 过程检验 IPQC
+  en: In-Process Quality Control
+  cat: 质量
+  def: 生产过程中对在制品的巡检、首件检验、末件检验与关键工序确认，是"在问题扩散前发现它"的防线。
+  analogy: ''
+  related:
+  - M5-02
+  - M5-16
+  - M3-01
+- id: G-102
+  term: AQL 抽样
+  en: Acceptable Quality Limit
+  cat: 质量
+  def: 按批量大小和检验水平查表确定样本量和接收/拒收数（如 GB/T 2828.1），用少量抽样的结果推断整批是否合格。
+  analogy: ''
+  related:
+  - M5-02
+  - M5-01
+- id: G-103
+  term: NCR / MRB
+  en: Nonconformance Report / Material Review Board
+  cat: 质量
+  def: 不合格品报告与物料评审委员会：不合格品被隔离后，由质量、工程、生产等共同判定让步接收、返工、返修、报废或退货。
+  analogy: ''
+  related:
+  - M5-08
+  - M3-01
+  - M5-01
+- id: G-104
+  term: CAPA / 8D
+  en: Corrective and Preventive Action / Eight Disciplines
+  cat: 质量
+  def: 纠正预防措施与 8D 问题解决法：从 D1 组建团队到 D8 表彰，核心是 D4 找根本原因、D5/D6 选并验证永久纠正措施、D7 防止再发。
+  analogy: 8D 像医生看病：先救急（止血），再查病因，再开药，最后复查、改生活习惯防复发。
+  related:
+  - M5-09
+  - M5-08
+  - M11-11
+- id: G-105
+  term: SCAR / SQM
+  en: Supplier Corrective Action Request / Supplier Quality Management
+  cat: 质量
+  def: 供应商质量管理的核心动作：来料不合格→发 SCAR 要求供应商分析整改→跟踪验证关闭，结果计入供应商绩效（交付+质量+成本）。
+  analogy: ''
+  related:
+  - M5-10
+  - M2-10
+  - M5-09
+- id: G-106
+  term: CoQ 质量成本
+  en: Cost of Quality
+  cat: 质量
+  def: 质量成本 = 预防成本 + 鉴定成本 + 内部失败成本 + 外部失败成本。很多企业只算返工报废，不算预防与售后损失，导致质量投入永远被砍。
+  analogy: 体检和健身花的钱是预防成本，花得越多，进 ICU 的钱越少。
+  related:
+  - M5-11
+  - M10-02
+  - M5-08
+- id: G-107
+  term: 质量门
+  en: Quality Gate
+  cat: 质量
+  def: 在关键节点（新品试产、量产放行、出货前）设置的强制检查关口，不通过不放行，防止不合格品流入下一阶段。
+  analogy: ''
+  related:
+  - M5-13
+  - M5-02
+  - M4-01
+- id: G-108
+  term: 直通率 FPY
+  en: First Pass Yield
+  cat: 质量
+  def: 一次就合格通过所有工序、无需返工返修的产品占比，比"最终合格率"更真实地反映制造能力。
+  analogy: ''
+  related:
+  - M5-01
+  - M3-10
+  - M5-03
+- id: G-109
+  term: 良率
+  en: Yield
+  cat: 质量
+  def: 合格品数 ÷ 投入数，半导体、PCB、锂电等电子/新能源行业最核心的指标，通常按工序分别统计并做良率损失帕累托分析。
+  analogy: ''
+  related:
+  - M12-03
+  - M5-01
+  - M12-06
+- id: G-110
+  term: 质量追溯与召回
+  en: Traceability & Recall
+  cat: 质量
+  def: 依据批次/序列号记录，快速定位问题成品、锁定受影响的在库/在途/已售产品并发起召回，法规（汽车、食品、医药）都有强制要求。
+  analogy: ''
+  related:
+  - M5-12
+  - M3-09
+  - M11-07
+- id: G-111
+  term: EAM
+  en: Enterprise Asset Management
+  cat: 设备能源
+  def: 企业资产管理，管设备资产全生命周期（采购、入账、调拨、折旧、维修、报废），侧重"资产账"和投资回报。
+  analogy: ''
+  related:
+  - M6-01
+  - M10-13
+  - M6-02
+- id: G-112
+  term: CMMS
+  en: Computerized Maintenance Management System
+  cat: 设备能源
+  def: 设备维护管理系统：管设备台账、点检保养计划、报修工单、备件领用、故障记录、MTBF/MTTR 统计，是设备部门的"作业系统"。
+  analogy: EAM 更偏"资产账"，CMMS 更偏"维修班组的派单和记录"。
+  related:
+  - M6-02
+  - M6-01
+  - M6-03
+- id: G-113
+  term: TPM
+  en: Total Productive Maintenance
+  cat: 设备能源
+  def: 全员生产维护：操作工负责日常点检、清洁、润滑（自主保养），维修工负责专业保全，目标是把设备故障消除在萌芽。
+  analogy: ''
+  related:
+  - M6-03
+  - M6-02
+  - M3-10
+- id: G-114
+  term: MDC / DNC
+  en: Machine Data Collection / Direct Numerical Control
+  cat: 设备能源
+  def: MDC 采集机床的运行状态、产量、报警数据（用于 OEE）；DNC 把 NC 程序从服务器下发到机床，替代 U 盘拷程序。
+  analogy: ''
+  related:
+  - M6-04
+  - M1-05
+  - M3-10
+- id: G-115
+  term: PHM
+  en: Prognostics and Health Management
+  cat: 设备能源
+  def: 故障预测与健康管理：基于振动、温度、电流等信号，做设备健康评估和剩余寿命预测，在故障发生前安排维修。
+  analogy: 设备版的"体检报告+未来半年血压趋势预测"。
+  related:
+  - M6-05
+  - M6-04
+  - M7-06
+- id: G-116
+  term: MTBF / MTTR
+  en: Mean Time Between Failures / Mean Time To Repair
+  cat: 设备能源
+  def: 平均故障间隔时间（衡量可靠性，越长越好）和平均修复时间（衡量维修效率，越短越好）。两者一起看才知道设备是"爱坏"还是"难修"。
+  analogy: ''
+  related:
+  - M6-11
+  - M6-02
+  - M3-10
+- id: G-117
+  term: 设备可用率
+  en: Availability
+  cat: 设备能源
+  def: 可用率 = 实际运行时间 ÷ 计划生产时间，OEE 的第一个因子，反映设备"该转的时候有没有在转"。
+  analogy: ''
+  related:
+  - M3-10
+  - M6-04
+  - M6-02
+- id: G-118
+  term: 特种设备
+  en: Special Equipment
+  cat: 设备能源
+  def: 锅炉、压力容器、电梯、起重机械等国家强制监管的设备，必须定期检验、持证操作，检验记录要留档备查。
+  analogy: ''
+  related:
+  - M6-10
+  - M9-11
+  - M6-02
+- id: G-119
+  term: EMS 能源管理
+  en: Energy Management System
+  cat: 设备能源
+  def: 能源管理系统：通过分项计量采集水、电、气、蒸汽的用量，核算单耗、对标、找节能机会，常与 ISO 50001 配套。
+  analogy: ''
+  related:
+  - M6-07
+  - M6-08
+  - M7-06
+- id: G-120
+  term: 能耗单耗
+  en: Energy Intensity per Unit
+  cat: 设备能源
+  def: 每生产一件/一吨产品消耗的能源量（如 kWh/件、kgce/吨），比总能耗更能反映能效管理水平。
+  analogy: ''
+  related:
+  - M6-07
+  - M6-08
+  - M3-10
+- id: G-121
+  term: 碳足迹 / 范围1-2-3
+  en: Carbon Footprint / Scope 1-2-3
+  cat: 设备能源
+  def: 按 GHG Protocol，碳排放分范围 1（直接燃烧/工艺排放）、范围 2（外购电/蒸汽）、范围 3（供应链上下游）；产品碳足迹（PCF）按 ISO 14067 核算单件产品全生命周期碳排。
+  analogy: ''
+  related:
+  - M6-09
+  - M12-15
+  - M6-07
+- id: G-122
+  term: ISO 50001
+  en: Energy Management System Standard
+  cat: 设备能源
+  def: 能源管理体系标准，要求企业建立能源基准、能源绩效指标（EnPI）和持续改进机制，ISO 50001 认证以 EMS 系统数据为支撑。
+  analogy: ''
+  related:
+  - M6-07
+  - M6-08
+  - M6-09
+- id: G-123
+  term: 主数据 MDM
+  en: Master Data Management
+  cat: 数据集成
+  def: 对企业内跨系统共享的核心数据（物料、客户、供应商、员工、设备、科目、BOM）进行统一编码、清洗、去重和分发的机制。
+  analogy: 主数据就是全公司所有系统共用的"字典"和"身份证"，字典乱了，每张报表都对不上。
+  related:
+  - M7-09
+  - M2-01
+  - M3-01
+- id: G-124
+  term: 数据中台
+  en: Data Platform
+  cat: 数据集成
+  def: 把各业务系统的数据集中采集、清洗、建模、加工成可复用数据资产与指标服务的平台，支撑 BI 和 AI 应用。
+  analogy: 各系统是不同部门自己记账的小本子，中台是把这些本子合并成统一账本的地方。
+  related:
+  - M7-08
+  - M7-11
+  - M7-12
+- id: G-125
+  term: 时序数据库
+  en: Time-Series Database
+  cat: 数据集成
+  def: 专为带时间戳的连续数据（设备温度、压力、电流）优化的数据库，写入快、压缩率高、按时间范围查询快。
+  analogy: 普通数据库像记事本，时序数据库像心电图纸卷，一秒钟记几百个点也不卡。
+  related:
+  - M7-06
+  - M6-04
+  - M6-07
+- id: G-126
+  term: 边缘计算 / 边缘网关
+  en: Edge Computing / Gateway
+  cat: 数据集成
+  def: 部署在车间现场的计算节点：在数据产生的地方就近做协议解析、清洗、缓存和简单判断，减少上云带宽和延迟。
+  analogy: 不用把每一滴牛奶都送回总部化验，先在牧场门口验个大概。
+  related:
+  - M7-05
+  - M7-15
+  - M7-07
+- id: G-127
+  term: 统一命名空间 UNS
+  en: Unified Namespace
+  cat: 数据集成
+  def: 以 MQTT/Sparkplug 等为基础，把设备、产线、工厂的所有实时数据按统一层级主题组织起来，让各系统即插即用订阅，是工业互联网的新范式。
+  analogy: 给工厂里所有数据修一条"高速公路+统一门牌号"，谁想用就按地址来取，不必两两拉专线。
+  related:
+  - M7-07
+  - M7-05
+  - M7-13
+- id: G-128
+  term: ESB / iPaaS
+  en: Enterprise Service Bus / Integration Platform as a Service
+  cat: 数据集成
+  def: 企业服务总线/集成平台，集中管理系统之间的接口（协议转换、消息路由、监控告警、限流重试），让 ERP-MES-WMS 等系统不用点对点直连。
+  analogy: 系统之间的"立交桥+交通枢纽"，统一调度才不会堵车。
+  related:
+  - M7-10
+  - M7-12
+  - M2-01
+- id: G-129
+  term: API 网关
+  en: API Gateway
+  cat: 数据集成
+  def: 统一对外暴露接口的入口，负责鉴权、限流、日志、监控，避免每个系统各自开端口。
+  analogy: ''
+  related:
+  - M7-10
+  - M9-05
+  - M9-01
+- id: G-130
+  term: 数据治理 / 数据质量
+  en: Data Governance / Data Quality
+  cat: 数据集成
+  def: 建立数据标准、责任归属、质量规则、血缘追踪和考核机制，让数据"可管、可信、可用"。
+  analogy: ''
+  related:
+  - M7-12
+  - M7-08
+  - M7-09
+- id: G-131
+  term: 数据血缘
+  en: Data Lineage
+  cat: 数据集成
+  def: 记录一个指标/字段从哪个源系统、哪张表、经过哪些加工步骤算出来的，报表数不对时可以顺藤摸瓜。
+  analogy: ''
+  related:
+  - M7-08
+  - M7-12
+  - M7-11
+- id: G-132
+  term: OPC UA
+  en: Open Platform Communications Unified Architecture
+  cat: 数据集成
+  def: 工业领域最重要的跨平台数据互通标准（IEC 62541），提供统一地址空间、信息模型和安全通道，被 PLC、SCADA、MES、平台广泛支持。
+  analogy: 工业设备界的"普通话+身份证"，不管设备是哪个厂家，按这个标准说话就能互通。
+  related:
+  - M7-13
+  - M7-05
+  - M7-01
+- id: G-133
+  term: Modbus
+  en: Modbus
+  cat: 数据集成
+  def: 最古老也最常见的工业通信协议（RTU/TCP），简单到像"寄存器地址+读写命令"，适合低速仪表和简单设备。
+  analogy: ''
+  related:
+  - M7-05
+  - M7-03
+  - M7-01
+- id: G-134
+  term: MQTT
+  en: Message Queuing Telemetry Transport
+  cat: 数据集成
+  def: 轻量级发布/订阅消息协议，带宽小、连接稳，适合设备高频数据上云；Sparkplug B 是它在工业的规范扩展。
+  analogy: ''
+  related:
+  - M7-05
+  - M7-07
+  - M8-01
+- id: G-135
+  term: 数字主线
+  en: Digital Thread
+  cat: 数据集成
+  def: 用数据把产品需求→设计→工艺→制造→质量→售后串成一条线，任一环节可追溯到前后环节的数据和决策依据。
+  analogy: 一条贯穿产品一生的"数据绳"，拽任何一段就能找到前后发生的事。
+  related:
+  - M1-01
+  - M3-09
+  - M7-08
+- id: G-136
+  term: 工业标识解析
+  en: Industrial Identifier Resolution
+  cat: 数据集成
+  def: 给每个产品/设备/零部件发一个全国统一编码（如 Handle、Ecode），在不同企业、不同系统之间扫码就能调出它的档案。
+  analogy: ''
+  related:
+  - M7-14
+  - M3-09
+  - M5-12
+- id: G-137
+  term: 机器视觉 / AI 质检
+  en: Machine Vision / AI Quality Inspection
+  cat: 智能应用
+  def: 用工业相机+光源拍摄产品，用传统图像算法或深度学习模型判断缺陷（划痕、缺料、错装），替代人眼目检。
+  analogy: 给产线装一双"永远不眨眼、也不会疲劳"的眼睛。
+  related:
+  - M8-01
+  - M5-02
+  - M3-01
+- id: G-138
+  term: 预测性维护
+  en: Predictive Maintenance
+  cat: 智能应用
+  def: 基于设备运行数据（振动、温度、电流）预测故障概率和剩余寿命，从"坏了再修"变成"快坏前修"。
+  analogy: ''
+  related:
+  - M6-05
+  - M6-04
+  - M8-12
+- id: G-139
+  term: 运筹优化
+  en: Operations Research / Optimization
+  cat: 智能应用
+  def: 用数学规划或启发式算法求解排产、路径、装载、配料等复杂组合问题，在约束条件下逼近最优解。
+  analogy: ''
+  related:
+  - M8-02
+  - M2-03
+  - M4-04
+- id: G-140
+  term: 工业大模型 / RAG
+  en: Industrial LLM / Retrieval-Augmented Generation
+  cat: 智能应用
+  def: 把企业工艺文件、维修手册、质检规范等知识做成向量库，用大模型提供问答、辅助写报告、辅助排障；RAG 能显著减少"胡说八道"。
+  analogy: 像给工程师配了一个熟读所有手册、秒答问题的超级实习生，但答案要复核。
+  related:
+  - M8-04
+  - M10-15
+  - M3-04
+- id: G-141
+  term: RPA
+  en: Robotic Process Automation
+  cat: 智能应用
+  def: 用软件机器人模拟人工操作界面，自动搬数据、填表、对账，适合没接口的老系统之间的重复劳动。
+  analogy: ''
+  related:
+  - M8-07
+  - M2-01
+  - M10-01
+- id: G-142
+  term: 低代码平台
+  en: Low-Code Development Platform
+  cat: 智能应用
+  def: 通过拖拽组件、配置流程快速搭建管理应用，适合需求变化快、标准化软件覆盖不到的"长尾"场景，但要做好平台治理。
+  analogy: ''
+  related:
+  - M8-08
+  - M7-10
+  - M3-20
+- id: G-143
+  term: MLOps
+  en: Machine Learning Operations
+  cat: 智能应用
+  def: 机器学习模型从实验、训练、版本管理、部署到监控迭代的工程化流程，解决"模型上线就失明"的问题。
+  analogy: ''
+  related:
+  - M8-12
+  - M7-08
+  - M8-01
+- id: G-144
+  term: 数字孪生 / 虚拟调试
+  en: Digital Twin / Virtual Commissioning
+  cat: 智能应用
+  def: 在虚拟环境里先建产线模型，对 PLC 程序做仿真调试，把现场调试时间从数周缩短到数天。
+  analogy: ''
+  related:
+  - M1-17
+  - M8-05
+  - M7-03
+- id: G-145
+  term: 等保 2.0
+  en: GB/T 22239 网络安全等级保护
+  cat: 安全合规
+  def: 中国网络安全等级保护制度 2.0，企事业单位的 IT 与工业控制网络都要定级、备案、测评，制造业关键信息基础设施必须做。
+  analogy: ''
+  related:
+  - M9-04
+  - M9-01
+  - M9-05
+- id: G-146
+  term: IEC 62443
+  en: Industrial Automation and Control Systems Security
+  cat: 安全合规
+  def: 工业自动化与控制系统安全的国际标准族，按"区域/管道"划分安全域，对系统、组件、运维提出分等级要求，是工控安全的事实标准。
+  analogy: ''
+  related:
+  - M9-01
+  - M9-03
+  - M7-05
+- id: G-147
+  term: IT/OT 隔离
+  en: IT / OT Segmentation
+  cat: 安全合规
+  def: 把办公网与生产控制网隔离，通过工业防火墙或单向网闸做数据单向传输，防止 IT 网病毒/黑客入侵影响生产。
+  analogy: ''
+  related:
+  - M9-01
+  - M9-02
+  - M7-10
+- id: G-148
+  term: OT 资产测绘
+  en: OT Asset Discovery
+  cat: 安全合规
+  def: 用被动流量分析等方式摸清生产网上到底有哪些 PLC、HMI、交换机、工控软件及其漏洞，是工控安全的第一步。
+  analogy: ''
+  related:
+  - M9-03
+  - M9-01
+  - M9-02
+- id: G-149
+  term: EHS
+  en: Environment, Health and Safety
+  cat: 安全合规
+  def: 环境、健康与安全管理，覆盖安全生产双重预防（风险分级管控+隐患排查治理）、作业许可、环保排放、职业健康。
+  analogy: ''
+  related:
+  - M9-11
+  - M9-10
+  - M9-09
+- id: G-150
+  term: 双重预防机制
+  en: Dual Prevention Mechanism
+  cat: 安全合规
+  def: 安全风险分级管控 + 隐患排查治理两道防线，是《安全生产法》和 GB/T 33000 对企业的法定要求，需用系统留痕。
+  analogy: ''
+  related:
+  - M9-11
+  - M9-10
+  - M6-10
+- id: G-151
+  term: IAM / SSO
+  en: Identity and Access Management / Single Sign-On
+  cat: 安全合规
+  def: 统一身份认证与权限管理，全公司系统用一套账号登录、按角色授权、离职即回收权限，是等保和安全的必查项。
+  analogy: ''
+  related:
+  - M9-05
+  - M9-04
+  - M7-10
+- id: G-152
+  term: 标准成本
+  en: Standard Cost
+  cat: 财经管理
+  def: 按物料清单、工时、费率预先算出的产品"应然成本"，用于报价、核算差异和分析超支原因，制造业成本管理的核心方法。
+  analogy: ''
+  related:
+  - M10-02
+  - M2-16
+  - M1-07
+- id: G-153
+  term: 作业成本法 ABC
+  en: Activity-Based Costing
+  cat: 财经管理
+  def: 按实际作业活动分配间接费用，能避免"高产量产品背锅"的成本扭曲，适合多品种、小批量、定制化程度高的制造企业。
+  analogy: ''
+  related:
+  - M10-02
+  - M2-16
+  - M10-14
+- id: G-154
+  term: 月结
+  en: Month-end Closing
+  cat: 财经管理
+  def: 每月会计期末把未入账单据、在制品、库存、应收应付全部结清并出报表的过程，很多企业因业务单据滞后导致月结要拖好几天。
+  analogy: ''
+  related:
+  - M10-01
+  - M3-05
+  - M4-01
+- id: G-155
+  term: 全面预算
+  en: Comprehensive Budget
+  cat: 财经管理
+  def: 企业按年度编制的销售、生产、采购、费用、投资、资金等一整套预算，并在执行中对比分析、调整纠偏。
+  analogy: ''
+  related:
+  - M10-03
+  - M2-04
+  - M10-01
+- id: G-156
+  term: MTO 项目核算
+  en: Project Accounting
+  cat: 财经管理
+  def: 对 ETO/项目型制造按单个项目归集设计、采购、制造、安装成本，计算项目毛利与进度，是装备/工程类企业的核心财务能力。
+  analogy: ''
+  related:
+  - M12-12
+  - M10-02
+  - M10-12
+- id: G-157
+  term: 离散制造
+  en: Discrete Manufacturing
+  cat: 行业模式
+  def: 产品由零件装配而成、生产可中断可清点的制造方式（汽车、电子、机械、装备）。特点是 BOM 层级深、工艺路线离散、批次与序列号追溯要求高。
+  analogy: ''
+  related:
+  - M3-01
+  - M1-01
+  - M2-02
+- id: G-158
+  term: 流程制造
+  en: Process Manufacturing
+  cat: 行业模式
+  def: 连续或批次地通过混合、反应、分离改变物料形态的制造方式（化工、食品、药品、冶金）。特点是配方/批次管理、过程参数监控、合规验证要求极高。
+  analogy: ''
+  related:
+  - M7-02
+  - M1-16
+  - M12-08
+- id: G-159
+  term: 混合制造
+  en: Hybrid Manufacturing
+  cat: 行业模式
+  def: 同时有离散装配和流程加工两种形态（如食品的灌装包装、锂电池的涂布-叠片-组装），需要流程+离散两套能力衔接。
+  analogy: ''
+  related:
+  - M12-07
+  - M12-09
+  - M3-01
+- id: G-160
+  term: 项目型制造 ETO
+  en: Engineer-to-Order
+  cat: 行业模式
+  def: 按客户订单从头设计、单件或小批量生产的模式（大型装备、船舶、非标产线），项目进度、设计变更与成本核算是管理重点。
+  analogy: ''
+  related:
+  - M12-12
+  - M1-11
+  - M10-12
+- id: G-161
+  term: SMT 贴片
+  en: Surface Mount Technology
+  cat: 行业模式
+  def: 电子制造中把贴片元件高速贴到 PCB 上的工艺，涉及料站防错、贴片机、回流焊、AOI 检测，是典型的"高速+高混线"场景。
+  analogy: ''
+  related:
+  - M12-06
+  - M3-14
+  - M8-01
+- id: G-162
+  term: MTS 备货生产
+  en: Make-to-Stock
+  cat: 行业模式
+  def: 根据市场预测提前生产、备库存再卖给客户的模式（家电、快消、标准件），计划部门和库存优化的重点对象。
+  analogy: ''
+  related:
+  - M2-05
+  - M2-14
+  - M2-01
+- id: G-163
+  term: JIT / 精益生产
+  en: Just-In-Time / Lean
+  cat: 行业模式
+  def: 准时化生产，只在需要的时候、按需要的量、生产需要的产品，消除浪费、压缩库存。对供应链和信息化实时性要求极高。
+  analogy: ''
+  related:
+  - M3-01
+  - M4-05
+  - M2-07
+- id: G-164
+  term: 工业 4.0
+  en: Industry 4.0
+  cat: 行业模式
+  def: 德国提出的以信息物理系统（CPS）为核心的第四次工业革命概念，强调的是人机协同、柔性制造与实时互联，与国内"智能制造"高度重合。
+  analogy: ''
+  related:
+  - M7-07
+  - M8-05
+  - M12-16
+kpis:
+- id: K-01
+  name: BOM准确率
+  en: BOM Accuracy
+  cat: 研发设计
+  formula: BOM 准确率 = 抽检 BOM 中无误的字段/行数 ÷ 抽检总数 × 100%
+  unit: '%'
+  direction: up
+  caliber: 检查对象是"ERP/MES 实际使用的那份 BOM"：用量、单位、层级、生效日期、替代料是否与图纸/工艺一致；按行抽检比按整份抽检更能暴露问题。
+  pitfall: 只查 PLM 里的 BOM 不查发到车间的版本，就会出现"系统里对、车间按错的做"。BOM 一错，MRP 缺料、成本失真全跟着错。
+  systems:
+  - M1-01
+  - M1-02
+  - M1-03
+  - M1-06
+  - M1-07
+  - M1-09
+  - M1-14
+  - M7-09
+- id: K-02
+  name: 变更周期
+  en: Change Lead Time
+  cat: 研发设计
+  formula: 变更周期 = 从 ECN 提交到变更关闭（图纸/BOM/工艺/在制品处置全部完成）的平均自然日
+  unit: 天
+  direction: down
+  caliber: 建议分"设计变更"和"工艺变更"分开统计，并按客户发起/内部发起分类；关键是算到"关闭"而不是"审批通过"。
+  pitfall: 只统计审批时长不算执行时长，是最常见的"数字好看"。变更真正慢在"改了没通知到车间"和"在制品怎么处置没人拍板"。
+  systems:
+  - M1-01
+  - M1-02
+  - M1-06
+  - M1-07
+  - M1-08
+  - M1-10
+  - M1-11
+  - M1-12
+  - M1-14
+  - M1-16
+  - M1-18
+  - M3-04
+- id: K-03
+  name: NPI按期率
+  en: NPI On-Time Rate
+  cat: 研发设计
+  formula: NPI 按期率 = 按计划日期通过量产放行（SOP/PPAP）的新产品数 ÷ 计划放行总数 × 100%
+  unit: '%'
+  direction: up
+  caliber: '"按期"以项目立项时批准的 APQP 里程碑为准，中途变更计划需走变更审批，否则等于给自己放假。'
+  pitfall: 把"样件交付"当"量产放行"来算按期，会导致试产阶段的问题拖到量产爆发。
+  systems:
+  - M1-01
+  - M1-04
+  - M1-08
+  - M1-09
+  - M1-10
+  - M1-11
+  - M1-13
+  - M1-17
+  - M1-18
+  - M3-17
+  - M8-05
+- id: K-04
+  name: 研发项目按期率
+  en: R&D Project On-Time Rate
+  cat: 研发设计
+  formula: 研发项目按期率 = 按计划节点完成阶段评审的项目数 ÷ 在研项目总数 × 100%
+  unit: '%'
+  direction: up
+  caliber: 按阶段关口（Gate）是否通过来判定，不是按"项目还在进行中"就算；延期项目应记录原因分类（需求变更/资源不足/技术风险）。
+  pitfall: 只统计大项目不统计小改型，或者把延期项目从清单里"移出"，都是常见的自欺欺人。
+  systems:
+  - M1-01
+  - M1-03
+  - M1-04
+  - M1-09
+  - M1-10
+  - M1-11
+  - M1-13
+  - M3-17
+  - M5-07
+  - M10-12
+  - M12-12
+- id: K-05
+  name: 工程图纸发放准确率
+  en: Drawing Distribution Accuracy
+  cat: 研发设计
+  formula: 图纸发放准确率 = 现场抽查用图为有效版本且与系统一致的数量 ÷ 抽检数量 × 100%
+  unit: '%'
+  direction: up
+  caliber: 抽查对象是车间/检验现场正在使用的图纸、作业指导书；同时要看"作废图纸是否已回收"。
+  pitfall: 系统里版本是对的，不代表现场贴的是对的；只统计系统记录不做现场抽查，这项指标会永远 100%。
+  systems:
+  - M1-15
+- id: K-06
+  name: 预测准确率
+  en: Forecast Accuracy
+  cat: 计划供应链
+  formula: 预测准确率 = 1 - MAPE；MAPE = Σ|实际-预测| ÷ Σ实际 × 100%（按 SKU×周/月汇总）
+  unit: '%'
+  direction: up
+  caliber: 必须与预测提前期一致（如 1+2 个月的滚动预测），并区分新品与成熟品；按"数量"和"金额"两种口径结果可能完全不同。
+  pitfall: 用本月已经拿到的订单去"预测"本月的销量，是制造业预测里最大的作弊；看同比也要看偏差而非只看命中率。
+  systems:
+  - M2-04
+  - M2-05
+  - M11-02
+- id: K-07
+  name: 订单准时交付率
+  en: Order On-Time Delivery (OTD)
+  cat: 计划供应链
+  formula: OTD = 按承诺日期（或客户要求日期）及以前完成发货的订单行数 ÷ 总订单行数 × 100%
+  unit: '%'
+  direction: up
+  caliber: 口径三选一要和客户一致：按承诺日 / 按原始要求日 / 按首次承诺日。还要明确"订单行"还是"整单"，以及部分发货怎么算。
+  pitfall: 为了数字好看，计划员接到单后先报一个很晚的交期，OTD 就上去了，客户满意度却下降——必须同时看"交期长度"和"客户满意度"。
+  systems:
+  - M2-01
+  - M2-03
+  - M2-04
+  - M2-05
+  - M2-06
+  - M2-07
+  - M2-08
+  - M2-12
+  - M2-13
+  - M2-14
+  - M2-15
+  - M3-03
+  - M4-02
+  - M4-09
+  - M4-11
+  - M4-12
+  - M7-11
+  - M8-02
+  - M8-11
+  - M11-01
+  - M11-02
+  - M11-03
+  - M11-10
+  - M12-12
+  - M12-16
+- id: K-08
+  name: 计划达成率
+  en: Schedule Adherence
+  cat: 计划供应链
+  formula: 计划达成率 = 按计划日期完成生产订单数 ÷ 计划生产订单总数 × 100%
+  unit: '%'
+  direction: up
+  caliber: 看的是"按计划日期完成"，不是"完成了多少"。若计划频繁被改，要先统计"计划变更次数"再谈达成率。
+  pitfall: 把计划改到实际完成那天再算达成率，是计划部门的常见"改表大法"。
+  systems:
+  - M2-02
+  - M2-03
+  - M2-06
+  - M2-07
+  - M3-01
+  - M3-03
+  - M3-05
+- id: K-09
+  name: 产能利用率
+  en: Capacity Utilization
+  cat: 计划供应链
+  formula: 产能利用率 = 实际产出工时（或产量） ÷ 可用标准产能（可用时间×标准节拍） × 100%
+  unit: '%'
+  direction: up
+  caliber: 按工作中心/产线分别算，再汇总；可用产能要扣掉计划停机、保养、班次差异，但不应扣掉"没活干"的时间。
+  pitfall: 订单不足时忙着做库存把利用率做高，其实增加了呆滞库存；利用率不是越高越好，要看是否对应有效需求。
+  systems:
+  - M2-03
+  - M2-04
+  - M2-06
+  - M8-02
+- id: K-10
+  name: 物料齐套率
+  en: Material Kit Rate
+  cat: 计划供应链
+  formula: 物料齐套率 = 齐套的工单数 ÷ 应开工工单总数 × 100%（按开工前 24h 或 48h 快照统计）
+  unit: '%'
+  direction: up
+  caliber: '"齐套"要按工单的全部 BOM 行判断，含辅料和替代料允差；同时要统计"因缺料导致的停线/延期工时"。'
+  pitfall: 用"库存金额满足"替代"齐套"，会掩盖缺一颗专用螺钉卡住整单的问题。
+  systems:
+  - M2-02
+  - M2-12
+  - M3-17
+  - M4-05
+  - M4-10
+- id: K-11
+  name: 库存周转天数
+  en: Inventory Turnover Days
+  cat: 计划供应链
+  formula: 库存周转天数 = 平均库存金额 ÷ 期间出库成本 × 期间天数（常见：平均库存 ÷ 日销货成本）
+  unit: 天
+  direction: down
+  caliber: 分子用平均库存（期初+期末）/2，分母用销售成本（COGS）而非销售额；要分原材料、在制品、成品分别看。
+  pitfall: 通过年末集中冲销/延后入库来压低库存，天数好看但经营没变好；只算金额不算数量，会在涨价时误判。
+  systems:
+  - M2-01
+  - M2-02
+  - M2-05
+  - M2-13
+  - M2-14
+  - M3-12
+  - M4-01
+  - M4-03
+  - M4-10
+  - M6-06
+  - M10-02
+  - M11-06
+- id: K-12
+  name: 库存呆滞率
+  en: Slow-moving / Obsolete Inventory Rate
+  cat: 计划供应链
+  formula: 库存呆滞率 = 超过设定库龄（如 180/365 天）无出入库的库存金额 ÷ 总库存金额 × 100%
+  unit: '%'
+  direction: down
+  caliber: 需明确"呆滞"的判定条件（连续 N 天无出库且未来无需求），并按库龄分档（90/180/365/730 天）统计；要设置"计提减值"联动。
+  pitfall: 把呆滞库存换个库位或做一次象征性出库就能"洗白"库龄，必须用系统时间戳防住。
+  systems:
+  - M1-14
+  - M2-14
+  - M6-06
+- id: K-13
+  name: 订单处理周期
+  en: Order Processing Cycle Time
+  cat: 计划供应链
+  formula: 订单处理周期 = 从收到客户订单到订单确认（排入计划/下达生产）的平均小时数
+  unit: 小时
+  direction: down
+  caliber: 起止点要明确：接收时间→审核、信用、价格、交期确认完成并转生产订单；不含生产与运输时间。
+  pitfall: 把审批卡在人工手里却只统计"系统内时间"，会漏掉真实瓶颈；订单复杂（定制/配置化）的应分开统计。
+  systems:
+  - M2-08
+  - M11-04
+  - M11-10
+- id: K-14
+  name: 采购周期
+  en: Procurement Lead Time
+  cat: 计划供应链
+  formula: 采购周期 = 从采购申请批准到物料检验合格入库的平均天数（含询价、下单、到货、检验）
+  unit: 天
+  direction: down
+  caliber: 要按物料类别统计（标准件/定制件/进口件），并与供应商承诺的"订单确认→发货"时间分段对比，找出等待环节。
+  pitfall: 采购周期只算"下单到到货"就忽略了需求提报、审批和检验入库，实际备料时间会被严重低估。
+  systems:
+  - M2-09
+  - M2-11
+- id: K-15
+  name: 采购降本率
+  en: Procurement Cost Reduction
+  cat: 计划供应链
+  formula: 采购降本率 = （基准价 - 本期实际采购单价） ÷ 基准价 × 100%（按品类加权汇总）
+  unit: '%'
+  direction: up
+  caliber: 基准价要用"上年均价/预算价/市场指数"且价格可比（同规格、同付款条件、同运距）；要扣掉原材料价格指数波动的影响。
+  pitfall: 只统计降价的品类不统计涨价的，或者靠偷工减料/换低配来"降本"，最后质量和总成本买单。
+  systems:
+  - M2-09
+  - M2-10
+  - M2-16
+  - M4-07
+  - M5-10
+  - M8-11
+- id: K-16
+  name: 供应商准时交付率
+  en: Supplier On-Time Delivery
+  cat: 计划供应链
+  formula: 供应商 OTD = 按承诺到货日期（或要求日期）及以前交付的订单行数 ÷ 总订单行数 × 100%
+  unit: '%'
+  direction: up
+  caliber: 按供应商、按物料类别分别统计；明确是"按承诺日"还是"按需求日"，以及提前到货是否算准时（通常算但不鼓励）。
+  pitfall: 采购员帮供应商改承诺日期就能把数字做好看；要把"误期"与"供应商评价、配额分配"真正挂钩才有约束力。
+  systems:
+  - M2-09
+  - M2-10
+  - M2-11
+  - M2-13
+  - M4-08
+  - M4-10
+  - M5-10
+- id: K-17
+  name: 来料合格率
+  en: Incoming Quality Rate
+  cat: 计划供应链
+  formula: 来料合格率 = 来料检验合格批次数 ÷ 来料检验总批次 × 100%（或按数量/金额口径）
+  unit: '%'
+  direction: up
+  caliber: 按批次与按数量统计差异很大（一批 1 万件里坏 3 件 vs 一批 10 件坏 3 件）；建议同时考虑"免检供应商"的批次量。
+  pitfall: 把不合格品"让步接收"后仍记为合格，会让来料合格率虚高、问题在校内爆发。
+  systems:
+  - M2-10
+  - M5-02
+  - M5-04
+  - M5-10
+- id: K-18
+  name: OEE
+  en: Overall Equipment Effectiveness
+  cat: 生产执行
+  formula: OEE = 可用率(A) × 性能率(P) × 质量率(Q) = 实际合格产出 ÷ 理论最大合格产出
+  unit: '%'
+  direction: up
+  caliber: A = 运行时间 ÷ 计划生产时间（计划时间通常扣掉计划停机）；P = (实际产量 × 理论节拍) ÷ 运行时间；Q = 合格品 ÷ 总产出。三个因子必须同一时间段、同一设备、同一口径。
+  pitfall: 最常见的作弊是把"计划生产时间"缩短、把"故障时间"记成"计划停机"；还有只报瓶颈设备的 OEE；世界级 OEE 约 85%，汽车行业常用 80%+ 为标杆。
+  systems:
+  - M3-01
+  - M3-02
+  - M3-10
+  - M3-12
+  - M3-19
+  - M6-04
+  - M7-01
+  - M7-03
+  - M7-11
+  - M8-05
+  - M12-01
+  - M12-02
+  - M12-05
+  - M12-10
+  - M12-15
+  - M12-16
+- id: K-19
+  name: TEEP
+  en: Total Effective Equipment Performance
+  cat: 生产执行
+  formula: TEEP = 负载率 × OEE = 实际合格产出 ÷ 日历时间下的理论最大产出
+  unit: '%'
+  direction: up
+  caliber: TEEP 把"计划停机、班次闲置、无订单"也算损失，反映设备资产被真正利用的程度；OEE 只看计划时间内，TEEP 看 24 小时×365 天。
+  pitfall: 拿 OEE 去评估"要不要买新设备"会出错——OEE 高但 TEEP 低说明产能还有富余；两个指标要一起看。
+  systems:
+  - M3-10
+- id: K-20
+  name: 设备可用率
+  en: Equipment Availability
+  cat: 生产执行
+  formula: 设备可用率 = （计划生产时间 - 停机时间） ÷ 计划生产时间 × 100%
+  unit: '%'
+  direction: up
+  caliber: 停机时间含故障停机、换型、等料、等工艺、质量调整；不同企业口径不同，必须在同一套系统里固定定义。
+  pitfall: 把换型、等料时间不计入停机，会让设备可用率虚高、OEE 失真。
+  systems:
+  - M1-05
+  - M3-06
+  - M3-10
+  - M3-13
+  - M4-02
+  - M4-03
+  - M4-04
+  - M6-01
+  - M6-02
+  - M6-03
+  - M6-05
+  - M6-06
+  - M7-03
+  - M7-04
+  - M8-05
+  - M8-09
+  - M11-09
+  - M12-05
+  - M12-14
+- id: K-21
+  name: 设备故障停机时间
+  en: Unplanned Downtime
+  cat: 生产执行
+  formula: 故障停机时间 = Σ(设备非计划停机事件的结束时间-开始时间)
+  unit: 小时
+  direction: down
+  caliber: 以 Andon/MDC 自动记录的时间为准，并区分"设备故障、模具故障、动力故障、质量调整、待料"。
+  pitfall: 靠维修工事后手填"停了几分钟"误差极大；没有设备联网时至少要有工位报修与恢复时间打卡。
+  systems:
+  - M6-02
+  - M6-05
+  - M6-11
+- id: K-22
+  name: 节拍达成率
+  en: Takt Attainment
+  cat: 生产执行
+  formula: 节拍达成率 = 实际产出节拍（或净生产速度） ÷ 客户需求节拍 × 100%
+  unit: '%'
+  direction: up
+  caliber: 节拍 = 可用生产时间 ÷ 客户需求量；实际节拍 = 可用时间 ÷ 实际产量。关注瓶颈工序的节拍达成率最有意义。
+  pitfall: 拿理论节拍而不是客户需求节拍做分母，或者只统计满负荷的理想班次，都会让结果失去参考价值。
+  systems:
+  - M1-06
+  - M1-07
+  - M1-17
+  - M3-04
+  - M3-05
+  - M3-11
+  - M3-20
+- id: K-23
+  name: 换型时间
+  en: Changeover Time
+  cat: 生产执行
+  formula: 换型时间 = 上一件最后一件合格品产出到下一件第一件合格品产出的时间（含换模、调机、首件确认）
+  unit: 分钟
+  direction: down
+  caliber: 必须包含首件确认时间，否则只算了"换模"没算"调机"；建议同时统计换型频次与平均换型时间（SMED 改善前后对比）。
+  pitfall: 只统计"换模动作"本身，把调机和首件检验时间挪到别的科目，会让改善成果大打折扣却看不出来。
+  systems:
+  - M1-05
+  - M1-17
+  - M2-03
+  - M3-03
+  - M3-10
+  - M3-12
+  - M3-13
+  - M8-02
+  - M12-06
+  - M12-13
+- id: K-24
+  name: 一次交检合格率
+  en: First Time Through / First Pass Yield
+  cat: 生产执行
+  formula: 一次交检合格率 = 首次送检即合格的批次（或数量） ÷ 送检总批次（或数量） × 100%
+  unit: '%'
+  direction: up
+  caliber: '"一次"指无需返工、返修、降级处理的第一次检验结果；同时统计"直通率"（全工序不返工）更好。'
+  pitfall: 允许"返工后合格"算进一次合格，或用"最终合格率"冒充一次合格率，是质量报告最常见的注水点。
+  systems:
+  - M1-05
+  - M1-08
+  - M1-12
+  - M1-16
+  - M3-01
+  - M3-04
+  - M3-07
+  - M3-13
+  - M3-14
+  - M3-16
+  - M3-18
+  - M5-02
+  - M5-06
+  - M5-13
+  - M5-15
+  - M5-16
+  - M7-02
+  - M7-04
+  - M8-03
+  - M8-13
+  - M12-13
+  - M12-14
+- id: K-25
+  name: 直通率
+  en: First Pass Yield (Rolled Throughput Yield)
+  cat: 生产执行
+  formula: 直通率 = 各工序一次通过率的乘积（或：全工序无返工产品数 ÷ 投入数 × 100%）
+  unit: '%'
+  direction: up
+  caliber: 按产品族/型号统计；要把返工、返修、报废全部视为失败，返工产品第二次通过的不算"直通"。
+  pitfall: 用最终检验合格率代替直通率，会把每道工序 90% 合格、合起来 0.9^n 的隐藏损失藏起来。
+  systems:
+  - M12-06
+  - M12-07
+- id: K-26
+  name: 良率
+  en: Yield
+  cat: 质量
+  formula: 良率 = 合格品数（或合格面积/合格电芯数） ÷ 投入数 × 100%；多工序时按工序分别统计并做良率损失帕累托
+  unit: '%'
+  direction: up
+  caliber: 电子/半导体/锂电常用"综合良率 = 各工序良率相乘"或"最终良率 = 入库合格数 ÷ 投料数"；要明确是否包含返工后合格的。
+  pitfall: 只报最终良率不报分段良率，就找不到"哪道工序在漏水"；把试产/工程批数据与量产混在一起算，会让数字好看但失真。
+  systems:
+  - M12-03
+  - M12-04
+- id: K-27
+  name: 报废率
+  en: Scrap Rate
+  cat: 生产执行
+  formula: 报废率 = 报废数量（或金额） ÷ 总投入数量（或金额） × 100%
+  unit: '%'
+  direction: down
+  caliber: 区分"报废"与"返工"，按工序、按原因、按物料价值分别统计；金额口径要用标准成本。
+  pitfall: 把可以返修的算成报废来凑数、或者只统计成品报废不统计半成品报废，都会误导改善方向。
+  systems:
+  - M3-16
+  - M5-03
+  - M5-08
+  - M5-11
+  - M5-13
+  - M5-14
+  - M5-16
+  - M8-01
+  - M8-03
+  - M12-01
+  - M12-03
+  - M12-04
+  - M12-05
+  - M12-07
+  - M12-09
+  - M12-13
+  - M12-14
+- id: K-28
+  name: 返工率
+  en: Rework Rate
+  cat: 生产执行
+  formula: 返工率 = 返工数量（或工时） ÷ 总产出数量（或总工时） × 100%
+  unit: '%'
+  direction: down
+  caliber: 按返工原因分类（工艺、设备、物料、人为），返工工时须走报工单，否则无法计入成本与统计。
+  pitfall: 返工常被车间"私下做掉"不进系统，数据缺失；并且返工占用的产能会挤压交付，必须计入 OEE 的损失。
+  systems:
+  - M5-08
+  - M5-11
+- id: K-29
+  name: 生产周期
+  en: Manufacturing Cycle Time
+  cat: 生产执行
+  formula: 生产周期 = 从工单开工（首道工序开始）到完工入库的平均自然时间；另一种口径是从投料到完工的 Lead Time
+  unit: 天/小时
+  direction: down
+  caliber: 区分"加工时间"与"排队等待时间"；典型工厂 90% 以上的周期是等待，真正加工时间不到 10%。
+  pitfall: 只算加工工时不算等待时间，会让人误以为周期已经压到极限，实际还有巨大的在制品压缩空间。
+  systems:
+  - M3-01
+  - M3-06
+  - M3-07
+  - M3-11
+  - M12-01
+- id: K-30
+  name: 在制品周转
+  en: WIP Turnover
+  cat: 生产执行
+  formula: 在制品周转天数 = 平均在制品金额（或数量） ÷ 期间完工成本 × 期间天数
+  unit: 天
+  direction: down
+  caliber: 在制品要按工序统计，找到堆积点（常是热处理、喷涂、检测等批量工序之间）；同时看 WIP 数量与工单数量。
+  pitfall: 把在制品"完工入库"后就当没了，不统计已下工单未报工的部分，会低估实际的 WIP 积压。
+  systems:
+  - M3-07
+  - M4-05
+- id: K-31
+  name: 人均产值
+  en: Revenue per Employee
+  cat: 生产执行
+  formula: 人均产值 = 期间工业总产值（或营业收入） ÷ 期间平均在册人数
+  unit: 万元/人
+  direction: up
+  caliber: 人数含劳务派遣/外包用工才准确；按工厂/车间分别看更能反映真实人效，避免总部费用混入销售口径。
+  pitfall: 人均产值高不一定效率高（产品单价高也会拉高），应结合"单位工时产出""直接人工占比"一起看。
+  systems:
+  - M3-05
+  - M3-11
+  - M3-18
+  - M4-06
+  - M8-04
+  - M8-06
+  - M8-07
+  - M8-09
+  - M10-07
+  - M10-08
+  - M10-15
+- id: K-32
+  name: Cpk
+  en: Process Capability Index
+  cat: 质量
+  formula: Cpk = min[(USL - μ) ÷ 3σ, (μ - LSL) ÷ 3σ]；Cp = (USL - LSL) ÷ 6σ
+  unit: —
+  direction: up
+  caliber: 需过程稳定（受控）且数据近似正态；至少 25 组、100 个以上数据；汽车行业 PPAP 通常要求 Cpk ≥ 1.33，安全/关键特性 ≥ 1.67（或 Ppk ≥ 1.67）。
+  pitfall: 只挑好的一段数据算 Cpk，或者把规格限放宽来"提能力"；σ 用总体标准差还是样本标准差（n-1）会差一点，但别混用。
+  systems:
+  - M5-03
+  - M5-04
+  - M12-04
+- id: K-33
+  name: 客户PPM
+  en: Customer PPM
+  cat: 质量
+  formula: 客户 PPM = 客户处发现的不合格品数量 ÷ 交付总数量 × 1,000,000
+  unit: PPM
+  direction: down
+  caliber: 以客户正式抱怨/退货/索赔记录为准（含 0 公里故障和保修期内故障），按零件号、按客户分别统计；目标通常为个位数到百位 PPM。
+  pitfall: 只统计客户发回正式投诉的，不统计客户现场挑出来退回的，PPM 会漂亮但不真实。
+  systems:
+  - M3-08
+  - M3-09
+  - M3-14
+  - M5-01
+  - M5-02
+  - M5-03
+  - M5-04
+  - M5-05
+  - M5-09
+  - M5-12
+  - M5-13
+  - M5-14
+  - M5-16
+  - M8-01
+  - M11-07
+  - M12-03
+  - M12-06
+  - M12-07
+- id: K-34
+  name: 客户投诉率
+  en: Customer Complaint Rate
+  cat: 质量
+  formula: 客户投诉率 = 期间客户投诉件数（或次数） ÷ 期间交付批次数（或数量） × 100%
+  unit: '%'
+  direction: down
+  caliber: 明确"投诉"的计入标准（书面/电话/邮件/口头），并区分质量投诉与交付投诉；建议同时看"重复投诉率"。
+  pitfall: 只统计"正式 8D"的投诉、把电话抱怨排除在外，会让改进机会全部溜走。
+  systems:
+  - M1-12
+  - M1-15
+  - M1-18
+  - M2-08
+  - M3-08
+  - M3-09
+  - M3-14
+  - M3-15
+  - M3-18
+  - M4-09
+  - M4-11
+  - M4-12
+  - M5-05
+  - M5-06
+  - M5-07
+  - M5-09
+  - M5-12
+  - M7-14
+  - M11-01
+  - M11-04
+  - M11-07
+  - M11-08
+  - M11-11
+  - M11-12
+  - M12-08
+  - M12-09
+- id: K-35
+  name: 客户满意度
+  en: Customer Satisfaction
+  cat: 质量
+  formula: 客户满意度 = 满意/非常满意的受访客户数 ÷ 有效问卷总数 × 100%（或平均分口径）
+  unit: '%'
+  direction: up
+  caliber: 需覆盖质量、交付、价格、服务、技术响应等维度，并确保样本覆盖主要客户与关键决策人；建议与 NPS（净推荐值）并用。
+  pitfall: 只调查关系好的客户、只问"您满意吗"，结果必然高分但无意义。
+  systems:
+  - M11-05
+  - M11-06
+  - M11-08
+  - M11-09
+  - M11-10
+  - M11-11
+- id: K-36
+  name: 批次一致性
+  en: Batch Consistency
+  cat: 质量
+  formula: 批次一致性 = 同产品不同批次关键质量特性落在规格中心附近（或 Cpk 达标）的批次比例
+  unit: '%'
+  direction: up
+  caliber: 常用批间极差、批内方差、关键特性均值漂移来度量；流程行业（制药、食品、锂电材料）尤为关键。
+  pitfall: 只看"批批合格"而不看批间波动大小，会忽略客户使用端抱怨的"这批和上批不太一样"。
+  systems:
+  - M1-16
+- id: K-37
+  name: 质量成本率
+  en: Cost of Quality Ratio
+  cat: 质量
+  formula: 质量成本率 = （预防成本 + 鉴定成本 + 内部失败成本 + 外部失败成本） ÷ 营业收入 × 100%
+  unit: '%'
+  direction: down
+  caliber: 推荐用"不合格代价"视角：把返工、报废、索赔、售后、超额检验都归集到质量成本，避免只统计质量部费用。
+  pitfall: 只把质检员工资当"质量成本"，会让预防投入显得无用；外部失败成本（客户索赔、召回）往往在一年后才浮现。
+  systems:
+  - M2-16
+  - M3-16
+  - M5-01
+  - M5-08
+  - M5-11
+  - M5-14
+  - M10-02
+- id: K-38
+  name: 实验室报告周期
+  en: Lab Report Turnaround Time
+  cat: 质量
+  formula: 报告周期 = Σ(报告批准时间 - 样品接收时间) ÷ 报告总数
+  unit: 天
+  direction: down
+  caliber: 按检测类型（理化/微生物/环境/可靠性）分别统计，并统计超期率与返工率（样品需重做）。
+  pitfall: 只算检测时间不算审批等待，或者把"报告草稿"当完成，会让客户实际收到的报告日期被打折扣。
+  systems:
+  - M1-13
+  - M5-06
+- id: K-39
+  name: 检验效率
+  en: Inspection Efficiency
+  cat: 质量
+  formula: 检验效率 = 检验合格判定数量 ÷ 检验总工时（或：单批平均检验时长）
+  unit: 件/工时
+  direction: up
+  caliber: 在不同检验方式（全检/抽检/自动检测）之间不可直接比；要与漏检率一起看，否则"放水提速"也能让效率变高。
+  pitfall: 为了提高检验效率而降低抽样量，短期数字变好，长期客户 PPM 爆表。
+  systems:
+  - M5-15
+- id: K-40
+  name: 追溯完成时间
+  en: Traceability Response Time
+  cat: 质量
+  formula: 追溯完成时间 = 从发起追溯（如客诉/召回）到输出完整"成品→批次→原料→设备→人员→客户"清单的时间
+  unit: 分钟/小时
+  direction: down
+  caliber: 常用"模拟召回演练"来测：随机抽一个成品序列号，看多久能查清全部正向与反向链路；目标是分钟级。
+  pitfall: 用 Excel 台账做的追溯，纸面上有但真要查时 2 天也拉不全；这项指标必须靠演练而不是靠文档。
+  systems:
+  - M3-08
+  - M3-09
+  - M5-12
+  - M7-14
+  - M11-12
+  - M12-09
+- id: K-41
+  name: 漏检率
+  en: Escape Rate / Escape Defect Rate
+  cat: 质量
+  formula: 漏检率 = 后工序或客户发现的不合格数 ÷ 已检验放行总数 × 100%（或 PPM）
+  unit: PPM
+  direction: down
+  caliber: 按检测工序（IQC/IPQC/OQC）分别算；与"检验效率"是一对，必须同时改进。
+  pitfall: 把漏检全部归咎于检验员"不认真"，而不看检验方法与标准是否清晰，是改进最常失败的原因。
+  systems:
+  - M8-01
+- id: K-42
+  name: 保修成本率
+  en: Warranty Cost Ratio
+  cat: 质量
+  formula: 保修成本率 = 期间保修索赔支出（含备件、人工、物流） ÷ 期间营业收入 × 100%
+  unit: '%'
+  direction: down
+  caliber: 按产品线、批次、故障代码归类；要区分"保修"与" goodwill 善意索赔"，并跟踪保修准备金计提与索赔回收率。
+  pitfall: 只看到财务的索赔付款，不看整车厂/客户的故障率与索赔件分析（FRACAS），就无法反馈到设计改进。
+  systems:
+  - M5-07
+  - M11-05
+  - M11-07
+- id: K-43
+  name: MTBF
+  en: Mean Time Between Failures
+  cat: 设备能源
+  formula: MTBF = 设备累计运行时间 ÷ 故障次数
+  unit: 小时
+  direction: up
+  caliber: 统计周期与故障定义要固定（是否算短暂停机、是否含计划维修）；按设备类型/关键设备分组更有意义。
+  pitfall: 把"修好了但反复小故障"不记为故障，MTBF 就会虚高；MTBF 高不代表可用率高（可能是维修太慢）。
+  systems:
+  - M6-02
+  - M6-03
+  - M6-05
+  - M6-11
+- id: K-44
+  name: MTTR
+  en: Mean Time To Repair
+  cat: 设备能源
+  formula: MTTR = 累计故障修复时间 ÷ 故障次数（从报修到恢复运行，含等待备件与诊断时间）
+  unit: 小时
+  direction: down
+  caliber: 把"等待备件时间""等待审批时间"单独拆出来统计，才能知道该优化备件库存还是派工流程。
+  pitfall: 从维修工到达现场才开始计时，会隐藏掉报修派单环节的延误。
+  systems:
+  - M6-02
+  - M6-11
+  - M8-06
+- id: K-45
+  name: 维修成本
+  en: Maintenance Cost
+  cat: 设备能源
+  formula: 维修成本 = 人工 + 备件 + 外委维修 + 停机损失（建议单列），可按设备/车间/单位产值拆解
+  unit: 元
+  direction: down
+  caliber: 分"计划维修成本"和"非计划维修成本"，后者是衡量设备管理水平的更关键指标；备件按领用计价不是采购计价。
+  pitfall: 只算备件不算人工和停机损失，会让"坏了再修"看起来比"预防维护"还便宜。
+  systems:
+  - M6-01
+- id: K-46
+  name: 维修响应时间
+  en: Maintenance Response Time
+  cat: 设备能源
+  formula: 维修响应时间 = 从报修（Andon/工单创建）到维修人员到达现场（或开始处理）的平均时间
+  unit: 分钟
+  direction: down
+  caliber: 按急迫等级（A/B/C 类）分别设目标值（如 A 类 15 分钟、B 类 2 小时），超时自动升级。
+  pitfall: 只算"平均响应"不算"最慢的那几单"，会掩盖关键设备长时间无人响应的问题。
+  systems:
+  - M8-04
+  - M8-06
+- id: K-47
+  name: 设备联网率
+  en: Equipment Connectivity Rate
+  cat: 设备能源
+  formula: 设备联网率 = 已联网并能稳定上传数据的设备数 ÷ 应联网的关键设备数 × 100%（建议按"关键设备"口径，而非所有设备）
+  unit: '%'
+  direction: up
+  caliber: 要定义"稳定上传"（如连续 7 天在线率≥95%）；不同型号 PLC 的协议支持度不同，老设备要算改造成本。
+  pitfall: 只统计"接了网关"不统计"数据是否真在上传"，联网率会虚高；全厂 10 年以上的老旧设备全联网往往 ROI 极低，应聚焦关键瓶颈设备。
+  systems:
+  - M6-04
+  - M7-01
+  - M7-05
+  - M7-07
+  - M7-13
+  - M7-15
+  - M9-02
+  - M9-03
+  - M9-15
+  - M12-02
+- id: K-48
+  name: 资产利用率
+  en: Asset Utilization
+  cat: 设备能源
+  formula: 资产利用率 = 资产实际产出时间（或产值） ÷ 资产可用时间（或设计产能） × 100%
+  unit: '%'
+  direction: up
+  caliber: 与 TEEP 类似但更偏财务视角，可分设备/厂房/模具/检测设备；要考虑资产折旧年限与利用率的关系。
+  pitfall: 为了"利用率"盲目接低毛利订单，不如让设备适度闲置；高利用率不等于高回报。
+  systems:
+  - M6-01
+- id: K-49
+  name: 特种设备检验合格率
+  en: Special Equipment Inspection Pass Rate
+  cat: 设备能源
+  formula: 特种设备检验合格率 = 按期检验合格的特种设备台数 ÷ 应检特种设备总台数 × 100%
+  unit: '%'
+  direction: up
+  caliber: 必须与"按期检验率"一起看，检验不合格但已整改合格的要有闭环记录；到期未检属于重大安全隐患。
+  pitfall: 只统计"检验合格"不统计"超期未检"，会发生某台设备压根没去检验也在分母之外的情况。
+  systems:
+  - M6-10
+- id: K-50
+  name: 能耗单耗
+  en: Energy Intensity
+  cat: 设备能源
+  formula: 能耗单耗 = 期间综合能耗（折标煤 kgce 或 kWh） ÷ 期间合格产出量（件/吨/万元产值）
+  unit: kgce/件 或 kWh/吨
+  direction: down
+  caliber: 按能源品种（电、天然气、蒸汽、水）分别折算，按车间/产线/主要设备分项统计；产量波动大时要看"空载能耗"占比。
+  pitfall: 只报总量不报单耗，产量下降时能耗自然下降但能效并未改善；另外要扣掉非生产用能（办公、照明、宿舍）。
+  systems:
+  - M6-07
+  - M6-08
+  - M6-09
+  - M7-02
+  - M8-03
+  - M8-10
+  - M12-07
+  - M12-10
+  - M12-11
+- id: K-51
+  name: 能源成本占比
+  en: Energy Cost Ratio
+  cat: 设备能源
+  formula: 能源成本占比 = 期间能源费用 ÷ 期间制造总成本（或营业收入） × 100%
+  unit: '%'
+  direction: down
+  caliber: 要用实际结算电价（含峰谷平、需量费）而不是平均电价，分品种看结构（电 vs 气 vs 蒸汽）。
+  pitfall: 把能源费用摊到"制造费用"里不单列，就没人真正对能耗负责。
+  systems:
+  - M6-07
+  - M8-10
+- id: K-52
+  name: 碳排放强度
+  en: Carbon Emission Intensity
+  cat: 设备能源
+  formula: 碳排放强度 = 期间温室气体排放总量（范围1+范围2，tCO2e） ÷ 期间合格产出（吨/件/万元产值）
+  unit: tCO2e/吨 或 /万元
+  direction: down
+  caliber: 按 GHG Protocol：范围1（燃料燃烧、工艺过程）+ 范围2（外购电/热）；出口企业还需算范围3（原材料、运输等）。
+  pitfall: 只算电不算天然气/工艺排放，或用电网全国平均因子替代区域因子，会让碳数据严重失真；碳排数据要和能源计量账单对得上。
+  systems:
+  - M6-07
+  - M6-09
+  - M8-10
+  - M9-09
+- id: K-53
+  name: 装置平稳率
+  en: Plant Stability Rate
+  cat: 设备能源
+  formula: 装置平稳率 = 关键工艺参数（温度、压力、流量等）处于控制范围内的运行时间 ÷ 总运行时间 × 100%
+  unit: '%'
+  direction: up
+  caliber: 流程行业（化工、冶金、制药）核心指标：按关键控制回路统计越限次数与时长，与 APC/DCS 报警数据联动。
+  pitfall: 把控制限设得过宽或频繁报警"刷掉"，平稳率好看但实际波动大；要与报警管理（ISA-18.2）和 SPC 一起看。
+  systems:
+  - M7-02
+  - M12-11
+- id: K-54
+  name: 排放达标率
+  en: Emission Compliance Rate
+  cat: 设备能源
+  formula: 排放达标率 = 达标排放的监测时段（或次数） ÷ 总监测时段（或次数） × 100%
+  unit: '%'
+  direction: up
+  caliber: 以环保在线监测（CEMS/VOCs）数据为准，废水、废气、噪声分项统计；超标要对应整改与处罚记录。
+  pitfall: 只统计自己手工检测的数据不统计在线监测，容易漏掉夜间和异常工况的真实排放。
+  systems:
+  - M9-09
+- id: K-55
+  name: 库存准确率
+  en: Inventory Accuracy
+  cat: 仓储物流
+  formula: 库存准确率 = 账实一致的库位/物料（SKU）数 ÷ 盘点总库位/物料数 × 100%（按数量与按金额分别算）
+  unit: '%'
+  direction: up
+  caliber: 通常用循环盘点（Cycle Counting）而非年度大盘：A 类物料盘点频次更高；判定"一致"的容差要事先定义。
+  pitfall: 年度盘点前临时找平、把差异记成"损耗"抹掉，都是库存准确率的常见"化妆术"。
+  systems:
+  - M2-01
+  - M2-11
+  - M2-12
+  - M3-15
+  - M4-01
+  - M4-02
+  - M4-03
+  - M4-04
+  - M4-06
+  - M4-07
+  - M4-08
+  - M7-09
+- id: K-56
+  name: 发货准确率
+  en: Shipping Accuracy
+  cat: 仓储物流
+  formula: 发货准确率 = 无差错发货订单行数 ÷ 总发货订单行数 × 100%（差错含错发、漏发、多发、单据错）
+  unit: '%'
+  direction: up
+  caliber: 看"客户收到后确认无误"的最终结果，而不仅是"系统校验通过"；要统计错误类型与成本。
+  pitfall: 出库扫描 100% 通过但客户签收后发现发错型号，说明"准确率"只验了数量没验型号/配置。
+  systems:
+  - M4-01
+  - M4-06
+  - M4-12
+- id: K-57
+  name: 配送及时率
+  en: Delivery to Line On-Time Rate
+  cat: 仓储物流
+  formula: 配送及时率 = 按计划时间窗送达线边工位的配送次数 ÷ 总配送次数 × 100%
+  unit: '%'
+  direction: up
+  caliber: 要按工位/产线、按时间窗（如提前 15 分钟或准点 ±5 分钟）判定；同时统计因配送不及时导致的线边停线次数。
+  pitfall: 用"平均配送提前量"向好，会让库存堆在线边；应看"停线次数"和"线边库存金额"。
+  systems:
+  - M4-04
+  - M4-05
+- id: K-58
+  name: 运费单耗成本
+  en: Freight Cost per Unit
+  cat: 仓储物流
+  formula: 运费单耗成本 = 期间总运输费用 ÷ 期间发货总重量（或总件数/总金额）
+  unit: 元/吨 或 元/件
+  direction: down
+  caliber: 按运输方式（整车/零担/快递）、客户区域、承运商分别统计；要含回程空驶与加急费用。
+  pitfall: 只算干线运费不含加急、仓储和破损，运费单耗就会"被优化"；要结合客户服务水平一起看。
+  systems:
+  - M4-09
+- id: K-59
+  name: 主数据准确率
+  en: Master Data Accuracy
+  cat: 数据集成
+  formula: 主数据准确率 = 抽检无误的主数据记录数 ÷ 抽检记录总数 × 100%（物料、客户、供应商、BOM 等分别统计）
+  unit: '%'
+  direction: up
+  caliber: 抽样要覆盖各业务系统里的实际使用版本（不是只查 MDM 库），并检查关键字段（编码、描述、分类、计量单位、状态）。
+  pitfall: 只统计"必填字段填了"就算准确，不看字段值是否正确（如物料名称与规格不符），等于把空填当正确。
+  systems:
+  - M3-02
+  - M3-19
+  - M7-09
+  - M7-12
+  - M12-17
+- id: K-60
+  name: 数据采集完整率
+  en: Data Collection Completeness
+  cat: 数据集成
+  formula: 数据采集完整率 = 实际采集到的有效点位×时间段 ÷ 应采集点位×时间段 × 100%
+  unit: '%'
+  direction: up
+  caliber: 按点位等级（关键工艺参数/一般参数）分别统计；"有效"指非空、非恒定值、在合理量程内。
+  pitfall: 网关在线就算"采集成功"，但数据全是 0 或断线前的旧值；要加数据质量规则（超范围、突变、恒定值检测）。
+  systems:
+  - M3-20
+  - M5-15
+  - M6-04
+  - M6-08
+  - M7-01
+  - M7-03
+  - M7-05
+  - M7-06
+  - M7-07
+  - M7-08
+  - M7-12
+  - M7-13
+  - M12-02
+  - M12-15
+  - M12-17
+- id: K-61
+  name: 接口成功率
+  en: Interface Success Rate
+  cat: 数据集成
+  formula: 接口成功率 = 成功调用的接口次数 ÷ 总调用次数 × 100%（按接口、按日统计）
+  unit: '%'
+  direction: up
+  caliber: 要区分"调用成功"（HTTP 200）与"业务成功"（数据真正写入并生效）；接口失败要能自动重试并告警。
+  pitfall: 只统计定时批量接口、不统计实时接口；或者把失败重试成功的只算最终成功，掩盖了不稳定。
+  systems:
+  - M3-02
+  - M3-19
+  - M7-05
+  - M7-07
+  - M7-08
+  - M7-10
+  - M7-13
+  - M8-08
+- id: K-62
+  name: 接口平均恢复时间
+  en: Interface MTTR
+  cat: 数据集成
+  formula: 接口 MTTR = Σ(接口故障恢复时间 - 故障发生时间) ÷ 故障次数
+  unit: 分钟
+  direction: down
+  caliber: 按接口重要等级（P0 关键/P1 重要/P2 一般）分开设目标；要和告警发现时间一起看（发现慢比修复慢更致命）。
+  pitfall: 没有监控时，接口挂了几天都没人知道；只统计"报修后修复时间"会严重低估实际影响。
+  systems:
+  - M7-10
+- id: K-63
+  name: 系统可用率
+  en: System Availability
+  cat: 数据集成
+  formula: 系统可用率 = （总时间 - 不可用时间） ÷ 总时间 × 100%（计划维护窗口可单独说明）
+  unit: '%'
+  direction: up
+  caliber: 按系统分别统计，以用户视角（能否登录、核心功能是否可用）为准；关键系统（MES/ERP/SCADA）目标 99.9% 以上。
+  pitfall: 把计划停机算进"不可用"或干脆不算，两种极端都存在；要如实区分"计划维护"与"非计划中断"。
+  systems:
+  - M7-06
+  - M7-10
+  - M7-15
+  - M8-12
+  - M9-01
+  - M9-02
+  - M9-03
+  - M9-05
+  - M9-14
+  - M9-15
+- id: K-64
+  name: 报表按时率
+  en: Report On-Time Delivery Rate
+  cat: 数据集成
+  formula: 报表按时率 = 按承诺时间生成的报表数 ÷ 应生成报表总数 × 100%
+  unit: '%'
+  direction: up
+  caliber: 要定义"按时"的时间点（如每日 8:00 前），并追踪"数据延迟导致报表迟到"的根因。
+  pitfall: 报表出来了但数据是昨天的、或者财务月结后要重算，按时率 100% 也没有意义。
+  systems:
+  - M7-08
+  - M7-11
+  - M7-12
+- id: K-65
+  name: 月结周期
+  en: Month-end Close Cycle
+  cat: 数据集成
+  formula: 月结周期 = 从会计期间结束日到财务报表（含合并）正式出具的工作日天数
+  unit: 天
+  direction: down
+  caliber: 从月末最后一天到 CFO 签字出具报表为准；要拆成"业务关账→成本计算→账务处理→报表编制→审核"各段找瓶颈。
+  pitfall: 报表先出后改、月月重述，或者把库存差异调到"待处理"，是制造业月结的常见顽疾。
+  systems:
+  - M2-01
+  - M8-07
+  - M10-01
+  - M10-03
+  - M10-04
+  - M10-05
+  - M10-06
+  - M10-10
+  - M10-11
+  - M10-13
+  - M10-14
+- id: K-66
+  name: 预算执行偏差
+  en: Budget Variance
+  cat: 数据集成
+  formula: 预算执行偏差 = （实际发生额 - 预算额） ÷ 预算额 × 100%（可按费用类、资本性支出、部门分别统计）
+  unit: '%'
+  direction: down（绝对偏差）
+  caliber: 建议同时看"超支"与"大幅低于预算"两种偏差，并区分"时间性差异（进度提前/滞后）"与"永久性差异"。
+  pitfall: 年底突击花钱把预算用掉、或者预算编制时"宽打窄用"，偏差小但资源浪费。
+  systems:
+  - M10-01
+  - M10-03
+  - M10-05
+  - M10-12
+  - M10-14
+  - M12-16
+- id: K-67
+  name: 费用报销周期
+  en: Expense Reimbursement Cycle Time
+  cat: 数据集成
+  formula: 费用报销周期 = 从员工提交报销单到款项到账（或审批完成）的平均工作日
+  unit: 天
+  direction: down
+  caliber: 分段统计：员工提交→领导审批→财务审核→付款；差旅类与日常费用分开看，目标通常是 3-5 个工作日。
+  pitfall: 只算"财务审核时长"不算领导审批和付款，问题其实卡在前端审批没人管。
+  systems:
+  - M8-07
+  - M10-01
+  - M10-03
+  - M10-05
+  - M10-09
+- id: K-68
+  name: 合规处罚次数
+  en: Compliance Penalties Count
+  cat: 数据集成
+  formula: 合规处罚次数 = 期间因安全、环保、质量、税务、消防等被监管部门处罚的次数（及金额）
+  unit: 次
+  direction: down
+  caliber: 按领域（安监、环保、市场监管、税务）统计，并跟踪整改闭环率；目标是零处罚，任何一次都属于重大事件。
+  pitfall: 不统计"口头警告""责令整改"就不完整；只统计大额处罚会掩盖隐患。
+  systems:
+  - M2-15
+- id: K-69
+  name: 安全培训覆盖率
+  en: Safety Training Coverage
+  cat: 数据集成
+  formula: 安全培训覆盖率 = 完成规定安全培训并考核合格的人数 ÷ 应培训人数 × 100%
+  unit: '%'
+  direction: up
+  caliber: 要覆盖新员工、转岗、承包商与临时工，并区分三级安全教育、特种作业证复审；培训记录须有签到、考试、有效期。
+  pitfall: 只统计"培训场次"和"发出去的签到表"，不看是否考核合格、是否覆盖到实际在岗人员。
+  systems:
+  - M8-13
+  - M9-11
+  - M9-12
+  - M10-07
+- id: K-70
+  name: 安全事件数
+  en: Safety Events Count
+  cat: 数据集成
+  formula: 安全事件数 = 期间发生的未遂事件 + 轻微伤 + 损工事故 + 死亡事故（按事故等级分别统计）
+  unit: 次
+  direction: down
+  caliber: 同时统计"隐患上报数"（越多说明主动上报文化越好）与"百万工时损工率（LTIFR）"；未遂事件也要报。
+  pitfall: 只统计正式工伤不统计未遂/隐患，会让"零事故"成为"零上报"；指标好看不代表安全。
+  systems:
+  - M9-06
+  - M9-07
+  - M9-10
+  - M9-11
+- id: K-71
+  name: 应急响应时间
+  en: Emergency Response Time
+  cat: 数据集成
+  formula: 应急响应时间 = 从接到报警/预警到应急队伍到场（或启动处置）的平均时间
+  unit: 分钟
+  direction: down
+  caliber: 按事件类型（消防、危化品泄漏、设备事故、环保事件）分别演练和统计；要包括夜班与节假日场景。
+  pitfall: 只算"通知时间"不算"到场时间"，或者只统计演练成绩不统计真实事件的复盘。
+  systems:
+  - M9-08
+- id: K-72
+  name: 隐患整改率
+  en: Hidden Hazard Rectification Rate
+  cat: 数据集成
+  formula: 隐患整改率 = 按期完成整改并验证关闭的隐患数 ÷ 应整改隐患总数 × 100%（建议同时看逾期未整改数）
+  unit: '%'
+  direction: up
+  caliber: 按重大/一般隐患分级；闭环包括"整改完成→验收→销号"三环节，重大隐患要挂牌督办。
+  pitfall: '"已整改"只填状态不验证，实际现场问题依旧；只统计"一般隐患"回避重大隐患是常见做法。'
+  systems:
+  - M6-03
+  - M6-10
+  - M8-09
+  - M9-01
+  - M9-03
+  - M9-04
+  - M9-05
+  - M9-06
+  - M9-07
+  - M9-08
+  - M9-09
+  - M9-10
+  - M9-11
+  - M9-12
+  - M9-13
+  - M10-11
+- id: K-73
+  name: 网络中断次数
+  en: Network Outage Count
+  cat: 数据集成
+  formula: 网络中断次数 = 期间导致业务不可用的网络中断事件次数（及累计时长）
+  unit: 次
+  direction: down
+  caliber: 区分 IT 网与 OT 生产网；OT 网中断按"是否影响产线"分级，核心是 MTTR 与根因分析（RCA）。
+  pitfall: 只统计核心交换机告警、不统计"无线信号掉线导致 AGV 停摆"，会漏掉大量业务层面中断。
+  systems:
+  - M9-15
+- id: K-74
+  name: 模型上线周期
+  en: Model Deployment Cycle Time
+  cat: 数据集成
+  formula: 模型上线周期 = 从模型立项/数据准备到生产环境上线并稳定运行的平均时间
+  unit: 周/天
+  direction: down
+  caliber: 分阶段看：数据准备、标注、训练、评审、部署、监控；工业质检/预测类项目常见瓶颈是"标注"与"现场联调"。
+  pitfall: 只统计"训练到部署"时间不算数据准备，会让 AI 项目看起来很快，实际最费人的都在前面。
+  systems:
+  - M7-15
+  - M8-12
+- id: K-75
+  name: 模型准确率
+  en: Model Accuracy
+  cat: 数据集成
+  formula: 模型准确率 = 预测正确的样本数 ÷ 测试样本总数 × 100%（缺陷检测看召回率/精确率，预测看误差指标）
+  unit: '%'
+  direction: up
+  caliber: 质量检测类模型更该关注"漏检率（召回率）"和"误报率"；上线后要跟踪数据漂移与模型衰减。
+  pitfall: 用训练集准确率汇报上线效果、忽略正负样本极不均衡（99% 良品时全判合格也有 99% 准确率），是 AI 项目最经典的自欺。
+  systems:
+  - M8-12
+- id: K-76
+  name: 成熟度等级
+  en: Maturity Level (CMMM)
+  cat: 数据集成
+  formula: 成熟度等级 = 按 GB/T 39116 对 12 个能力域逐项打分后综合评定：1 规划级→2 规范级→3 集成级→4 优化级→5 引领级
+  unit: 级
+  direction: up
+  caliber: 官方评估需由备案评估机构执行；自评时必须按能力域的"关键要求"逐条取证（系统截图/制度/运行记录），不能凭感觉打分。
+  pitfall: 把"买了系统"当"达到等级"：CMMM 看的是能力是否真正形成并持续运行，不是软件清单。
+  systems:
+  - M12-17
+- id: K-77
+  name: 报价准确率
+  en: Quotation Accuracy
+  cat: 财经管理
+  formula: 报价准确率 = 报价与最终实际成本（或中标价）偏差在允许范围内的报价数 ÷ 总报价数 × 100%
+  unit: '%'
+  direction: up
+  caliber: 常用"报价成本 vs 实际结算成本"偏差率衡量，按产品线/客户统计；建议同时看"中标率"与"毛利率偏差"。
+  pitfall: 只统计中标项目不统计丢标项目，会高估报价能力；报价低拿单、 afterwards 才发现亏本，是制造企业利润流失的大坑。
+  systems:
+  - M8-11
+  - M11-03
+- id: K-78
+  name: 项目交付周期
+  en: Project Delivery Cycle Time
+  cat: 财经管理
+  formula: 项目交付周期 = 从合同签订（或项目立项）到客户验收通过的平均天数
+  unit: 天
+  direction: down
+  caliber: 按项目类型（新建线/改造/单机）统计，并拆分设计、采购、制造、安装、调试各阶段耗时，找出最长等待。
+  pitfall: 只统计"制造周期"不算设计、采购、安装调试，会让项目型制造企业低估实际交付难度。
+  systems:
+  - M8-08
+- id: K-79
+  name: 问题关闭及时率
+  en: Issue Closure Timeliness
+  cat: 经营管理
+  formula: 问题关闭及时率 = 在承诺时限内关闭的问题（8D/客诉/内部整改/项目风险）数 ÷ 应关闭问题总数 × 100%
+  unit: '%'
+  direction: up
+  caliber: 按问题类型设不同时限（如客诉 24h 响应、30 天关闭）；"关闭"必须有验证证据（不是填个状态）。
+  pitfall: 把问题标记"已关闭"但无验证，或不断延期"承诺关闭日期"，数据好看问题还在。
+  systems:
+  - M1-15
+  - M3-06
+  - M5-01
+  - M5-05
+  - M5-09
+  - M8-04
+  - M10-15
+  - M11-11
+objects:
+- id: O-01
+  name: 设备台账
+  en: Equipment Master / Asset Register
+  kind: 主数据
+  owner: M6-01
+  owner_name: 企业资产管理
+  def: 企业所有设备的唯一档案：编码、名称、型号、制造商、序列号、所属产线/工序、安装日期、保修期、状态、技术参数。
+  fields:
+  - 设备编码
+  - 名称
+  - 型号
+  - 制造厂
+  - 出厂编号
+  - 安装位置
+  - 功能位置
+  - 所属产线
+  - 设备类别(关键
+  - 一般)
+  - 启用日期
+  - 保修到期
+  - 原值
+  - 状态
+  - PLC型号
+  pitfall: 设备编码与财务资产卡片的编码两套体系；同一台设备在 EAM、MES、MDC、SCADA 里各叫各的名字，数据无法关联做 OEE。
+  systems:
+  - M1-13
+  - M3-09
+  - M3-10
+  - M3-16
+  - M4-03
+  - M4-04
+  - M5-06
+  - M5-07
+  - M6-01
+  - M6-02
+  - M6-03
+  - M6-04
+  - M6-05
+  - M6-07
+  - M6-08
+  - M6-10
+  - M6-11
+  - M7-01
+  - M7-03
+  - M7-04
+  - M7-05
+  - M7-07
+  - M7-13
+  - M7-15
+  - M8-05
+  - M8-06
+  - M8-09
+  - M8-10
+  - M9-01
+  - M9-02
+  - M9-03
+  - M9-06
+  - M9-14
+  - M9-15
+  - M10-13
+  - M11-09
+  - M12-01
+  - M12-02
+  - M12-05
+  - M12-10
+  - M12-14
+- id: O-02
+  name: 时序数据点
+  en: Time-series Tag / Data Point
+  kind: 数据 / 时序
+  owner: M7-06
+  owner_name: 工业时序数据库
+  def: 设备/仪表采集的一个带时间戳的测点（如 1# 注塑机料筒温度），由测点编码、数值、质量码、时间戳构成。
+  fields:
+  - 测点编码
+  - 设备编码
+  - 测点名称
+  - 数据类型
+  - 工程单位
+  - 量程上下限
+  - 采集频率
+  - 时间戳
+  - 数值
+  - 质量码
+  pitfall: 测点命名无规则（A1、B2、新点位），跨系统无法对齐；采集频率拍脑袋定，要么数据爆炸要么关键波动采不到。
+  systems:
+  - M5-03
+  - M5-15
+  - M6-04
+  - M6-05
+  - M6-08
+  - M6-11
+  - M7-01
+  - M7-02
+  - M7-03
+  - M7-05
+  - M7-06
+  - M7-07
+  - M7-08
+  - M7-13
+  - M7-15
+  - M8-03
+  - M8-05
+  - M8-10
+  - M8-12
+  - M9-15
+  - M11-09
+  - M12-03
+  - M12-04
+  - M12-05
+  - M12-07
+  - M12-10
+  - M12-11
+- id: O-03
+  name: 工单
+  en: Work Order
+  kind: 事务
+  owner: M3-01
+  owner_name: 制造执行系统
+  def: MES 中车间执行的最小任务单元，由生产订单分解而来：在某条线/工位上按顺序完成某些工序、领用某些批次物料。
+  fields:
+  - 工单号
+  - 生产订单号
+  - 产品
+  - 数量
+  - 工艺路线
+  - 计划开始结束
+  - 状态(开立
+  - 下达
+  - 开工
+  - 完工
+  - 关闭)
+  - 派工对象
+  - 领料清单
+  - 报工汇总
+  - 质量状态
+  pitfall: ERP 生产订单与 MES 工单两套编号、双向同步混乱；工单完工后还挂着未结在制品；工单不关闭就继续领料。
+  systems:
+  - M2-03
+  - M3-01
+  - M3-02
+  - M3-03
+  - M3-04
+  - M3-05
+  - M3-06
+  - M3-07
+  - M3-08
+  - M3-10
+  - M3-11
+  - M3-13
+  - M3-14
+  - M3-17
+  - M3-19
+  - M3-20
+  - M4-05
+  - M5-08
+  - M5-13
+  - M5-16
+  - M8-02
+  - M10-02
+  - M12-01
+  - M12-06
+  - M12-12
+  - M12-13
+- id: O-04
+  name: 质量记录
+  en: Quality Record
+  kind: 事件 / 记录
+  owner: M5-01
+  owner_name: 质量管理系统
+  def: 质量活动留下的全部客观证据的统称：来料检验记录、过程巡检记录、首件记录、不良记录、返工返修记录、投诉处理记录、审核记录等，是体系审核与客户二方审核最先抽查的对象。
+  fields:
+  - 记录编号
+  - 记录类型
+  - 关联批次或序列号
+  - 关联工单
+  - 检验项与实测值
+  - 判定结果(OK
+  - NG)
+  - 检验员
+  - 检验时间
+  - 抽样方案
+  - 附件(图片
+  - 报告)
+  - 处置结论
+  pitfall: 记录只存纸质或 Excel，审核前突击补记录；记录不与批次/序列号绑定，出了客诉追不回；判定 OK/NG 没有规格上下限，无法统计过程能力。
+  systems:
+  - M1-04
+  - M1-13
+  - M1-15
+  - M1-16
+  - M1-18
+  - M5-01
+  - M5-02
+  - M5-03
+  - M5-04
+  - M5-05
+  - M5-07
+  - M5-09
+  - M5-10
+  - M5-11
+  - M5-14
+  - M5-15
+  - M5-16
+  - M7-04
+  - M8-03
+  - M8-04
+  - M12-03
+  - M12-04
+  - M12-05
+- id: O-05
+  name: 库存
+  en: Inventory
+  kind: 事务/余额
+  owner: M4-01
+  owner_name: 仓储管理系统
+  def: 每个物料在某个库位/仓库的实时数量与状态（可用/冻结/待检/预留），是计划与采购的基础。
+  fields:
+  - 物料
+  - 仓库
+  - 库位
+  - 批次
+  - 数量
+  - 可用数量
+  - 冻结数量
+  - 库存状态
+  - 入库日期
+  - 库龄
+  - 归属(自有
+  - 寄售
+  - VMI)
+  pitfall: 账有实无、实有账无；同一批货在 WMS 与 ERP 的数量各算各的；寄售库存与自有库存没分开。
+  systems:
+  - M1-14
+  - M2-01
+  - M2-02
+  - M2-04
+  - M2-05
+  - M2-07
+  - M2-12
+  - M2-13
+  - M2-14
+  - M3-02
+  - M4-01
+  - M4-02
+  - M4-03
+  - M4-05
+  - M4-06
+  - M4-10
+  - M5-08
+  - M6-06
+  - M9-10
+  - M11-02
+  - M11-10
+- id: O-06
+  name: 检验批
+  en: Inspection Lot
+  kind: 事务
+  owner: M5-02
+  owner_name: 检验执行与检验计划
+  def: 一次检验任务对应的批次集合：来自哪批来料/哪道工序、检验状态（待检/合格/不合格/让步/返工）、判定结果。
+  fields:
+  - 检验批号
+  - 来源(采购单
+  - 工单
+  - 工序)
+  - 物料
+  - 批次
+  - 检验计划
+  - 送检数量
+  - 抽样数量
+  - 判定结果
+  - 检验员
+  - 检验时间
+  - 处置方式
+  pitfall: '"先放行后补检"成为常态；检验批没有与批次/工单强绑定，追溯时找不到检验记录。'
+  systems:
+  - M2-12
+  - M3-02
+  - M3-08
+  - M3-09
+  - M5-01
+  - M5-02
+  - M5-03
+  - M5-04
+  - M5-06
+  - M5-08
+  - M5-10
+  - M5-13
+  - M5-15
+  - M5-16
+  - M8-01
+  - M12-07
+  - M12-08
+  - M12-09
+  - M12-10
+  - M12-13
+- id: O-07
+  name: 批次
+  en: Lot / Batch
+  kind: 事务 / 追溯
+  owner: M4-01
+  owner_name: 仓储管理系统
+  def: 同一来源或同一工艺条件下形成的一组物料的唯一标识，追溯、召回、效期、FIFO 都以它为单位。
+  fields:
+  - 批次号
+  - 物料
+  - 供应商批次
+  - 生产工单
+  - 生产日期
+  - 失效日期
+  - 数量
+  - 质检状态
+  - 库位
+  - 关联序列号
+  pitfall: 批次号生成规则不统一（供应商码、内部码、日期码混用）；拆包/合批后批次关系没记录，追溯链断掉。
+  systems:
+  - M1-16
+  - M3-01
+  - M3-07
+  - M3-08
+  - M3-09
+  - M3-14
+  - M3-15
+  - M4-01
+  - M5-12
+  - M7-02
+  - M7-14
+  - M11-12
+  - M12-01
+  - M12-03
+  - M12-07
+  - M12-08
+  - M12-09
+  - M12-10
+  - M12-14
+- id: O-08
+  name: 物料主数据
+  en: Material Master
+  kind: 主数据
+  owner: M7-09
+  owner_name: 主数据管理
+  def: 企业所有"要被管理的东西"的统一档案：原材料、半成品、成品、辅料、备件、虚拟件，全公司唯一编码，是所有单据的引用对象。
+  fields:
+  - 物料编码
+  - 名称规格
+  - 物料类型
+  - 计量单位
+  - 基本计量单位
+  - 物料组
+  - 采购类型(自制
+  - 外购
+  - 委外)
+  - 批次管理标识
+  - 安全库存
+  - 提前期
+  - 默认库位
+  - 有效期(效期管理)
+  pitfall: 同一物料在不同系统编了 3 个码；一物多码/一码多物；单位和换算率没维护；采购件与自制件类型选错导致 MRP 不跑。
+  systems:
+  - M1-01
+  - M1-02
+  - M1-09
+  - M1-18
+  - M2-01
+  - M2-02
+  - M2-05
+  - M2-08
+  - M2-09
+  - M2-14
+  - M2-15
+  - M2-16
+  - M3-14
+  - M4-01
+  - M6-06
+  - M7-09
+  - M9-10
+  - M10-02
+- id: O-09
+  name: BOM
+  en: Bill of Materials
+  kind: 主数据 / 结构
+  owner: M1-01
+  owner_name: 产品生命周期管理
+  def: 产品的多层级结构清单：父项（产品/半成品）下挂子项（零件/材料）及用量、损耗率、层级、生效/失效日期。ERP 的 BOM 偏成本与计划，MES 的 BOM 偏实际投料。
+  fields:
+  - 父项编码
+  - 子项编码
+  - 用量(基本单位)
+  - 损耗率
+  - 层级
+  - 工序号
+  - 生效日期
+  - 失效日期
+  - 替代料组
+  - 版本
+  - 配置特征
+  pitfall: EBOM 与 MBOM 不分，导致"图纸上的料"和"车间领的料"两套账；有替代料但没维护替代关系，MRP 一直报缺料；BOM 变更多版本并行，领料按旧版。
+  systems:
+  - M1-01
+  - M1-03
+  - M1-07
+  - M1-08
+  - M1-09
+  - M1-11
+  - M1-14
+  - M2-01
+  - M2-02
+  - M2-04
+  - M3-09
+  - M3-17
+  - M6-09
+  - M8-11
+  - M11-03
+  - M11-06
+  - M12-12
+- id: O-10
+  name: 工艺配方
+  en: Recipe
+  kind: 配置 / 结构
+  owner: M1-16
+  owner_name: 配方与工艺参数管理
+  def: 流程行业（化工、制药、食品）的一组成分比例与工艺参数（温度、压力、时间、pH），驱动批次生产；按 ISA-88 分通用/现场/主/控制配方。
+  fields:
+  - 配方编号
+  - 版本
+  - 成分与用量
+  - 工艺参数
+  - 参数上下限
+  - 适用设备
+  - 适用产品
+  - 批准状态
+  - 有效期
+  - 安全剂限量
+  pitfall: 车间手动"微调"配方不记录，导致批次不一致、无法追责；配方版本与 DCS 实际下载版本不一致。
+  systems:
+  - M1-06
+  - M1-16
+  - M7-02
+  - M8-03
+  - M8-10
+  - M12-01
+  - M12-02
+  - M12-04
+  - M12-06
+  - M12-07
+  - M12-08
+  - M12-09
+  - M12-10
+  - M12-11
+  - M12-14
+- id: O-11
+  name: 采购订单
+  en: Purchase Order
+  kind: 事务
+  owner: M2-01
+  owner_name: 企业资源计划
+  def: 向供应商发出的正式采购凭证：买什么、多少、单价、交期、到货地，是采购执行与对账付款的依据。
+  fields:
+  - 采购单号
+  - 供应商
+  - 物料
+  - 数量
+  - 单价
+  - 币种
+  - 交期
+  - 到货地点
+  - 付款条件
+  - 采购类型(标准
+  - 委外
+  - 寄售)
+  - 状态
+  pitfall: 采购单改期不留痕，供应商 OTD 与催料记录失真；价格与合同中约定的调价机制脱节。
+  systems:
+  - M1-14
+  - M2-01
+  - M2-02
+  - M2-09
+  - M2-10
+  - M2-11
+  - M2-12
+  - M2-13
+  - M2-14
+  - M2-15
+  - M2-16
+  - M4-10
+  - M8-07
+  - M10-06
+  - M12-12
+- id: O-12
+  name: 发货单
+  en: Shipment / Delivery Note
+  kind: 事务
+  owner: M4-12
+  owner_name: 装箱发运与ASN协同
+  def: 成品出库交给客户的凭证：发了哪些批次/序列号、多少、由谁承运、何时到达。
+  fields:
+  - 发货单号
+  - 销售订单
+  - 客户
+  - 物料
+  - 数量
+  - 批次
+  - 序列号
+  - 发货日期
+  - 承运商
+  - 车牌
+  - 到货确认
+  - 签收人
+  pitfall: 发货单与装箱单、ASN 不一致；一张发货单里面混了多个订单/多个项目，客户对账困难。
+  systems:
+  - M2-11
+  - M2-12
+  - M2-15
+  - M3-15
+  - M4-01
+  - M4-06
+  - M4-07
+  - M4-08
+  - M4-09
+  - M4-11
+  - M4-12
+  - M5-12
+  - M7-14
+  - M11-04
+  - M11-12
+- id: O-13
+  name: 工艺路线
+  en: Routing
+  kind: 主数据 / 结构
+  owner: M1-07
+  owner_name: 制造工艺规划与工艺BOM
+  def: 某产品/零件的加工工艺路径：按顺序排列的工序集合，每道工序对应工作中心、标准工时、检验要求、工装与 NC 程序。
+  fields:
+  - 工艺路线版本
+  - 产品编码
+  - 工序号
+  - 工序描述
+  - 工作中心
+  - 准备工时
+  - 加工工时
+  - 排队与转移时间
+  - 是否检验
+  - 工装编号
+  - 替代工作中心
+  pitfall: 工艺路线在 PLM/CAPP/MES/ERP 各存一份，改了一处别处没同步；标准工时长期不更新，排产和成本全按"历史标准"算。
+  systems:
+  - M1-05
+  - M1-06
+  - M1-07
+  - M1-14
+  - M1-16
+  - M1-17
+  - M2-01
+  - M2-03
+  - M2-06
+  - M3-04
+  - M3-12
+  - M3-13
+  - M8-02
+  - M8-11
+- id: O-14
+  name: 图文档
+  en: Document / Drawing
+  kind: 文档
+  owner: M1-02
+  owner_name: 产品数据管理
+  def: 产品的图纸、三维模型、技术规范、作业指导书等受控文件的统一管理对象，有版本、密级、发放范围与审批状态。
+  fields:
+  - 文档编号
+  - 名称
+  - 版本
+  - 状态(草稿
+  - 审签
+  - 受控
+  - 作废)
+  - 密级
+  - 关联物料
+  - 文件类型
+  - 发放范围
+  - 生效日期
+  - 替换关系
+  - 签审人
+  pitfall: 图纸存在个人电脑和微信里，车间用过期版本；作废图纸没有回收；版本号规则混乱（V1.0、A版、2024终版并存）。
+  systems:
+  - M1-01
+  - M1-02
+  - M1-03
+  - M1-09
+  - M1-10
+  - M1-11
+  - M1-15
+  - M1-18
+  - M3-04
+  - M3-20
+  - M8-04
+  - M8-06
+  - M10-15
+  - M11-06
+- id: O-15
+  name: 供应商主数据
+  en: Supplier Master
+  kind: 主数据
+  owner: M2-10
+  owner_name: 供应商关系管理
+  def: 供应商档案：唯一编码、资质证书、供货范围、付款条件、银行账户、质量与交付绩效历史。
+  fields:
+  - 供应商编码
+  - 名称
+  - 税号
+  - 银行账户
+  - 供货品类
+  - 资质与有效期
+  - 付款条件
+  - 币种
+  - 供应商等级
+  - 产能
+  - 联系人与地址
+  pitfall: 采购员为省事重复建档（"XX五金"和"XX五金厂"是同一家），绩效与采购额无法合并；资质过期没人提醒。
+  systems:
+  - M1-18
+  - M2-09
+  - M2-10
+  - M2-11
+  - M2-13
+  - M4-07
+  - M4-08
+  - M4-10
+  - M5-10
+  - M6-09
+  - M7-09
+  - M10-10
+  - M11-07
+- id: O-16
+  name: 销售订单
+  en: Sales Order
+  kind: 事务
+  owner: M2-08
+  owner_name: 订单管理
+  def: 客户需求的正式凭证：谁、要什么、多少、什么时候交、什么价、怎么开票与运输，是驱动计划与交付的源头单据。
+  fields:
+  - 订单号
+  - 客户
+  - 订单行
+  - 物料
+  - 数量
+  - 单价
+  - 承诺交期
+  - 客户要求交期
+  - 付款条件
+  - 交付地点
+  - 配置特征
+  - 状态
+  pitfall: '"承诺交期"与"客户要求交期"混用，OTD 算不准；订单变更（改量/改期）没走流程，生产还按旧单做。'
+  systems:
+  - M2-01
+  - M2-04
+  - M2-05
+  - M2-07
+  - M2-08
+  - M2-13
+  - M2-14
+  - M10-06
+  - M11-02
+  - M11-03
+  - M11-04
+  - M11-06
+  - M11-10
+- id: O-17
+  name: 维修工单
+  en: Maintenance Work Order
+  kind: 事务
+  owner: M6-02
+  owner_name: 设备维护管理
+  def: 设备维修任务的记录：报修、派工、维修过程、更换备件、停机时间与费用，是 MTBF/MTTR 的数据来源。
+  fields:
+  - 维修单号
+  - 设备
+  - 报修时间
+  - 故障现象
+  - 故障代码
+  - 维修类型(故障
+  - 保养
+  - 点检
+  - 改造)
+  - 维修人
+  - 开始结束时间
+  - 停机时长
+  - 备件明细
+  - 费用
+  - 状态
+  pitfall: 维修单只记录"修了什么"，不记停机起止时间；故障代码用"其他"占 80%，无法做根因分析。
+  systems:
+  - M3-02
+  - M3-06
+  - M3-13
+  - M6-01
+  - M6-02
+  - M6-03
+  - M6-05
+  - M6-06
+  - M6-11
+  - M8-04
+  - M8-06
+  - M8-09
+  - M12-13
+- id: O-18
+  name: 报警记录
+  en: Alarm Record
+  kind: 事件
+  owner: M7-01
+  owner_name: 监控与数据采集系统
+  def: 设备或系统产生的报警事件：报警点、级别、触发值、发生时间、确认与消除时间、处理人。
+  fields:
+  - 报警编号
+  - 来源设备
+  - 系统
+  - 报警点
+  - 报警级别
+  - 报警文本
+  - 触发时间
+  - 恢复时间
+  - 确认人
+  - 确认时间
+  - 处理结果
+  pitfall: 报警"泛滥"：级别不分、同一原因刷屏几百条，操作工直接忽略；报警记录不统计分析，无法做报警优化。
+  systems:
+  - M3-06
+  - M3-10
+  - M6-05
+  - M7-01
+  - M7-02
+  - M7-03
+  - M7-04
+  - M7-06
+  - M8-09
+  - M9-08
+  - M12-02
+  - M12-05
+- id: O-19
+  name: 工序
+  en: Operation
+  kind: 主数据 / 结构
+  owner: M1-07
+  owner_name: 制造工艺规划与工艺BOM
+  def: 工艺路线上的一个步骤（如"粗车外圆"），是报工、检验、追溯、成本归集的最小业务单元。
+  fields:
+  - 工序号
+  - 工序名称
+  - 工作中心
+  - 标准工时
+  - 设备类型
+  - 是否关键工序
+  - 质量控制点
+  - 检验计划
+  - 工序图解
+  - 自检
+  - 互检
+  - 专检要求
+  pitfall: 工序名称同义不同字（"粗车"vs"车削粗加工"），导致跨厂对标与 OEE 分析无法聚合；关键工序标识漏标，SPC 抓不到数据。
+  systems:
+  - M1-06
+  - M1-07
+  - M3-01
+  - M3-02
+  - M3-03
+  - M3-04
+  - M3-05
+  - M3-07
+  - M3-11
+  - M3-18
+  - M3-19
+- id: O-20
+  name: 客户主数据
+  en: Customer Master
+  kind: 主数据
+  owner: M11-01
+  owner_name: 客户关系管理
+  def: 客户档案，跨销售、财务、物流、售后共享：统一客户编码、开票信息、收货地址、信用与交付条款。
+  fields:
+  - 客户编码
+  - 名称
+  - 税号
+  - 开票地址
+  - 收货地址
+  - 联系人
+  - 信用额度
+  - 付款条件
+  - 交货条款
+  - 销售区域
+  - 客户组
+  - 渠道
+  pitfall: 同一集团多个收货地点被建成多个客户，信用与应收被分散；客户名称与税号不一致导致电子发票无法自动开。
+  systems:
+  - M2-05
+  - M2-08
+  - M5-12
+  - M7-09
+  - M10-10
+  - M11-01
+  - M11-03
+  - M11-04
+  - M11-05
+  - M11-08
+  - M11-10
+- id: O-21
+  name: 序列号
+  en: Serial Number
+  kind: 事务 / 追溯
+  owner: M3-08
+  owner_name: 序列号与单件追溯
+  def: 单件产品的唯一身份编号，用于装配件绑定、单件追溯、售后保修与防伪。
+  fields:
+  - 序列号
+  - 物料
+  - 工单
+  - 生产日期
+  - 关键部件序列号
+  - 检验记录
+  - 客户
+  - 发货单
+  - 保修起始
+  - 当前状态
+  pitfall: 只给成品打序列号，关键部件没绑到整机序列号，出问题无法定位到具体零件的批次。
+  systems:
+  - M3-01
+  - M3-07
+  - M3-08
+  - M3-09
+  - M3-15
+  - M5-12
+  - M7-14
+  - M11-07
+  - M11-12
+  - M12-07
+- id: O-22
+  name: 运输单
+  en: Shipment / Transport Order
+  kind: 事务
+  owner: M4-09
+  owner_name: 运输管理系统
+  def: 承运商执行的运输任务：起终点、货物、车辆、司机、运费、在途节点与签收，是 TMS 的核心单据。
+  fields:
+  - 运输单号
+  - 发货单
+  - 采购单
+  - 承运商
+  - 车牌
+  - 司机
+  - 发运时间
+  - 到达时间
+  - 途经节点
+  - 运费
+  - 签收状态
+  pitfall: 运费与承运商结算靠纸质对账单；在途信息靠司机微信群，客户问"到哪了"没人答得上。
+  systems:
+  - M2-13
+  - M2-15
+  - M4-02
+  - M4-04
+  - M4-07
+  - M4-08
+  - M4-09
+  - M4-11
+  - M4-12
+  - M9-13
+- id: O-23
+  name: 隐患整改单
+  en: Hazard Rectification
+  kind: 事务
+  owner: M9-11
+  owner_name: 安全生产双控与作业许可
+  def: 安全生产隐患排查的闭环记录：什么隐患、等级、责任人、整改措施、期限、验收销号。
+  fields:
+  - 隐患单号
+  - 检查来源
+  - 隐患描述
+  - 等级(重大
+  - 一般)
+  - 所属区域
+  - 部门
+  - 责任人
+  - 整改措施
+  - 整改期限
+  - 完成时间
+  - 验收人
+  - 状态
+  pitfall: 隐患单由安全员一个人"补录"凑数；逾期未整改的没有升级机制，重大隐患拖到检查前才突击。
+  systems:
+  - M6-10
+  - M9-04
+  - M9-06
+  - M9-07
+  - M9-08
+  - M9-09
+  - M9-10
+  - M9-11
+  - M9-12
+  - M12-15
+- id: O-24
+  name: 指标定义
+  en: Metric Definition
+  kind: 数据 / 元数据
+  owner: M7-11
+  owner_name: 指标平台与经营分析
+  def: 一个业务指标的统一口径说明：计算公式、分子分母、数据来源、统计维度、负责人、更新频率。
+  fields:
+  - 指标编码
+  - 名称
+  - 定义
+  - 计算公式
+  - 单位
+  - 统计维度
+  - 数据来源表
+  - 责任人
+  - 更新频率
+  - 目标值
+  - 版本
+  pitfall: 同一个"OEE"在财务、生产、车间三张报表里三个数，因为口径不同（是否含计划停机）且没人写清楚。
+  systems:
+  - M3-19
+  - M5-14
+  - M6-07
+  - M7-08
+  - M7-11
+  - M7-12
+  - M8-12
+  - M12-15
+  - M12-16
+  - M12-17
+- id: O-25
+  name: 接口配置
+  en: Interface Registry
+  kind: 数据 / 配置
+  owner: M7-10
+  owner_name: ESB与API集成平台
+  def: 接口的技术与业务配置：接口编号、源/目标系统、协议、地址、触发方式、频率、字段映射、负责人。
+  fields:
+  - 接口编码
+  - 名称
+  - 源系统
+  - 目标系统
+  - 协议(REST
+  - SOAP
+  - 文件
+  - 中间表
+  - MQ)
+  - 触发方式(实时
+  - 定时)
+  - 频率
+  - 字段映射
+  - 负责人
+  - 启用状态
+  pitfall: 接口靠"某个离职同事写的定时任务"在跑，没人知道它什么时候会挂；接口清单和实际不一样，出问题找不到人。
+  systems:
+  - M7-05
+  - M7-10
+  - M7-13
+  - M7-15
+  - M8-08
+  - M9-01
+  - M9-02
+  - M9-03
+  - M9-14
+  - M9-15
+- id: O-26
+  name: CAD模型
+  en: CAD Model
+  kind: 文档 / 设计
+  owner: M1-03
+  owner_name: 计算机辅助设计（机械）
+  def: 产品的三维几何模型（零件、装配体、二维工程图），是产品定义的源头数据，下游的 CAE 仿真、CAM 编程、CMM 检测、可视化作业指导都引用它。
+  fields:
+  - 图号
+  - 版本
+  - 名称
+  - 所属产品
+  - 3D格式(STEP
+  - NX
+  - CATIA)
+  - 2D图纸
+  - 材料
+  - 设计者
+  - 模型状态(设计中
+  - 发布
+  - 冻结)
+  - 关联 EBOM 行
+  - 审批记录
+  pitfall: 设计变更直接覆盖原文件，车间用旧模型加工；3D 模型与 2D 图纸版本不一致；模型属性（材料、重量、编码）不随模型走，PLM 与 CAD 集成只做了文件名。
+  systems:
+  - M1-01
+  - M1-02
+  - M1-03
+  - M1-04
+  - M1-05
+  - M1-08
+  - M1-09
+  - M1-17
+  - M8-05
+  - M12-14
+- id: O-27
+  name: 工作中心
+  en: Work Center
+  kind: 主数据
+  owner: M3-01
+  owner_name: 制造执行系统
+  def: 产能与成本归集的单元：一台设备、一条产线、一个装配班组或一个外协供应商，排产、产能核算、成本分摊都以它为单位。
+  fields:
+  - 工作中心编码
+  - 车间
+  - 产能(件
+  - 小时)
+  - 效率系数
+  - 班次日历
+  - 关联合约设备
+  - 成本费率
+  - 可用设备列表
+  pitfall: 工作中心里挂的设备与实际不一致（拆了/换了没更新）；没有维护班次日历，排产就把夜班当成也上白班。
+  systems:
+  - M1-06
+  - M1-07
+  - M2-03
+  - M2-06
+  - M2-07
+  - M3-02
+  - M3-03
+  - M3-11
+  - M8-02
+- id: O-28
+  name: 员工
+  en: Employee Master
+  kind: 主数据
+  owner: M10-07
+  owner_name: 人力资源管理
+  def: 员工唯一档案：工号、姓名、部门、岗位、班组、技能资质、班次，是权限、派工、报工、薪酬的共同引用。
+  fields:
+  - 工号
+  - 姓名
+  - 部门
+  - 岗位
+  - 班组
+  - 技能等级
+  - 资质证书
+  - 入职日期
+  - 状态
+  - 班次组
+  - 劳动合同信息
+  pitfall: 报工用的是"系统账号"不是"工号"，离职员工账号未回收，报工记录和人事数据对不上。
+  systems:
+  - M3-05
+  - M3-18
+  - M6-10
+  - M8-13
+  - M9-05
+  - M9-07
+  - M9-12
+  - M10-07
+  - M10-08
+- id: O-29
+  name: 变更单ECN
+  en: Engineering Change Notice
+  kind: 事务
+  owner: M1-14
+  owner_name: 工程变更管理
+  def: 设计/工艺变更的正式指令：改什么图/物料/工艺、为什么改、生效批次、在制品与库存如何处置、谁审批。
+  fields:
+  - ECN编号
+  - 变更对象(图号
+  - 物料
+  - BOM
+  - 工艺)
+  - 变更原因
+  - 变更内容
+  - 影响范围
+  - 生效方式(立即
+  - 按批次
+  - 按日期)
+  - 会签人
+  - 在制品处置
+  - 库存处置
+  - 关闭时间
+  pitfall: 变更不走 ECN 直接"口头改"，导致车间按旧版做；生效点按日期切导致在制品混乱，没写清旧料怎么处理。
+  systems:
+  - M1-01
+  - M1-02
+  - M1-08
+  - M1-10
+  - M1-11
+  - M1-12
+  - M1-14
+  - M1-15
+  - M5-13
+- id: O-30
+  name: 模型版本
+  en: Model Version
+  kind: 数据 / 元数据
+  owner: M8-12
+  owner_name: 工业算法平台与MLOps
+  def: AI/算法模型的迭代版本记录：训练数据集、特征、指标、上线时间、负责人、是否可回滚。
+  fields:
+  - 模型编号
+  - 版本
+  - 用途(质检
+  - 预测
+  - 排程)
+  - 训练数据版本
+  - 评估指标
+  - 上线时间
+  - 状态
+  - 负责人
+  - 回滚版本
+  pitfall: 模型在笔记本上调好直接放到产线，没有版本管理和监控；数据漂移后准确率下降没人知道。
+  systems:
+  - M7-07
+  - M7-13
+  - M7-15
+  - M8-01
+  - M8-03
+  - M8-05
+  - M8-12
+  - M12-04
+  - M12-11
+- id: O-31
+  name: 报工记录
+  en: Production / Operation Confirmation
+  kind: 事务
+  owner: M3-05
+  owner_name: 报工与工时管理
+  def: 记录某工单某工序实际完成多少件、用了多少工时、谁做的、报废多少的现场凭证，是 MES 数据的核心来源。
+  fields:
+  - 报工号
+  - 工单工序
+  - 操作工
+  - 设备
+  - 开始时间
+  - 结束时间
+  - 合格数量
+  - 不合格数量
+  - 报废数量
+  - 停机原因
+  - 班次
+  pitfall: 下班后统一"补报"，时间戳全是班次结束时刻；报工数量按"大概"填，导致在制品、工时、OEE 全失真。
+  systems:
+  - M3-01
+  - M3-05
+  - M3-08
+  - M3-09
+  - M3-10
+  - M3-16
+  - M3-20
+  - M10-08
+- id: O-32
+  name: 项目
+  en: Project
+  kind: 事务
+  owner: M10-12
+  owner_name: 项目组合与投资管理
+  def: 为交付非标产品/产线/数字化系统等设立的跨部门任务集合：范围、进度、预算、WBS、里程碑、风险。
+  fields:
+  - 项目编号
+  - 名称
+  - 类型
+  - WBS
+  - 负责人
+  - 计划起止
+  - 预算
+  - 实际成本
+  - 里程碑
+  - 风险清单
+  - 关联订单
+  - 状态
+  pitfall: 项目成本只统计直接材料，设计工时、差旅、调试成本不归集，项目结束后才发现亏。
+  systems:
+  - M1-01
+  - M1-11
+  - M1-17
+  - M3-17
+  - M10-12
+  - M12-12
+  - M12-15
+  - M12-16
+- id: O-33
+  name: 预算
+  en: Budget
+  kind: 事务 / 财务
+  owner: M10-03
+  owner_name: 全面预算管理
+  def: 按期间、部门、科目、项目编制的收支计划，以及执行中的占用、实际与偏差。
+  fields:
+  - 预算编号
+  - 预算年度
+  - 预算主体
+  - 预算科目
+  - 预算金额
+  - 已占用
+  - 已发生
+  - 可用余额
+  - 版本
+  - 调整记录
+  pitfall: 预算只管费用不管资本支出和采购占用；预算版本越改越多，执行对比的基准不一致。
+  systems:
+  - M2-04
+  - M7-11
+  - M10-01
+  - M10-03
+  - M10-05
+  - M10-12
+  - M10-14
+  - M12-16
+- id: O-34
+  name: 缺陷代码
+  en: Defect Code
+  kind: 配置 / 主数据
+  owner: M5-01
+  owner_name: 质量管理系统
+  def: 对不良现象的标准分类编码（如"划伤-外观-表面"、"虚焊-焊接-电气"），用于报工、巡检、客诉时统一口径，是质量分析和 AI 视觉分类的标签体系基础。
+  fields:
+  - 缺陷代码
+  - 缺陷名称
+  - 缺陷大类
+  - 中类
+  - 小类
+  - 严重度
+  - 责任工序
+  - 责任部门
+  - 是否可返修
+  - 关联 FMEA 失效模式
+  - 启用状态
+  pitfall: 各车间自己叫"毛刺/披锋/翻边"，汇总时口径对不上；缺陷代码几百个但没人维护映射到 FMEA；报工时随手选"其他"，数据分析全是"其他"。
+  systems:
+  - M1-12
+  - M5-01
+  - M5-02
+  - M5-03
+  - M5-09
+  - M5-11
+  - M5-14
+  - M8-01
+- id: O-35
+  name: 审计日志
+  en: Audit Log
+  kind: 事件 / 合规
+  owner: M9-04
+  owner_name: 网络安全等保合规与审计
+  def: 系统对关键操作（登录、授权、配置变更、数据修改、审批、导出）的不可篡改留痕，用于合规审计、安全事件追查与事故复盘。
+  fields:
+  - 日志ID
+  - 发生时间
+  - 用户与IP
+  - 系统与模块
+  - 操作类型
+  - 操作对象与变更前后值
+  - 结果(成功
+  - 失败)
+  - 会话ID
+  - 保留期限
+  pitfall: 日志可被管理员删除，审计等于没做；只记登录不记数据变更；各系统时间不同步，跨系统事件无法串起来；日志存满就关，等保测评过不了。
+  systems:
+  - M9-01
+  - M9-03
+  - M9-04
+  - M9-05
+  - M9-06
+  - M9-09
+  - M9-14
+  - M10-11
+- id: O-36
+  name: 培训记录
+  en: Training Record
+  kind: 事务 / 人事
+  owner: M10-07
+  owner_name: 人力资源管理
+  def: 员工参加岗前、在岗、质量、安全、设备操作等培训的记录：课程、学时、讲师、考试成绩、签到与效果评价，是上岗资质与审核证据。
+  fields:
+  - 记录ID
+  - 员工工号
+  - 课程与培训类型
+  - 培训日期与学时
+  - 讲师
+  - 考试或评估结果
+  - 签到附件
+  - 关联技能资质
+  - 到期复训日期
+  pitfall: 培训签到了事无效果评估，换证复审时缺记录；培训不与岗位资质挂钩，关键工序新人无证上岗；安全培训学时凑数。
+  systems:
+  - M3-18
+  - M8-06
+  - M8-13
+  - M9-11
+  - M9-12
+  - M10-07
+  - M10-15
+- id: O-37
+  name: 能源表计读数
+  en: Meter Reading
+  kind: 数据 / 时序
+  owner: M6-08
+  owner_name: 能源计量与分项采集
+  def: 水、电、气、蒸汽等表计按小时/班次/日采集的读数及换算后的能耗值。
+  fields:
+  - 表计编号
+  - 能源类型
+  - 安装位置(馈线
+  - 产线
+  - 设备)
+  - 读数时间
+  - 累计读数
+  - 用量
+  - 倍率
+  - 单价
+  - 成本
+  pitfall: 只有总表没有分项计量，车间能耗按面积平摊，谁节能谁吃亏；抄表靠人工，时间点不固定导致峰谷电价算不准。
+  systems:
+  - M6-07
+  - M6-08
+  - M6-09
+  - M7-01
+  - M8-10
+  - M9-09
+  - M12-11
+- id: O-38
+  name: 接口消息
+  en: Interface Message
+  kind: 数据 / 集成
+  owner: M7-10
+  owner_name: ESB与API集成平台
+  def: 系统之间传递的一条业务数据报文（如 ERP→MES 的工单下发），带消息 ID、类型、源/目标、业务键与状态。
+  fields:
+  - 消息ID
+  - 接口编码
+  - 源系统
+  - 目标系统
+  - 业务键
+  - 消息类型
+  - 报文内容
+  - 发送时间
+  - 处理状态
+  - 重试次数
+  - 错误信息
+  pitfall: 接口失败没有告警、没有补偿重发机制，数据"丢了"几天后才发现；同一业务重复推送导致重复下单。
+  systems:
+  - M4-02
+  - M7-05
+  - M7-06
+  - M7-07
+  - M7-08
+  - M7-10
+  - M8-07
+- id: O-39
+  name: 凭证
+  en: Accounting Voucher
+  kind: 事务 / 财务
+  owner: M10-01
+  owner_name: 财务共享与总账
+  def: 财务记账的原始分录：借什么科目、贷什么科目、金额、摘要、附件（采购单/收货单/发票）。
+  fields:
+  - 凭证号
+  - 日期
+  - 会计期间
+  - 摘要
+  - 科目
+  - 借方金额
+  - 贷方金额
+  - 币种
+  - 辅助核算(部门
+  - 项目
+  - 客户)
+  - 附件单据
+  - 制单人
+  - 审核状态
+  pitfall: 业务单据与财务凭证"两张皮"，月底全靠人工对账；成本凭证到月底才生成，成本分析严重滞后。
+  systems:
+  - M2-01
+  - M8-07
+  - M10-01
+  - M10-05
+  - M10-06
+  - M10-11
+  - M10-14
+- id: O-40
+  name: 程序文件NC
+  en: NC Program
+  kind: 文档 / 制造工艺
+  owner: M1-05
+  owner_name: 计算机辅助制造（数控编程）
+  def: CAM 输出的数控加工程序（G 代码），经仿真验证后下发到机床/MES/DNC，是"图纸变成实物"的执行指令。
+  fields:
+  - 程序号
+  - 版本
+  - 适用零件与工序
+  - 适用机床或后置处理器
+  - 刀具清单
+  - 仿真报告
+  - 审批状态
+  - 校验码(哈希)
+  - 下发记录(哪台机床、何时、有效版本)
+  pitfall: 车间 U 盘拷程序，改一行没人知道；程序与工艺卡、刀具清单版本对不上；没有版本校验和回滚，程序错直接撞机或批量报废。
+  systems:
+  - M1-05
+  - M1-17
+  - M3-16
+  - M6-04
+  - M7-03
+  - M7-04
+  - M12-02
+- id: O-41
+  name: 成本中心
+  en: Cost Center
+  kind: 主数据
+  owner: M10-01
+  owner_name: 财务共享与总账
+  def: 成本归集与考核的组织单元（车间、产线、部门），所有费用与制造费用分摊都通过它。
+  fields:
+  - 成本中心编码
+  - 名称
+  - 上级
+  - 负责人
+  - 所属公司
+  - 费用类型
+  - 分摊规则
+  - 有效日期
+  pitfall: 车间调整后成本中心没同步，月底分摊跑到已经停用的旧中心；直接人工与制造费用分摊规则多年不更新。
+  systems:
+  - M2-16
+  - M8-11
+  - M10-02
+  - M10-03
+  - M10-12
+  - M12-12
+- id: O-42
+  name: 收货单
+  en: Goods Receipt
+  kind: 事务
+  owner: M4-01
+  owner_name: 仓储管理系统
+  def: 物料到货后点数、核对、报检并入库的凭证，是应付账款确认与来料检验的触发点。
+  fields:
+  - 收货单号
+  - 采购单号
+  - 供应商
+  - 物料
+  - 到货数量
+  - 实收数量
+  - 批次
+  - 到货日期
+  - 检验状态
+  - 库位
+  - 收货人
+  pitfall: 实物没到先"做单据"入账（月底冲量），库存准确率一有审计就崩；收货数量与检验放行数量没分开管理。
+  systems:
+  - M2-11
+  - M2-12
+  - M4-01
+  - M4-08
+  - M4-10
+  - M9-13
+- id: O-43
+  name: 库位
+  en: Location / Bin
+  kind: 主数据
+  owner: M4-01
+  owner_name: 仓储管理系统
+  def: 库内最小存储位置（区-排-层-位），是 WMS 精细化管理的基石，决定拣货路径与盘点效率。
+  fields:
+  - 库位编码
+  - 仓库
+  - 库区
+  - 排层位
+  - 库位类型(存储
+  - 拣选
+  - 待检
+  - 冻结)
+  - 容积
+  - 承重
+  - 混放规则
+  - 状态
+  pitfall: 库位没有编码规则，现场靠"那堆料"口头指位；系统有库位但员工不扫码，数据形同虚设。
+  systems:
+  - M4-01
+  - M4-02
+  - M4-03
+  - M4-04
+  - M4-05
+  - M4-06
+- id: O-44
+  name: 合同
+  en: Contract
+  kind: 事务
+  owner: M10-10
+  owner_name: 合同管理
+  def: 与客户/供应商签署的法律性协议：标的、价格、期限、付款、质保、违约责任、变更条款。
+  fields:
+  - 合同编号
+  - 对方单位
+  - 类型(销售
+  - 采购
+  - 服务)
+  - 金额
+  - 有效期
+  - 付款条款
+  - 交付条款
+  - 质保条款
+  - 关联订单
+  - 状态
+  - 用印记录
+  pitfall: 合同金额和订单金额对不上；合同里"按季调价"条款没人跟踪，采购/销售用的还是老价格。
+  systems:
+  - M2-09
+  - M2-16
+  - M10-01
+  - M10-09
+  - M10-10
+  - M11-01
+- id: O-45
+  name: 载具
+  en: Container / Pallet
+  kind: 事务/资产
+  owner: M4-07
+  owner_name: 托盘与循环载具管理
+  def: 周转箱、托盘、料架、台车等可循环使用的搬运载具，需要跟踪位置、状态、归属与循环次数。
+  fields:
+  - 载具编码
+  - 类型
+  - 规格
+  - 归属(自有
+  - 客户
+  - 供应商)
+  - 当前位置
+  - 状态(空
+  - 满
+  - 在途
+  - 维修)
+  - 循环次数
+  - 最后一次流转时间
+  pitfall: 载具出去就"回不来"，对不上数；供应商/客户处的寄售载具没有对账，损失算不清。
+  systems:
+  - M4-03
+  - M4-04
+  - M4-05
+  - M4-06
+  - M4-07
+  - M4-12
+- id: O-46
+  name: 主数据映射
+  en: Master Data Cross-reference
+  kind: 数据 / 配置
+  owner: M7-09
+  owner_name: 主数据管理
+  def: 同一实体在不同系统之间的编码对应关系（如 ERP 物料码 ↔ MES 物料码 ↔ PLM 零件码 ↔ WMS 批次码）。
+  fields:
+  - 源系统
+  - 源编码
+  - 目标系统
+  - 目标编码
+  - 实体类型
+  - 映射规则
+  - 生效日期
+  - 状态
+  - 维护人
+  pitfall: 手工映射表存在 Excel 里，新增物料没人维护，接口一遇到新码就报错；映射有有效期但没做失效控制。
+  systems:
+  - M3-19
+  - M7-09
+  - M7-10
+  - M7-12
+  - M7-14
+  - M12-17
+- id: O-47
+  name: 质检图片
+  en: Inspection Image
+  kind: 事件 / 多媒体
+  owner: M5-03
+  owner_name: 统计过程控制
+  def: 检验或 AI 视觉检测时采集的产品/缺陷图像及标注信息，用于争议仲裁、缺陷回溯、模型训练与追溯留证。
+  fields:
+  - 图片编号
+  - 关联批次或序列号
+  - 关联检验记录
+  - 工位
+  - 相机或设备编号
+  - 拍摄时间
+  - 缺陷标注框
+  - 判定结果
+  - 图片存储路径或对象存储 Key
+  pitfall: 图片存在个人手机或相机 SD 卡里，无法与批次关联；只存本地磁盘，几个月就满且无备份；AI 模型标注与人工复核结果不回流，模型无法迭代。
+  systems:
+  - M8-01
+  - M8-09
+  - M8-12
+  - M12-03
+  - M12-06
+  - M12-14
+- id: O-48
+  name: 试验任务
+  en: Test Task
+  kind: 事务 / 研发验证
+  owner: M1-13
+  owner_name: 试验验证与试验数据管理
+  def: DVP（设计验证计划）中的一项试验工作：验证某个设计参数/可靠性指标是否达标，包含样品、条件、方法、设备、计划与实际完成时间、结论。
+  fields:
+  - 任务编号
+  - 关联 DVP 项
+  - 样件批次与序列号
+  - 试验项目与方法
+  - 试验条件(温度
+  - 振动
+  - 耐久次数)
+  - 计划与完成日期
+  - 负责人
+  - 试验结果与结论
+  - 偏离记录
+  pitfall: 试验用样件与设计版本无关联，结论说不清是哪个版本；试验过程靠纸质记录，数据不归档；失败后没有闭环到设计变更或 FMEA 更新。
+  systems:
+  - M1-04
+  - M1-10
+  - M1-11
+  - M1-13
+  - M5-06
+  - M5-07
+- id: O-49
+  name: 访问控制策略
+  en: Access Control Policy
+  kind: 配置 / 安全
+  owner: M9-05
+  owner_name: 统一身份认证与权限管理
+  def: 规定"谁能访问什么系统、什么功能、什么数据"的规则集合：角色、权限点、数据范围（按工厂/产线/部门/本人）、审批与复核要求。
+  fields:
+  - 策略ID
+  - 角色
+  - 权限点
+  - 数据范围
+  - 适用系统
+  - 生效条件(时段
+  - IP
+  - 设备)
+  - 审批人
+  - 生效与失效日期
+  - 复核周期
+  pitfall: 离职不销号，共用账号泛滥；权限按人给而不是按角色给，人走权限还在；数据范围未隔离，A 工厂看到 B 工厂成本；特权账号无定期复核。
+  systems:
+  - M9-01
+  - M9-02
+  - M9-03
+  - M9-04
+  - M9-05
+  - M9-07
+- id: O-50
+  name: 检验计划
+  en: Inspection Plan
+  kind: 配置
+  owner: M5-02
+  owner_name: 检验执行与检验计划
+  def: 规定某零件/工序要检验哪些特性、用什么量具、抽样方案、判定标准与检验频次的规则。
+  fields:
+  - 检验计划编号
+  - 物料
+  - 工序
+  - 检验项目
+  - 规格上下限
+  - 检验方法
+  - 量具编号
+  - 抽样方案(AQL)
+  - 频次
+  - 是否关键特性
+  - 记录模板
+  pitfall: 检验计划与图纸特性不同步；量具没有与计划绑定，MSA 没有覆盖实际使用的量具。
+  systems:
+  - M1-12
+  - M5-02
+  - M5-04
+  - M5-05
+  - M5-16
+- id: O-51
+  name: 生产订单
+  en: Production Order
+  kind: 事务
+  owner: M2-01
+  owner_name: 企业资源计划
+  def: ERP 下达给工厂的制造指令：要生产什么、多少、按哪份 BOM 与工艺路线、计划开工/完工日期、状态与结算。
+  fields:
+  - 生产订单号
+  - 物料
+  - 数量
+  - BOM 版本
+  - 工艺路线版本
+  - 计划开工
+  - 计划完工
+  - 实际开工
+  - 实际完工
+  - 状态
+  - 成本归集
+  - 优先级
+  pitfall: 生产订单与 MES 工单不是一对一（手工补单、拆单乱），导致成本与产量对不上；关闭不及时，在制品永远挂在账上。
+  systems:
+  - M2-02
+  - M2-03
+  - M2-04
+  - M2-06
+  - M2-07
+- id: O-52
+  name: 备件
+  en: Spare Part
+  kind: 事务/主数据
+  owner: M6-06
+  owner_name: 备件管理与库存优化
+  def: 用于设备维修的备品备件库存物料：最小库存、安全库存、库位、适用设备、替代件与供货周期。
+  fields:
+  - 备件编码
+  - 名称规格
+  - 适用设备
+  - 关键级别
+  - 安全库存
+  - 现有库存
+  - 库位
+  - 采购提前期
+  - 单价
+  - 替代件
+  - 库存状态
+  pitfall: 备件库存放在维修班组自己柜子里不入系统；关键备件没有安全库存，故障时等货一周。
+  systems:
+  - M6-02
+  - M6-06
+  - M11-05
+  - M11-06
+  - M11-09
+- id: O-53
+  name: 服务工单
+  en: Service Work Order
+  kind: 事务
+  owner: M11-05
+  owner_name: 售后服务与维修工单
+  def: 客户报修后派给售后工程师的现场服务任务：故障描述、响应、到场、处理措施、备件使用、客户签字。
+  fields:
+  - 服务单号
+  - 客户
+  - 设备序列号
+  - 故障现象
+  - 报修时间
+  - 响应用时
+  - 工程师
+  - 到场时间
+  - 处理措施
+  - 备件
+  - 费用
+  - 客户签字
+  - 状态
+  pitfall: 服务记录写纸质工单，回来不录入系统，产品的现场故障率/MTBF 永远算不准，也没法反哺研发改进。
+  systems:
+  - M11-05
+  - M11-07
+  - M11-08
+  - M11-09
+  - M11-11
+- id: O-54
+  name: 班次
+  en: Shift
+  kind: 配置 / 主数据
+  owner: M3-05
+  owner_name: 报工与工时管理
+  def: 生产组织的作息单元（早/中/晚班）及其起止时间、休息时间、归属日历，是产量、OEE、工时、能耗所有按班统计指标的共同维度。
+  fields:
+  - 班次代码
+  - 班次名称
+  - 开始时间
+  - 结束时间
+  - 跨天标识
+  - 休息时段
+  - 适用产线
+  - 归属工作日历
+  - 是否有效
+  pitfall: 不同系统班次边界不同（8:00 vs 7:30），产量和工时永远对不平；跨天夜班归属日期不一致，日报月报差一天；休息时间没扣，OEE 计划时间虚高。
+  systems:
+  - M2-03
+  - M3-03
+  - M3-05
+  - M3-10
+  - M10-07
+- id: O-55
+  name: 数据资产目录
+  en: Data Asset Catalog
+  kind: 数据 / 元数据
+  owner: M7-12
+  owner_name: 数据治理与数据质量
+  def: 企业全部数据资产的清单：表/接口/报表/指标/主数据，每项的数据 Owner、责任人、更新频率、来源系统、敏感级别、质量规则。
+  fields:
+  - 资产ID
+  - 资产名称
+  - 类型(表
+  - 接口
+  - 指标
+  - 报表)
+  - 来源系统与库表
+  - 业务含义
+  - 数据Owner
+  - 更新频率
+  - 敏感级别
+  - 质量规则
+  - 下游使用方
+  pitfall: 只知道有数据平台，没人知道哪个表是权威口径；指标一个名字多个算法；找数据靠问人；敏感数据没分级，该脱敏的没脱。
+  systems:
+  - M7-08
+  - M7-11
+  - M7-12
+  - M8-08
+  - M12-17
+- id: O-56
+  name: CAPA单
+  en: CAPA
+  kind: 事务
+  owner: M5-09
+  owner_name: 纠正预防措施与8D
+  def: 纠正与预防措施单（含 8D）：从问题描述、临时措施、根因分析、永久措施到效果验证与关闭的全过程记录。
+  fields:
+  - CAPA编号
+  - 来源(客诉
+  - 内部
+  - 审核)
+  - 问题描述
+  - 严重度
+  - 责任人
+  - D1-D8 步骤记录
+  - 根因
+  - 纠正措施
+  - 预防措施
+  - 验证结果
+  - 状态
+  pitfall: 8D 报告只在回复客户时认真写，关闭后没有把措施"固化成标准/控制计划/FMEA 更新"，同类问题反复发生。
+  systems:
+  - M5-01
+  - M5-09
+  - M5-10
+  - M11-11
+- id: O-57
+  name: 资产卡片
+  en: Fixed Asset Card
+  kind: 事务 / 财务
+  owner: M10-13
+  owner_name: 固定资产管理
+  def: 固定资产的财务档案：资产编号、原值、折旧方法、累计折旧、使用部门、存放地点、对应设备台账。
+  fields:
+  - 资产编号
+  - 名称
+  - 分类
+  - 原值
+  - 购置日期
+  - 折旧方法
+  - 使用年限
+  - 累计折旧
+  - 净值
+  - 使用部门
+  - 存放地点
+  - 关联设备编码
+  - 状态
+  pitfall: 设备台账与资产卡片各一套、编号不对应，年底盘点时"账、卡、物"三不清。
+  systems:
+  - M6-01
+  - M9-14
+  - M10-01
+  - M10-13
+- id: O-58
+  name: 检验报告
+  en: Inspection Report
+  kind: 文档 / 质量
+  owner: M5-02
+  owner_name: 检验执行与检验计划
+  def: 一次检验活动（来料/过程/成品/出货）结束后生成的正式结论文件，含检验依据、抽样、实测数据、判定与签核，对客户与审核员是可交付的证据。
+  fields:
+  - 报告编号
+  - 检验类型
+  - 物料或批次
+  - 检验依据(图纸
+  - 标准
+  - 检验计划)
+  - 抽样数量
+  - 实测数据
+  - 判定结论
+  - 检验员
+  - 审核人
+  - 附件(PDF
+  - COA)
+  pitfall: 报告靠 Word 手工拼，数据与系统脱节；客户要 8D 时翻箱倒柜找报告；实测值只写"合格"不留数值，SPC 无数据可用。
+  systems:
+  - M5-06
+  - M11-04
+  - M11-12
+  - M12-09
+- id: O-59
+  name: 工装
+  en: Tooling & Fixture
+  kind: 主数据 / 资产
+  owner: M3-13
+  owner_name: 工装夹具与治具管理
+  def: 生产过程中除机床外所有工装夹具、检具、模具、刀盘的统称，决定"能不能定位、能不能装对"，是换型时间与防错能力的关键。
+  fields:
+  - 工装编码
+  - 名称
+  - 类型(夹具
+  - 检具
+  - 模具
+  - 治具)
+  - 适用零件与工序
+  - 设计寿命与累计使用次数
+  - 状态(在用
+  - 待用
+  - 维修
+  - 报废)
+  - 存放库位
+  - 校准周期(检具)
+  pitfall: 工装没有独立台账，挂在设备名下；换型时找夹具靠老师傅记忆；检具未按期校准导致误判；工装寿命无计数器，磨损后批量超差才发现。
+  systems:
+  - M1-06
+  - M1-07
+  - M3-12
+  - M3-13
+- id: O-60
+  name: 视频事件
+  en: Video Event
+  kind: 事件 / 安防
+  owner: M9-06
+  owner_name: 视频监控与智能安防
+  def: 摄像头结合 AI 识别出的异常事件（未戴安全帽、闯入危险区、烟火、人员离岗、明火），含截图、位置、时间、处置状态。
+  fields:
+  - 事件ID
+  - 设备(摄像头)
+  - 位置
+  - 事件类型
+  - 发生时间
+  - 置信度
+  - 截图或短视频
+  - 告警接收人
+  - 处置结果与耗时
+  - 误报标记
+  pitfall: 告警泛滥没人看，最后全部忽略；只录不联自动处置，蒸压釜/危险区闯入仍靠人盯屏幕；误报不回流优化模型，准确率一直上不去。
+  systems:
+  - M9-06
+  - M9-07
+  - M9-08
+  - M9-13
+- id: O-61
+  name: 在制品
+  en: Work in Process (WIP)
+  kind: 事务/状态
+  owner: M3-01
+  owner_name: 制造执行系统
+  def: 已投料开工但未完工入库的半成品数量及其所在工序位置，是库存的一部分，也是成本与交期管理的关键。
+  fields:
+  - 在制品编号
+  - 工单
+  - 物料
+  - 批次
+  - 当前工序
+  - 当前位置(库位
+  - 工位)
+  - 数量
+  - 是否合格待检
+  - 停留开始时间
+  - 已停留时长
+  pitfall: 在制品只靠"工单状态"推算，不知道具体停在哪个工序/工位，现场找不到料，账上有、地上无。
+  systems:
+  - M3-01
+  - M3-07
+  - M12-01
+- id: O-62
+  name: 不合格品单
+  en: NCR / Nonconformance
+  kind: 事务
+  owner: M5-08
+  owner_name: 不合格品与MRB管理
+  def: 发现不合格品后的隔离、评审与处置记录：谁发现、哪批、什么问题、评审结论（返工/返修/让步接收/报废/退供应商）。
+  fields:
+  - 不合格单号
+  - 物料
+  - 批次
+  - 数量
+  - 来源工序
+  - 供应商
+  - 缺陷代码
+  - 缺陷描述
+  - 发现人
+  - 评审人
+  - 处置意见
+  - 责任方
+  - 状态
+  - 处置成本
+  pitfall: 现场的不良品放在一边没有开单，被车间私下返工了；让步接收没有客户/工程审批记录。
+  systems:
+  - M5-01
+  - M5-08
+  - M5-09
+- id: O-63
+  name: 质量成本
+  en: Cost of Quality (COQ)
+  kind: 事务 / 财务
+  owner: M5-11
+  owner_name: 质量成本管理
+  def: 为质量付出的全部成本，分四类：预防成本（培训、体系）、鉴定成本（检验、试验）、内部损失（报废、返工）、外部损失（客诉、索赔、召回）。用来回答"质量到底花了多少钱、值不值"。
+  fields:
+  - 期间
+  - 成本类别(预防
+  - 鉴定
+  - 内损
+  - 外损)
+  - 金额
+  - 归集来源(财务凭证
+  - 报废单
+  - 索赔单)
+  - 责任部门
+  - 产品线
+  - 质量成本占销售额比
+  pitfall: 只统计报废和客诉（可见损失），不算预防和鉴定投入，导致"砍检验预算"反而总成本上升；内损归集不到具体产品线，无法定位改进重点。
+  systems:
+  - M5-11
+  - M5-14
+  - M7-11
+- id: O-64
+  name: 资源
+  en: Resource (Capacity)
+  kind: 主数据 / 计划
+  owner: M2-06
+  owner_name: 产能规划与负荷平衡
+  def: 产能与资源能力模型中的可计划资源：产线、设备、模具、人力、班次工时等，用于 CRP 粗能力校验与排程约束。
+  fields:
+  - 资源ID
+  - 名称
+  - 类型(设备
+  - 产线
+  - 人力
+  - 模具)
+  - 所属工作中心
+  - 可用产能与日历
+  - 效率系数
+  - 是否瓶颈资源
+  - 替代资源
+  pitfall: 产能按理论值填，不扣点检、换型、维护；工作日历与 HR/设备系统不同步；共享模具没纳入约束，计划排得漂亮但第二天没模具用。
+  systems:
+  - M2-03
+  - M2-06
+  - M8-02
+- id: O-65
+  name: 发票
+  en: Invoice
+  kind: 事务 / 财务
+  owner: M10-01
+  owner_name: 财务共享与总账
+  def: 企业开出的销项发票与收到的进项发票：抬头、税号、金额、税额、税率、商品明细、开票与认证状态，是应收应付、税务申报与三单匹配的凭据。
+  fields:
+  - 发票号码
+  - 发票代码
+  - 类型(专票
+  - 普票)
+  - 购销方与税号
+  - 开票日期
+  - 金额与税额
+  - 税率
+  - 明细行
+  - 关联订单
+  - 收货
+  - 付款
+  - 认证状态
+  - 红冲标识
+  pitfall: ERP、开票系统、税务平台三套数据不一致；进项发票不入库不认证，月底才想起来；三单（订单-收货-发票）匹配靠 Excel，人工核销容易错。
+  systems:
+  - M10-01
+  - M10-05
+  - M10-06
+- id: O-66
+  name: 知识条目
+  en: Knowledge Article
+  kind: 文档 / 知识
+  owner: M10-15
+  owner_name: 企业知识库与文档协同
+  def: 沉淀下来的可复用经验：设备故障处置、工艺参数调整、客诉答复模板、SOP 与培训要点，通常带标签、作者、审核与使用反馈。
+  fields:
+  - 条目ID
+  - 标题
+  - 分类与标签
+  - 正文或附件
+  - 来源(故障
+  - 项目
+  - 客诉)
+  - 作者与审核人
+  - 适用产线
+  - 设备
+  - 工序
+  - 版本
+  - 浏览量
+  - 有用反馈
+  pitfall: 一个老师傅退休带走全部经验；知识库写成"会议室密码"式文件，没人看得懂也没人更新；与报修/客诉流程不联动，事发时搜不到。
+  systems:
+  - M8-04
+  - M10-15
+  - M11-08
+- id: O-67
+  name: 评估报告
+  en: Assessment Report
+  kind: 文档 / 治理
+  owner: M12-15
+  owner_name: 智能制造能力成熟度评估
+  def: 对工厂数字化/智能制造水平的系统评估结论（如 CMMM 智能制造成熟度、DCMM 数据管理成熟度、两化融合自评估）：各能力域得分、综合等级、差距与改进路线。
+  fields:
+  - 报告编号
+  - 评估模型与版本
+  - 评估范围与对象
+  - 评估时间
+  - 各能力域得分
+  - 综合等级
+  - 差距项与证据
+  - 改进建议优先级
+  - 评估机构与人员
+  pitfall: 为了拿补贴/称号做一次评估，之后与改进计划两张皮；自评全是高分没有证据支撑；每年重新评估口径不一致，无法看进步曲线。
+  systems:
+  - M12-15
+  - M12-16
+  - M12-17
+- id: O-68
+  name: 计量单位
+  en: Unit of Measure
+  kind: 主数据
+  owner: M2-01
+  owner_name: 企业资源计划
+  def: 物料数量的计量口径及换算关系（件/箱/千克/米/米 vs 码），影响库存、采购、BOM 用量和成本。
+  fields:
+  - 单位编码
+  - 名称
+  - 基本单位
+  - 换算分子分母
+  - 精度
+  - 所属类别
+  pitfall: 螺纹钢按"吨"采购、按"根"领用却没有换算率；BOM 用量用"克"而采购用"千克"，导致需求放大或缩小 1000 倍。
+  systems:
+  - M5-05
+  - M7-09
+- id: O-69
+  name: 派工单
+  en: Dispatch List
+  kind: 事务
+  owner: M3-03
+  owner_name: 车间排产与派工调度
+  def: 把工单/工序分配到具体班次、设备、人员执行的任务清单，常由车间排产自动生成并下发到工位终端。
+  fields:
+  - 派工单号
+  - 班次
+  - 工作中心
+  - 设备
+  - 操作工
+  - 工单工序
+  - 计划开始结束
+  - 顺序号
+  - 实际开始结束
+  - 状态
+  pitfall: 排产结果（派工单）与现场实际执行"两张皮"：急单靠吼、插单不走系统，派工单变成摆设。
+  systems:
+  - M3-01
+  - M3-03
+- id: O-70
+  name: 点检记录
+  en: Inspection Round Record
+  kind: 事务
+  owner: M6-03
+  owner_name: TPM点检与自主保养
+  def: 班前/班后/日常设备点检的执行记录：检查了哪些点检项、结果正常/异常、异常是否已报修。
+  fields:
+  - 点检单号
+  - 设备
+  - 点检类型
+  - 点检时间
+  - 点检人
+  - 点检项
+  - 标准值
+  - 实测值
+  - 结果
+  - 异常描述
+  - 是否触发报修
+  pitfall: 点检表挂在设备上签字，异常项打"√"过了也没人管；点检数据和维修工单不联动，异常无法闭环。
+  systems:
+  - M6-03
+  - M6-10
+- id: O-71
+  name: 保修索赔单
+  en: Warranty Claim
+  kind: 事务
+  owner: M11-07
+  owner_name: 保修索赔管理
+  def: 客户或经销商就故障件提出的保修赔付申请：故障件、序列号、故障代码、索赔工时与金额、是否批准。
+  fields:
+  - 索赔单号
+  - 客户
+  - 经销商
+  - 产品序列号
+  - 故障件
+  - 故障日期
+  - 故障代码
+  - 索赔金额
+  - 审核结果
+  - 旧件回运
+  - 关联批次
+  pitfall: 保修索赔不分析失效模式（FRACAS），只付钱了事，不知道损失来自哪道工序、哪批外购件。
+  systems:
+  - M11-05
+  - M11-07
+- id: O-72
+  name: 模具
+  en: Mold / Tooling
+  kind: 主数据 / 资产
+  owner: M12-13
+  owner_name: 模具全生命周期管理
+  def: 模具、夹具、治具等工装的档案：编号、适用产品、寿命次数、当前状态、所在位置、保养与维修历史。
+  fields:
+  - 模具编号
+  - 类型
+  - 适用产品
+  - 零件
+  - 穴数
+  - 设计寿命
+  - 已生产次数
+  - 当前状态(在库
+  - 在机
+  - 维修
+  - 报废)
+  - 存放位置
+  - 保养记录
+  - 累计成本
+  pitfall: 模具寿命靠老师傅记，到了寿命还继续用，导致产品飞边/尺寸超差批量报废；模具不在系统里，排产时不知道够不够用。
+  systems:
+  - M3-12
+  - M12-13
+- id: O-73
+  name: 试验报告
+  en: Test Report
+  kind: 文档 / 研发验证
+  owner: M1-13
+  owner_name: 试验验证与试验数据管理
+  def: 试验任务完成后的正式结果文件：样品信息、条件、过程数据、结论、偏差分析，是 APQP/PPAP 与客户认可的必要提交物。
+  fields:
+  - 报告编号
+  - 关联试验任务
+  - 样品与设计版本
+  - 试验条件
+  - 数据与曲线
+  - 结论
+  - 偏差与风险评估
+  - 编写与批准人
+  - 附件
+  pitfall: 报告 Word 写了就存档，数据不回流到设计知识与 FMEA；同一试验重复做，因为找不到上次报告；客户审核要原始数据，只给结论页。
+  systems:
+  - M1-13
+  - M5-07
+- id: O-74
+  name: 刀具
+  en: Cutting Tool
+  kind: 主数据 / 资产
+  owner: M3-16
+  owner_name: 刀具寿命管理
+  def: 机加工使用的切削刀具及其参数档案，同一把刀（刀具号）会多次领用与刃磨，需按寿命管理。
+  fields:
+  - 刀具编码
+  - 规格型号
+  - 刀具类型
+  - 适用机床与工序
+  - 寿命(加工件数
+  - 时长)
+  - 已用寿命
+  - 剩余寿命
+  - 刃磨次数
+  - 状态(在库
+  - 在用
+  - 刃磨
+  - 报废)
+  - 供应商
+  pitfall: 刀具寿命靠人记在纸上，崩刃后才知已超寿命；刀具参数（转速、进给）各机床不一致；同一刀位换刀不记录，质量问题查不到是哪把刀。
+  systems:
+  - M1-05
+  - M3-16
+- id: O-75
+  name: 上料记录
+  en: Feeder / Loading Record
+  kind: 事务 / 追溯
+  owner: M3-14
+  owner_name: 上料防错与料站管理
+  def: SMT/自动化产线每盘料上料时扫描校验的记录：料号、批次、Feeder 料站位号、上料时间、操作员、扫码校验结果。
+  fields:
+  - 记录ID
+  - 产线或设备
+  - 料站位号
+  - 料号
+  - 批次
+  - Feeder编号
+  - 上料时间
+  - 操作员
+  - 校验结果
+  - 下料时间
+  - 剩余数量
+  pitfall: 错料靠人眼看，换料没扫码；同一料号多批次混放，追溯不到具体批次；上料记录不与产品序列号关联，客诉时无法界定影响范围。
+  systems:
+  - M3-14
+  - M12-06
+- id: O-76
+  name: 技能资质
+  en: Skill & Qualification Matrix
+  kind: 主数据
+  owner: M3-18
+  owner_name: 技能矩阵与上岗资格管理
+  def: 员工—岗位—技能的矩阵：谁会哪台设备、哪个工序、是否持证（叉车、电工、焊接、特种设备），以及有效期。
+  fields:
+  - 员工工号
+  - 岗位
+  - 工位
+  - 技能等级
+  - 是否持证
+  - 证书编号
+  - 有效期
+  - 已培训学时
+  - 上岗授权状态
+  - 上次评估日期
+  pitfall: 技能矩阵贴在车间墙上从不更新；排班/派工不校验资质，无证上岗被审核开不符合项；关键工序只有 1 人会，请假就停线。
+  systems:
+  - M3-18
+  - M8-13
+- id: O-77
+  name: 组织架构
+  en: Organization Structure
+  kind: 主数据
+  owner: M10-07
+  owner_name: 人力资源管理
+  def: 企业部门、层级、成本中心与岗位的树形结构，是所有单据审批流、成本归集、权限范围的骨架。
+  fields:
+  - 组织编码
+  - 名称
+  - 上级组织
+  - 类型(公司
+  - 工厂
+  - 部门
+  - 工段
+  - 班组)
+  - 负责人
+  - 成本中心
+  - 生效与失效日期
+  - 是否法人实体
+  pitfall: 不同系统组织树不一致，ERP 按成本中心、MES 按产线、HR 按部门，报表汇总对不上；组织调整只在 HR 改，审批流仍走旧组织；历史单据按新组织重算。
+  systems:
+  - M9-05
+  - M10-07
+- id: O-78
+  name: 流程定义
+  en: Process Definition / Workflow
+  kind: 配置
+  owner: M10-09
+  owner_name: 协同办公与流程审批
+  def: BPM/OA/ERP 工作流引擎中可执行的审批流定义：节点、审批人规则、条件分支、表单与超时规则。
+  fields:
+  - 流程编码
+  - 名称
+  - 版本
+  - 适用范围
+  - 节点清单
+  - 审批规则
+  - 条件分支
+  - SLA 时限
+  - 表单ID
+  - 生效与失效日期
+  - 发布状态
+  pitfall: 流程改动直接覆盖线上版本，无法追溯当时为何这么走；流程定义与制度文本两套，审计时对不上；分支条件写死在代码里，改一个条件要发版。
+  systems:
+  - M8-08
+  - M10-09
+- id: O-79
+  name: 网络拓扑
+  en: Network Topology
+  kind: 配置 / 基础设施
+  owner: M9-02
+  owner_name: 工业网络与TSN
+  def: 工厂 IT 与 OT 网络的结构图与配置：区域划分、交换机/防火墙/网关位置、VLAN、IP 段、链路冗余、与 DMZ 隔离关系。
+  fields:
+  - 区域(IT
+  - OT
+  - DMZ)
+  - 设备节点
+  - 连接关系
+  - VLAN与IP网段
+  - 防火墙策略
+  - 所属安全等级(等保
+  - IEC 62443 SL)
+  - 变更记录
+  - 责任人
+  pitfall: 拓扑图画在 PPT 里，改线不改图；OT 与 IT 直接连通无隔离，勒索软件一打一片；IP 地址分配无台账，设备冲突靠拔网线找。
+  systems:
+  - M9-02
+  - M9-15
+- id: O-80
+  name: 故障代码
+  en: Failure Code
+  kind: 配置 / 主数据
+  owner: M6-02
+  owner_name: 设备维护管理
+  def: 设备故障/停机的标准分类编码（如"机械-传动-皮带断裂"），用于报修单、MDC 停机原因、FMEA 与维修知识库的统一归类。
+  fields:
+  - 故障代码
+  - 故障名称
+  - 大类
+  - 中类
+  - 适用设备类型
+  - 是否计划停机
+  - 对 OEE 的影响归类
+  - 建议处置
+  - 是否停线
+  pitfall: 停机原因随手写"故障"，六成记录无分析价值；故障代码与设备类别不匹配，无法比较同类设备 MTBF；报修与 MDC 停机原因两套码。
+  systems:
+  - M6-02
+  - M6-11
+- id: O-81
+  name: 报价单
+  en: Quotation
+  kind: 事务 / 营销
+  owner: M11-03
+  owner_name: 配置报价
+  def: 向客户提交的价格承诺文件：产品配置、数量阶梯、单价、折扣、交期、付款条件、有效期与审批记录，是后续销售订单与合同的价格依据。
+  fields:
+  - 报价单号
+  - 客户
+  - 商机或询价
+  - 产品与配置
+  - 数量阶梯
+  - 单价与总价
+  - 成本估算
+  - 毛利率
+  - 折扣与特价审批
+  - 有效期
+  - 状态(草稿
+  - 审批
+  - 已发
+  - 中标
+  - 失效)
+  pitfall: 报价靠老 Excel，一单一价无法复用；成本估算不含损耗、模具费、运费，签单才发现亏；报价版本没管理，客户手上的价和销售说的不一样。
+  systems:
+  - M11-01
+  - M11-03
+- id: O-82
+  name: 计量器具
+  en: Measuring Equipment & Gauge
+  kind: 主数据 / 资产
+  owner: M5-05
+  owner_name: 量检具与校准管理
+  def: 用于质量检测的量具与仪器（卡尺、千分尺、三坐标、拉力机、温度计）的登记与校准档案，是 MSA 与溯源的执行对象。
+  fields:
+  - 器具编号
+  - 名称型号
+  - 测量范围与精度
+  - 准确度等级
+  - 校准周期
+  - 上次与下次校准日期
+  - 校准结果与证书
+  - 状态(在用
+  - 停用
+  - 报废)
+  - 使用人
+  - 存放位置
+  pitfall: 超期未校准还在用，出问题倒查全部检验失效；现场量具与台账对不上，编号磨掉；校准证书纸质归档，审核时找不到哪把量具测的哪个产品。
+  systems:
+  - M5-04
+  - M5-05
+- id: O-83
+  name: 排污监测记录
+  en: Emission Monitoring Record
+  kind: 事件 / 合规
+  owner: M9-09
+  owner_name: 环保在线监测
+  def: 废水、废气（VOCs、颗粒物、SO2、NOx）、噪声、固废的在线与手工监测数据，以及超标报警与处置记录，用于环保合规与行政处罚举证。
+  fields:
+  - 监测点
+  - 污染物因子
+  - 监测方式(在线
+  - 手工)
+  - 实测浓度
+  - 折算浓度
+  - 标准限值
+  - 排放量
+  - 超标标识
+  - 时间
+  - 超标处置记录
+  - 上传环保平台状态
+  pitfall: 只登录不上传，环保平台显示缺失；超标报警只提醒不闭环，没人记录原因与整改；在线设备故障期间没有补录手工数据。
+  systems:
+  - M9-09
+  - M9-10
+- id: O-84
+  name: 回款记录
+  en: Collection Record
+  kind: 事务 / 财务
+  owner: M11-01
+  owner_name: 客户关系管理
+  def: 按订单/合同跟踪的客户回款：应收金额、账期、到期日、已收、逾期天数、催收动作与结果，是线索到回款（O2C）闭环的终点。
+  fields:
+  - 回款计划ID
+  - 客户
+  - 关联订单与发票
+  - 应收金额
+  - 账期
+  - 到期日
+  - 已回金额
+  - 回款日期
+  - 逾期天数
+  - 催收记录
+  - 坏账风险标记
+  pitfall: 合同签了没人盯回款，账期到了才想起；回款与订单不关联，销售和财务各算一套；逾期没有分级催收，坏账才发现。
+  systems:
+  - M11-01
+- id: O-85
+  name: 满意度调查
+  en: Customer Satisfaction Survey
+  kind: 事务 / 营销
+  owner: M11-11
+  owner_name: 客户质量与满意度管理
+  def: 按周期或项目向客户发放的满意度问卷及结果：问卷维度、评分、开放意见、低分项改进跟踪。
+  fields:
+  - 调查ID
+  - 客户与联系人
+  - 调查周期与类型
+  - 评估维度
+  - 各维度评分
+  - 总分
+  - 低分与投诉项
+  - 改进措施与责任人
+  - 关闭状态
+  pitfall: 只发不分析，低分项没人跟进；问卷问题年年一样，跟不上客户新要求；满意度与客诉数据不联动。
+  systems:
+  - M11-11
+- id: O-86
+  name: 承运商
+  en: Carrier
+  kind: 主数据 / 物流
+  owner: M4-09
+  owner_name: 运输管理系统
+  def: 负责运输的物流服务商档案：资质、服务范围、运力、价格协议、KPI 评分与考核结果。
+  fields:
+  - 承运商编码
+  - 名称
+  - 资质证照
+  - 服务区域与方式(陆运
+  - 空运
+  - 快递)
+  - 运价协议
+  - 可用车辆与线路
+  - 准时率
+  - 破损率评分
+  - 状态
+  pitfall: 承运商运费与考核数据不在系统里，选谁靠关系；运费结算靠对账单，差异没人追；危化品承运资质过期仍派单。
+  systems:
+  - M4-09
+- id: O-87
+  name: 运费结算单
+  en: Freight Settlement
+  kind: 事务 / 财务
+  owner: M4-09
+  owner_name: 运输管理系统
+  def: 按周期与承运商对账结算运费的依据：运单明细、计费重量/体积、协议价格、附加费、差异调整与开票付款状态。
+  fields:
+  - 结算单号
+  - 承运商
+  - 结算周期
+  - 关联运单
+  - 计费重量与体积
+  - 协议价与计费金额
+  - 附加费
+  - 调整金额
+  - 差异说明
+  - 确认状态
+  - 开票与付款状态
+  pitfall: 运费靠线下 Excel 对账，漏单错价多付；运单与订单不关联，运费无法归集到订单/产品成本；对账周期拖到季度。
+  systems:
+  - M4-09
+- id: O-88
+  name: 在途事件
+  en: In-transit Event
+  kind: 事件 / 物流
+  owner: M4-11
+  owner_name: 物流可视化与在途追踪
+  def: 货物在运输过程中发生的异常事件：延误、偏航、超温、破损、丢失、签收差异，以及通知与处置记录。
+  fields:
+  - 事件ID
+  - 关联运单
+  - 事件类型
+  - 发生时间与地点
+  - 影响程度
+  - 通知客户状态
+  - 处置措施
+  - 责任方
+  - 关闭时间
+  pitfall: 在途异常靠司机电话通知，客户比系统先知道；没有温控记录，冷链/危化品出问题无法举证；事件不闭环考核承运商。
+  systems:
+  - M4-11
+- id: O-89
+  name: 应急事件
+  en: Emergency Event
+  kind: 事件 / 安全
+  owner: M9-08
+  owner_name: 消防与应急指挥
+  def: 火灾、泄漏、人员伤害、自然灾害、停电等突发事件从上报到关闭的全过程记录：事件分级、响应、处置、损失与调查。
+  fields:
+  - 事件ID
+  - 事件类型与等级
+  - 发生时间地点
+  - 发现方式
+  - 上报与响应时间
+  - 处置措施
+  - 涉及人员
+  - 设备
+  - 环境
+  - 损失
+  - 原因分析
+  - 整改项
+  - 关闭状态
+  pitfall: 应急预案只演练不记录；事件上报怕担责而瞒报；没有响应时间统计，演练和改进没有依据。
+  systems:
+  - M9-08
+- id: O-90
+  name: 安全事件记录
+  en: Security Incident Record
+  kind: 事件 / 安全
+  owner: M9-01
+  owner_name: 工业网络安全与工控防火墙
+  def: 网络安全/工控安全事件的登记与处置：事件类型（病毒、异常登录、非法外联、勒索）、影响资产、时间线、处置与复盘。
+  fields:
+  - 事件ID
+  - 事件类型与级别
+  - 发现时间与发现源
+  - 影响资产与业务
+  - 攻击路径与指标(IOC)
+  - 响应动作与时间线
+  - 处置结果
+  - 根因与整改项
+  - 关闭状态
+  pitfall: 日志很多但没人看，出事后才回溯；事件只处理不沉淀为检测规则；OT 侧事件不通报 IT，同类问题反复发生。
+  systems:
+  - M9-04
+- id: O-91
+  name: 风险分级管控清单
+  en: Risk Classification & Control List
+  kind: 配置 / 安全
+  owner: M9-11
+  owner_name: 安全生产双控与作业许可
+  def: 双重预防机制中的风险清单：作业活动/设备设施、风险点、危害因素、风险等级（红橙黄蓝）、管控措施、责任人与检查频次。
+  fields:
+  - 风险点编号
+  - 风险类别
+  - 危险源描述
+  - 可能事故
+  - LEC
+  - 风险矩阵分值
+  - 风险等级
+  - 管控措施
+  - 责任部门与责任人
+  - 排查频次
+  - 有效期
+  pitfall: 清单是安全员照着模板抄的，和现场作业不对应；风险等级从不复评；排查记录与风险清单脱节，隐患反复出现在同一位置。
+  systems:
+  - M9-11
+- id: O-92
+  name: 职业健康档案
+  en: Occupational Health Record
+  kind: 事务 / 人事
+  owner: M9-12
+  owner_name: 职业健康管理
+  def: 接触职业病危害因素员工的体检、危害告知、防护用品发放与职业健康监护记录，是合规检查高危项。
+  fields:
+  - 员工工号
+  - 岗位与危害因素(粉尘
+  - 噪声
+  - 化学)
+  - 上岗前
+  - 在岗
+  - 离岗体检记录
+  - 体检结论与复查
+  - 危害告知书
+  - 防护用品发放
+  - 体检周期
+  pitfall: 体检报告纸质存档，与岗位暴露不关联；漏检/超期无人提醒，被卫健检查处罚；防护用品发放无签收记录。
+  systems:
+  - M9-12
+- id: O-93
+  name: 访客记录
+  en: Visitor Record
+  kind: 事务 / 安防
+  owner: M9-13
+  owner_name: 访客与车辆管理
+  def: 外来人员（客户、供应商、施工、参观）进厂登记与陪同记录：来访事由、接待人、区域授权、安全教育、进出时间与证件。
+  fields:
+  - 访客ID
+  - 姓名与单位
+  - 来访事由
+  - 接待人
+  - 授权区域
+  - 安全教育确认
+  - 进出时间
+  - 随身物品与车辆
+  - 证件号(脱敏)
+  - 黑白名单标记
+  pitfall: 进门登记本手写，工厂参观/施工人员进到车间关键区域无人知道；承包商名单与门禁权限不联动；安全事故时说不清厂内有多少外来人员。
+  systems:
+  - M9-13
+- id: O-94
+  name: 银行账户
+  en: Bank Account
+  kind: 主数据 / 财务
+  owner: M10-04
+  owner_name: 资金管理与司库
+  def: 企业用于收付款的银行账户档案：开户行、账号、币种、账户性质（基本户/一般户/专户）、是否资金池归集、用途与权限。
+  fields:
+  - 账户编号
+  - 开户行与支行
+  - 账号
+  - 币种
+  - 账户性质
+  - 是否基本户
+  - 申万业务范围
+  - 资金池层级
+  - 网银U盾保管人
+  - 启用与销户日期
+  pitfall: 账户清单没统一台账，网银分散在不同人手里；收款账户与客户档案不匹配，回款认领靠人工；销户后仍有自动扣款。
+  systems:
+  - M10-04
+- id: O-95
+  name: 节拍
+  en: Takt Time / Cycle Time
+  kind: 主数据 / 工艺参数
+  owner: M3-11
+  owner_name: 产线平衡与节拍分析
+  def: 产线设计与平衡计算用的时间参数：节拍（客户需求决定的生产节奏）= 可用工作时间 ÷ 客户需求量；工序周期时间 CT 是每工位实际用时。
+  fields:
+  - 产品
+  - 产线
+  - 客户需求量
+  - 可用工作时间
+  - 节拍(Takt)
+  - 各工序周期时间
+  - 工位数
+  - 平衡率
+  - 瓶颈工位
+  - 适用日期
+  pitfall: 把节拍当标准工时用，导致产能测算偏差；需求变了节拍不更新，产线越忙越堵；平衡率只看理论均值不看在制品积压。
+  systems:
+  - M3-11
+- id: O-96
+  name: 换型记录
+  en: Changeover Record
+  kind: 事务 / 生产
+  owner: M3-12
+  owner_name: 快速换型管理
+  def: 设备或产线从生产 A 产品切换到 B 产品的过程记录：开始/结束时间、换模换刀、调试、首件确认、耗时与责任人，是 SMED 改善的数据基础。
+  fields:
+  - 记录ID
+  - 设备或产线
+  - 前产品与后产品
+  - 开始与结束时间
+  - 换型类型(内作业
+  - 外作业)
+  - 换模
+  - 换刀
+  - 参数调整耗时
+  - 首件检验时间
+  - 操作人
+  - 异常原因
+  pitfall: 换型时间算到"停机"里，看不出是换型造成的；内作业外作业不区分，改善无从下手；换型后首件等待时间长，记在运行时间导致性能稼动率虚低。
+  systems:
+  - M3-12
+- id: O-97
+  name: 标签模板
+  en: Label Template
+  kind: 配置
+  owner: M3-15
+  owner_name: 标识与标签管理
+  def: 物料/成品/包装标签的打印模板定义：字段布局、条码类型（Code128/QR/DataMatrix）、数据源绑定、打印份数与规则。
+  fields:
+  - 模板编码
+  - 名称
+  - 版本
+  - 标签尺寸
+  - 绑定字段与数据源
+  - 条码
+  - 二维码类型
+  - 打印份数规则
+  - 适用物料或客户
+  - 启用状态
+  pitfall: 客户标签格式各自一套，模板没人维护版本；模板绑定的字段改了系统就打印错；标签打印与报工不同步，标签贴错批次。
+  systems:
+  - M3-15
+- id: O-98
+  name: 工位
+  en: Workstation / Work Center Station
+  kind: 主数据
+  owner: M3-20
+  owner_name: 工位智能终端
+  def: 产线上最小作业单元：工位编号、所属产线/工段、绑定设备与工装、作业内容、节拍、定员与所在车间位置。
+  fields:
+  - 工位编码
+  - 名称
+  - 所属产线与工段
+  - 工位类型
+  - 绑定设备
+  - 工装
+  - 工序
+  - 标准作业与SOP
+  - 节拍与定员
+  - 线边库位
+  - 状态
+  pitfall: 工位编码一套、设备编号一套，数据对不上；工位与工序多对多未维护，报工选错工位；换线后工位用途变更但系统不改。
+  systems:
+  - M3-20
+- id: O-99
+  name: 抽样方案
+  en: Sampling Plan
+  kind: 配置 / 质量
+  owner: M5-02
+  owner_name: 检验执行与检验计划
+  def: 规定检验抽样数量与接收判定的规则（如 GB/T 2828.1 AQL 抽样）：批量范围、样本量字码、抽样数量、Ac/Re、AQL 值。
+  fields:
+  - 方案编号
+  - 适用检验类型与物料
+  - 依据标准
+  - 批量范围
+  - 样本量
+  - AQL 或判定准则
+  - 检验水平
+  - 接收数 Ac
+  - 拒收数 Re
+  - 版本
+  pitfall: 抽样方案凭经验"抽 5 件"，无统计依据；不同检验员抽的样本量不一样，批合格判定不可复现；方案不随物料风险等级调整。
+  systems:
+  - M5-02
+- id: O-100
+  name: 报废记录
+  en: Scrap Record
+  kind: 事务 / 生产
+  owner: M5-11
+  owner_name: 质量成本管理
+  def: 物料、在制或成品被判报废的处置记录：数量、原因代码、责任工序、判定人、审批与财务处理，是质量成本与损耗率的数据来源。
+  fields:
+  - 报废单号
+  - 关联工单与批次
+  - 物料与数量
+  - 报废原因与缺陷代码
+  - 责任工序与设备
+  - 判定人与审批
+  - 是否可返工
+  - 退供应商
+  - 金额
+  - 财务过账状态
+  pitfall: 报废随手扔掉不报，账实不符、损耗率失真；报废原因全写"不良"，无法归因；已报报废仍被返工流出，追溯断裂。
+  systems:
+  - M5-11
+- id: O-101
+  name: 质量门
+  en: Quality Gate
+  kind: 配置 / 质量
+  owner: M5-13
+  owner_name: 质量门与放行管理
+  def: 在研发/生产阶段关卡设定的质量放行检查点：门禁条件（交付物、检项、整改关闭率）与放行决策（Go/No-Go）。
+  fields:
+  - 门编号
+  - 适用阶段或工序
+  - 检查项与交付物清单
+  - 准出条件(阈值)
+  - 评审人与决策角色
+  - 放行结果与时间
+  - 例外批准记录
+  pitfall: 质量门开了但不卡，条件不满足照样放行；放行靠会议微信群拍板，没有证据留痕；例外放行无审批，事后无法追责。
+  systems:
+  - M5-13
+- id: O-102
+  name: 功能位置
+  en: Functional Location
+  kind: 主数据 / 资产
+  owner: M6-01
+  owner_name: 企业资产管理
+  def: EAM/CMMS 中设备的安装位置与层级结构（厂区-车间-线体-设备-部件），用于设备树、维修工单定位与故障隔离。
+  fields:
+  - 功能位置编码
+  - 名称
+  - 上级位置
+  - 位置类型(厂房
+  - 区域
+  - 线体
+  - 设备)
+  - 关联资产编号
+  - 所属成本中心
+  - 责任人
+  - 状态
+  pitfall: 设备台账有设备号但无安装位置，维修找不到设备；功能位置层级和实际产线变更不同步；备件不挂功能位置，换件追溯难。
+  systems:
+  - M6-01
+- id: O-103
+  name: 点检项
+  en: Inspection Item
+  kind: 配置 / 设备
+  owner: M6-03
+  owner_name: TPM点检与自主保养
+  def: TPM 日常/定期点检标准中的每个检查项目：部位、方法（目视/听音/测温）、标准值、判定、异常上报规则与周期。
+  fields:
+  - 点检项ID
+  - 适用设备类型
+  - 点检部位
+  - 点检方法
+  - 检查标准与量程
+  - 判定准则
+  - 点检周期(班
+  - 日
+  - 周)
+  - 责任人
+  - 关联备件与润滑
+  pitfall: 点检表纸质打钩，异常项不上报；点检标准与实际不符，操作工凭感觉；点检数据不积累，无法做预防性维护。
+  systems:
+  - M6-03
+- id: O-104
+  name: 设备报警
+  en: Equipment Alarm
+  kind: 事件 / 设备
+  owner: M6-04
+  owner_name: 设备联网与数据采集
+  def: 设备 PLC/SCADA/机器人产生的报警记录：报警代码、级别、触发时间、持续时间、处置人与处置结果，是 MTBF/MTTR 与故障分析的基础。
+  fields:
+  - 报警ID
+  - 设备编号
+  - 报警代码与描述
+  - 报警级别(提示
+  - 警告
+  - 故障
+  - 致命)
+  - 触发与恢复时间
+  - 持续时长
+  - 是否导致停机
+  - 处置人
+  - 处置结果与根因
+  pitfall: 报警泛滥、无级别，操作工直接屏蔽报警；报警与工单不联动，处理无记录；只存最近几天，月度分析时数据没了。
+  systems:
+  - M6-04
+- id: O-105
+  name: 能源成本
+  en: Energy Cost
+  kind: 事务 / 能源
+  owner: M6-07
+  owner_name: 能源管理系统
+  def: 按班次/产线/产品分摊的电、水、气、蒸汽等能源费用：用量、单价（含峰谷平）、分摊规则、单耗与成本对比。
+  fields:
+  - 期间
+  - 能源介质
+  - 表计或区域
+  - 用量与单位
+  - 单价与峰谷平电价
+  - 分摊规则(按工时
+  - 产量
+  - 面积)
+  - 金额
+  - 单件能耗成本
+  - 对标预算
+  pitfall: 能源账单月末才出，生产时看不到实时能耗；分摊规则拍脑袋，车间间扯皮；峰谷平电价不分时段，节能建议没抓手。
+  systems:
+  - M6-07
+- id: O-106
+  name: 碳排因子
+  en: Emission Factor
+  kind: 主数据 / 能源
+  owner: M6-09
+  owner_name: 碳管理与产品碳足迹
+  def: 把能源消耗与物料用量换算成温室气体排放的标准系数：电力、燃气、燃料、外购蒸汽、主要原材料的排放因子及来源版本。
+  fields:
+  - 因子编码
+  - 适用活动或物料
+  - 排放范围(Scope1
+  - '2'
+  - 3)
+  - 因子值
+  - 单位
+  - 数据来源(如生态环境部
+  - 发改委
+  - IPCC)
+  - 版本年份
+  - 有效期
+  pitfall: 因子来源不统一、版本过期，核算结果被审计质疑；Scope3 供应链因子缺失；只算电不谈物料，PCF 报告算不全。
+  systems:
+  - M6-09
+- id: O-107
+  name: 报表
+  en: Report / Dashboard
+  kind: 数据 / 分析
+  owner: M7-11
+  owner_name: 指标平台与经营分析
+  def: 基于业务数据生成的固定或自助分析报表：指标口径、数据来源、刷新频率、维度筛选、受众与发布渠道。
+  fields:
+  - 报表ID
+  - 名称与分类
+  - 业务负责人
+  - 指标与口径
+  - 数据来源与刷新频率
+  - 维度与筛选
+  - 权限与受众
+  - 发布渠道
+  - 最后访问时间
+  pitfall: 同一指标多张报表数字打架；报表堆成山没人看，领导还在群里要 Excel；口径变更无版本管理，旧报表仍在用。
+  systems:
+  - M8-07
+- id: O-108
+  name: 历史报价
+  en: Historical Quotation
+  kind: 事务 / 成本估算
+  owner: M8-11
+  owner_name: 智能报价与成本估算
+  def: 过往项目的报价与核价数据沉淀：产品配置、工艺路线、工时材料成本、实际毛利与中标结果，用于 AI 辅助报价与成本估算模型训练。
+  fields:
+  - 报价记录ID
+  - 日期
+  - 客户与产品规格
+  - 工艺路线
+  - 材料与工时成本
+  - 报价与成交价
+  - 毛利与偏差
+  - 中标与否
+  - 特征标签(复杂度
+  - 材质
+  - 批量)
+  pitfall: 报价数据散落在个人电脑，无法沉淀为知识；报价后不跟踪实际成本，历史数据无法用于模型；特征字段没标注，AI 估不准。
+  systems:
+  - M8-11
+- id: O-109
+  name: 控制计划
+  en: Control Plan
+  kind: 配置
+  owner: M1-11
+  owner_name: 产品质量先期策划与新品导入
+  def: 由 FMEA 导出的"每道关键工序要控制什么、怎么控、控不住怎么办"的文件，是现场检验与 SPC 的直接依据。
+  fields:
+  - 工序号
+  - 特性编号
+  - 产品
+  - 过程特性
+  - 规格与公差
+  - 评价方法
+  - 样本量
+  - 频率
+  - 控制方法
+  - 反应计划
+  - 责任人
+  pitfall: 控制计划只在 PPAP 审核时用，现场执行的是另一套；改了 FMEA 没同步改控制计划，审核一查一个不符合项。
+  systems:
+  - M1-12
+- id: O-110
+  name: 客户投诉
+  en: Customer Complaint
+  kind: 事务
+  owner: M11-11
+  owner_name: 客户质量与满意度管理
+  def: 客户正式或非正式提出的抱怨：质量问题、交付问题、服务问题，需要分级、响应、调查、回复与关闭。
+  fields:
+  - 投诉编号
+  - 客户
+  - 产品
+  - 批次
+  - 问题描述
+  - 投诉日期
+  - 分级
+  - 责任部门
+  - 响应时限
+  - 调查结论
+  - 处理措施
+  - 客户确认
+  - 状态
+  pitfall: 投诉登记只记质量投诉不记交付投诉；同一问题多个客户重复投诉，没有合并为共性质量问题。
+  systems:
+  - M11-11
+- id: O-111
+  name: 作业许可票
+  en: Work Permit
+  kind: 事务
+  owner: M9-11
+  owner_name: 安全生产双控与作业许可
+  def: 高风险作业（动火、受限空间、高处、临时用电、盲板抽堵等）作业前审批与安全措施确认的票证。
+  fields:
+  - 许可票号
+  - 作业类型
+  - 作业地点
+  - 作业内容
+  - 作业时间
+  - 申请人
+  - 监护人
+  - 危害辨识
+  - 安全措施确认
+  - 审批人
+  - 关闭确认
+  pitfall: 票证现场手签，系统事后补录；作业时间、监护人、措施确认记录不全，出了事说不清。
+  systems:
+  - M9-11
+- id: O-112
+  name: ANDON呼叫
+  en: Andon Call
+  kind: 事件
+  owner: M3-06
+  owner_name: 安灯与异常响应系统
+  def: 产线工位发起的异常呼叫记录：呼叫类型（缺料/质量/设备/工艺）、发起人、响应人、到达与关闭时间。
+  fields:
+  - 呼叫编号
+  - 工位
+  - 产线
+  - 呼叫类型
+  - 级别
+  - 发起时间
+  - 响应人
+  - 到场时间
+  - 解决时间
+  - 停线时长
+  - 原因分类
+  pitfall: 只统计"呼叫次数"不统计响应与停线时长，安灯变成了"喊人来帮忙的铃"，没有形成持续改善。
+  systems:
+  - M3-06
+- id: O-113
+  name: 数据质量规则
+  en: Data Quality Rule
+  kind: 数据 / 元数据
+  owner: M7-12
+  owner_name: 数据治理与数据质量
+  def: 校验数据是否可信的规则：完整性、唯一性、有效性、一致性、及时性（如"工单完工时间不得早于开工时间"）。
+  fields:
+  - 规则编号
+  - 规则名称
+  - 适用表
+  - 字段
+  - 规则类型
+  - 校验表达式
+  - 严重级别
+  - 责任部门
+  - 触发频率
+  - 处理方式
+  pitfall: 规则写在文档里不落地；发现脏数据只"清洗一次"，没有源头治理和考核，明天照样脏。
+  systems:
+  - M7-12
+- id: O-114
+  name: 成本核算单
+  en: Cost Calculation Sheet
+  kind: 事务 / 财务
+  owner: M10-02
+  owner_name: 管理会计与成本核算
+  def: 按产品/工单/批次归集料、工、费并算出单位成本的计算结果，是报价、库存计价和利润分析的基础。
+  fields:
+  - 核算对象(产品
+  - 工单
+  - 批次)
+  - 期间
+  - 直接材料
+  - 直接人工
+  - 制造费用
+  - 废品损失
+  - 总成本
+  - 单位成本
+  - 标准成本
+  - 差异分析
+  pitfall: 成本只算到产品大类，算不到工单/批次；工时、能耗、折旧分摊用几年前的比例。
+  systems:
+  - M10-02
+- id: O-115
+  name: 费用申请单
+  en: Expense Request
+  kind: 事务 / 财务
+  owner: M10-05
+  owner_name: 费用报销与费控
+  def: 员工或部门事前申请费用支出（差旅、招待、采购、会议）并进行审批与预算占用的单据。
+  fields:
+  - 申请单号
+  - 申请人
+  - 部门
+  - 费用类型
+  - 事由
+  - 金额
+  - 预算科目
+  - 预算占用
+  - 审批流
+  - 支付状态
+  - 关联报销单
+  pitfall: 事前不申请、事后补报销；预算占用与实际报销不联动，超预算控制形同虚设。
+  systems:
+  - M10-05
+- id: O-116
+  name: 样件记录
+  en: Sample Record
+  kind: 事务 / 研发试制
+  owner: M1-11
+  owner_name: 产品质量先期策划与新品导入
+  def: APQP 各阶段（原型/试制/OTS/PPAP）制作的样件及其验证记录：版本、数量、材料批次、加工方式、检测结果、去向与用途。
+  fields:
+  - 样件号
+  - 阶段
+  - 关联产品与设计版本
+  - 材料批次
+  - 加工设备与工艺参数
+  - 数量
+  - 检测项与结果
+  - 去向(客户
+  - 试验
+  - 留样)
+  - 制作与检测人
+  pitfall: 样件靠贴纸条标识，版本混乱发错客户；试制记录不归档，量产爬坡时找不到当时参数；客户要 PPAP 样件，发现没有留样。
+  systems:
+  - M3-17
+- id: O-117
+  name: 数据接口日志
+  en: Interface Log
+  kind: 事件 / 集成
+  owner: M7-10
+  owner_name: ESB与API集成平台
+  def: 系统间每笔接口调用的报文记录：时间、方向、业务单据号、状态、耗时、重试次数、错误信息与人工补推记录，是排障与对账的第一手证据。
+  fields:
+  - 日志ID
+  - 接口编号
+  - 调用方向
+  - 业务单据号
+  - 请求与响应报文(脱敏)
+  - 时间戳
+  - 处理状态(成功
+  - 失败
+  - 重试中)
+  - 错误码与信息
+  - 耗时ms
+  - 重试次数
+  pitfall: 接口失败无人知道，对账时才发现少了一批单；只留成功日志，失败无记录；日志不存原始报文，重推时只能猜。
+  systems:
+  - M7-10
+- id: O-118
+  name: 预算调整单
+  en: Budget Adjustment
+  kind: 事务 / 财务
+  owner: M10-03
+  owner_name: 全面预算管理
+  def: 在年度预算执行中因业务变化申请增加/减少/调剂的审批单，含原因、金额、资金来源、审批链与预算余额变化。
+  fields:
+  - 调整单号
+  - 预算年度与科目
+  - 调整金额与方向
+  - 调整原因
+  - 资金来源或调剂去向
+  - 申请人与部门
+  - 审批链
+  - 调整前后预算
+  - 生效期间
+  pitfall: 预算调整走线下邮件，系统预算数不更新，超支才发现；调整多为年底补救而非事前审批；没有与合同/费用配置关联，预算形同虚设。
+  systems:
+  - M10-03
+- id: O-119
+  name: 资金计划
+  en: Cash Plan
+  kind: 事务 / 财务
+  owner: M10-04
+  owner_name: 资金管理与司库
+  def: 按周/月编制的资金收支计划：应收回款、应付款、税费、薪酬、投资支出的到期日与金额，以及滚动预测与实际偏差。
+  fields:
+  - 计划期
+  - 收支方向
+  - 项目(回款
+  - 付款
+  - 薪资
+  - 税费
+  - 投资)
+  - 来源单据
+  - 计划金额
+  - 计划日期
+  - 实际金额
+  - 实际日期
+  - 偏差与原因
+  pitfall: 资金计划靠汇总 Excel 手工编，与订单/合同/应收应付不联动；只看本月不看滚动三个月；偏差不分析，急用钱时才发现缺口。
+  systems:
+  - M10-04
+- id: O-120
+  name: 票据
+  en: Bank Note / Acceptance Bill
+  kind: 事务 / 财务
+  owner: M10-04
+  owner_name: 资金管理与司库
+  def: 银行承兑汇票、商业承兑汇票等支付工具：出票人、金额、到期日、背书、贴现、托收状态，是现金管理与风险控制的重点对象。
+  fields:
+  - 票据号
+  - 票据类型
+  - 出票人与承兑人
+  - 面额
+  - 出票日与到期日
+  - 背书链
+  - 当前持有人
+  - 状态(在库
+  - 贴现
+  - 托收
+  - 已兑付)
+  - 保证金比例
+  pitfall: 票据台账手工记，到期日靠人记，错过托收变逾期；背书链不完整，出现纠纷无法举证；票据实物保管与台账不符。
+  systems:
+  - M10-04
+- id: O-121
+  name: 收付款单
+  en: Receipt / Payment Order
+  kind: 事务 / 财务
+  owner: M10-04
+  owner_name: 资金管理与司库
+  def: 记录一次实际收款或付款的单据，挂接发票、订单、合同与银行流水，是应收应付核销与账实相符的依据。
+  fields:
+  - 单号
+  - 收付方向
+  - 往来单位
+  - 金额
+  - 币种与汇率
+  - 结算方式
+  - 银行账户
+  - 银行流水号
+  - 关联发票与订单
+  - 核销金额
+  - 记账日期
+  pitfall: 收款不挂具体发票，应收账龄永远算不准；付款与合同付款节点脱节，超付或多付；汇率与费用分摊靠手工表。
+  systems:
+  - M10-04
+- id: O-122
+  name: 用印记录
+  en: Seal Usage Record
+  kind: 事务 / 行政
+  owner: M10-09
+  owner_name: 协同办公与流程审批
+  def: 公章、合同章、财务专用章等印章每次使用的申请、审批与登记记录：用印文件、事由、份数、经办人、归还时间。
+  fields:
+  - 记录ID
+  - 印章类型
+  - 用印文件与份数
+  - 用印事由
+  - 申请人与部门
+  - 审批人
+  - 用印时间
+  - 是否外带与归还
+  - 关联合同或证照
+  pitfall: 用印登记本手写，谁盖了什么不知道；合同章外带未归还；用印与合同审批不关联，有一份合同两个版本都盖了章。
+  systems:
+  - M10-10
+- id: O-123
+  name: 风险控制点
+  en: Risk Control Point
+  kind: 配置 / 内控
+  owner: M10-11
+  owner_name: 内控与审计管理
+  def: 内控与合规体系中的关键控制活动：控制目标、风险描述、控制频率、责任人、控制方式（自动/人工）与留痕证据。
+  fields:
+  - 控制点编号
+  - 所属流程
+  - 风险描述
+  - 控制目标
+  - 控制活动
+  - 控制频率(每笔
+  - 日
+  - 月)
+  - 责任岗位
+  - 是否关键控制
+  - 系统控制或人工
+  - 证据要求
+  pitfall: 控制点写在制度里，系统里没有对应管控；人工控制没有留痕，审计时拿不出证据；一年不评估控制有效性。
+  systems:
+  - M10-11
+- id: O-124
+  name: 盘点记录
+  en: Stock Count Record
+  kind: 事务 / 库存
+  owner: M4-01
+  owner_name: 仓储管理系统
+  def: 对仓库实物库存进行循环盘/月度盘/年度盘的结果记录：账面数、实盘数、差异、原因、调整与审批。
+  fields:
+  - 盘点单号
+  - 盘点类型
+  - 仓库与库位
+  - 物料与批次
+  - 账面数量
+  - 实盘数量
+  - 差异数量与金额
+  - 差异原因
+  - 复盘记录
+  - 调整凭证
+  pitfall: 只盘数量不盘批次/效期，账实按数量平了但批次是错的；盘点期间仍可出库，差异永远对不上；差异只调账不追因。
+  systems:
+  - M10-13
+- id: O-125
+  name: 商机
+  en: Sales Opportunity
+  kind: 事务 / 营销
+  owner: M11-01
+  owner_name: 客户关系管理
+  def: 销售漏斗中的一条潜在生意：客户、需求、预算、决策链、预计金额与成交概率、阶段与下一步行动。
+  fields:
+  - 商机编号
+  - 客户与联系人
+  - 来源(线索
+  - 展会
+  - 老客)
+  - 产品与需求
+  - 预计金额与币种
+  - 成交概率
+  - 阶段
+  - 预计成交日期
+  - 竞品
+  - 负责人
+  - 下一步动作
+  pitfall: 商机阶段靠销售口头汇报，预测收入不靠谱；只记金额不记竞品与决策链，输单不知道为什么；赢了不回流为新客，输了不沉淀复盘。
+  systems:
+  - M11-01
+standards:
+- code: ISO 9001
+  name: 质量管理体系 要求
+  org: ISO
+  region: 全球通用
+  level: 基础体系认证
+  what: 质量管理体系最基础的通用要求：以过程方法、PDCA 和基于风险的思维，要求企业把"谁负责、怎么做、怎么记录、怎么改进"写成可验证的流程。
+  why: 几乎所有制造业软件的"记录留痕、审批流、纠正措施"需求都源自它；不认证也建议对照它搭制度。
+  systems:
+  - M1-01
+  - M1-02
+  - M1-06
+  - M1-10
+  - M1-14
+  - M1-15
+  - M2-01
+  - M2-09
+  - M2-10
+  - M2-12
+  - M3-04
+  - M3-13
+  - M3-14
+  - M3-16
+  - M3-17
+  - M3-18
+  - M4-01
+  - M5-01
+  - M5-02
+  - M5-03
+  - M5-08
+  - M5-09
+  - M5-10
+  - M5-11
+  - M5-13
+  - M5-14
+  - M6-01
+  - M6-02
+  - M6-03
+  - M8-01
+  - M8-03
+  - M8-04
+  - M8-06
+  - M8-11
+  - M8-13
+  - M10-01
+  - M10-03
+  - M10-05
+  - M10-06
+  - M10-07
+  - M10-08
+  - M10-09
+  - M10-10
+  - M10-12
+  - M10-14
+  - M10-15
+  - M11-01
+  - M11-03
+  - M11-04
+  - M11-05
+  - M11-06
+  - M11-07
+  - M11-11
+  - M12-03
+  - M12-07
+  - M12-09
+  - M12-10
+  - M12-12
+  - M12-13
+  - M12-14
+  - M12-16
+  id: S-01
+- code: IEC 62443
+  name: 工业自动化与控制系统安全
+  org: IEC
+  region: 全球 工业
+  level: 国际标准
+  what: 工控安全标准族：按区域/通道划分安全分区，针对系统（SL1-SL4）、组件、安全管理与运维分别提出要求。
+  why: 工控防火墙、OT 资产管理、远程运维方案招标里的"必答题"；OT 安全建设先做资产测绘和网络分区。
+  systems:
+  - M3-20
+  - M4-02
+  - M4-03
+  - M4-04
+  - M6-04
+  - M7-01
+  - M7-02
+  - M7-03
+  - M7-05
+  - M7-07
+  - M7-10
+  - M7-15
+  - M8-04
+  - M8-08
+  - M8-09
+  - M8-12
+  - M9-01
+  - M9-02
+  - M9-03
+  - M9-04
+  - M9-05
+  - M9-06
+  - M9-07
+  - M9-15
+  - M11-09
+  - M12-02
+  - M12-06
+  id: S-02
+- code: IATF 16949
+  name: 汽车行业质量管理体系
+  org: IATF
+  region: 汽车供应链
+  level: 行业强制（主机厂要求）
+  what: 在 ISO 9001 基础上叠加汽车行业特殊要求：APQP/PPAP/FMEA/MSA/SPC 五大核心工具、追溯性、变更控制、供方管理、防错与维护。
+  why: 进汽车供应链（Tier-1/Tier-2）的入场券；审核员会直接查系统里的追溯记录、控制计划、变更记录，光有纸不行。
+  systems:
+  - M1-10
+  - M1-11
+  - M1-13
+  - M1-14
+  - M1-15
+  - M2-01
+  - M2-10
+  - M2-12
+  - M3-07
+  - M3-08
+  - M3-09
+  - M3-18
+  - M5-01
+  - M5-02
+  - M5-05
+  - M5-07
+  - M5-08
+  - M5-09
+  - M5-10
+  - M5-13
+  - M5-16
+  - M8-01
+  - M11-07
+  - M12-07
+  - M12-13
+  id: S-03
+- code: GS1/EPCIS
+  name: 全球统一标识与 EPCIS 事件追溯
+  org: GS1
+  region: 全球 供应链
+  level: 国际标准
+  what: GS1 提供 GTIN/GLN/SSCC 等商品与位置编码，EPCIS 2.0 标准记录"什么对象、何时、何地、为何、如何"的可追溯事件。
+  why: 食品/快消/医药/汽车零部件要对接客户追溯平台时常用；是"数字产品护照"和全链路追溯的底座）。
+  systems:
+  - M2-08
+  - M2-11
+  - M3-08
+  - M3-09
+  - M3-15
+  - M4-01
+  - M4-05
+  - M4-06
+  - M4-07
+  - M4-08
+  - M4-09
+  - M4-10
+  - M4-11
+  - M4-12
+  - M5-12
+  - M7-14
+  - M11-02
+  - M11-06
+  - M11-12
+  id: S-04
+- code: ISA-95/IEC 62264
+  name: 企业-控制系统集成
+  org: ISA / IEC
+  region: 全球 制造
+  level: 国际标准
+  what: 企业系统与制造系统之间的分层模型（L0–L4）与信息交换模型：设备、工艺流程、生产计划、工单、物料、质量等对象如何定义与交换。
+  why: ERP 与 MES 集成"该传哪些字段"的标准答案；B2MML 就是它的 XML 实现。
+  systems:
+  - M1-07
+  - M2-02
+  - M2-03
+  - M2-04
+  - M2-06
+  - M2-07
+  - M3-01
+  - M3-02
+  - M3-03
+  - M3-04
+  - M3-07
+  - M3-19
+  - M4-05
+  - M7-10
+  - M8-02
+  - M12-01
+  - M12-07
+  - M12-10
+  - M12-11
+  id: S-05
+- code: ISO 22400
+  name: 制造运营管理关键绩效指标
+  org: ISO
+  region: 全球 制造
+  level: 国际标准
+  what: 定义了制造业 KPI 的通用模型与公式（如 OEE、可用率、质量率、生产周期、计划达成率等），是"同一个 OEE 为什么各算各的"的标准答案。
+  why: 企业做 OEE 与生产绩效报表时按它统一口径和公式，避免"生产部 OEE 85%、财务算出来 62%"的扯皮。
+  systems:
+  - M2-03
+  - M2-05
+  - M2-14
+  - M2-16
+  - M3-01
+  - M3-02
+  - M3-05
+  - M3-06
+  - M3-10
+  - M3-11
+  - M3-12
+  - M3-19
+  - M5-14
+  - M7-06
+  - M7-08
+  - M7-11
+  - M8-02
+  - M10-02
+  id: S-06
+- code: ISO/IEC 27001
+  name: 信息安全管理体系
+  org: ISO/IEC
+  region: 全球通用
+  level: 体系认证
+  what: 信息安全管理体系（ISMS）要求：风险评估、安全控制措施（组织、人员、物理、技术）与持续改进。
+  why: 和等保互补：等保看合规基线，27001 看管理体系；出口/外企供应商常见认证要求。
+  systems:
+  - M7-12
+  - M7-15
+  - M8-04
+  - M8-07
+  - M8-08
+  - M8-12
+  - M9-04
+  - M9-05
+  - M9-14
+  - M10-04
+  - M10-09
+  - M10-10
+  - M10-11
+  - M10-15
+  - M11-01
+  - M11-04
+  - M11-08
+  - M11-10
+  id: S-07
+- code: ISO 10303 STEP
+  name: 产品数据交换标准
+  org: ISO
+  region: 全球 工程
+  level: 国际标准
+  what: 三维 CAD 模型的标准中性文件格式（STEP AP214/AP242），用于跨 CAD 软件的模型与产品结构数据交换。
+  why: 主机厂发给供应商的 3D 模型、整车厂的数模归档常要求 STEP；避免"我用 CATIA 你用 SolidWorks 打不开"。
+  systems:
+  - M1-01
+  - M1-02
+  - M1-03
+  - M1-04
+  - M1-05
+  - M1-06
+  - M1-07
+  - M1-08
+  - M1-09
+  - M1-17
+  - M8-05
+  - M12-12
+  - M12-14
+  id: S-08
+- code: 等保2.0
+  name: 网络安全等级保护基本要求（GB/T 22239）
+  org: 公安部 / 国家标准
+  region: 中国
+  level: 法规强制
+  what: 对网络和信息系统按安全保护等级（1-5 级）提出要求，覆盖定级、备案、建设整改、等级测评、监督检查五个环节；工业控制系统有扩展要求。
+  why: 企业有 ≥2 级系统必须做等保测评；MES/ERP/工业互联网平台/数据中心都在范围内，涉及工控系统还要看扩展要求。
+  systems:
+  - M3-20
+  - M9-01
+  - M9-03
+  - M9-04
+  - M9-04
+  - M9-05
+  - M9-05
+  - M9-06
+  - M9-07
+  - M9-08
+  - M9-13
+  - M9-14
+  - M10-11
+  id: S-09
+- code: ISO 45001
+  name: 职业健康安全管理体系
+  org: ISO
+  region: 全球通用
+  level: 体系认证
+  what: 职业健康安全管理体系：危险源辨识、风险控制、法规合规、承包商管理、应急准备与响应、事件调查。
+  why: EHS 系统的双重预防、作业许可、职业健康档案、隐患排查数据就是为它准备证据。
+  systems:
+  - M3-18
+  - M6-10
+  - M8-06
+  - M8-09
+  - M8-13
+  - M9-06
+  - M9-07
+  - M9-08
+  - M9-10
+  - M9-11
+  - M9-12
+  - M10-07
+  id: S-10
+- code: OPC UA/IEC 62541
+  name: OPC UA 统一架构
+  org: OPC Foundation / IEC
+  region: 全球 工业
+  level: 国际标准（事实标准）
+  what: 跨平台工业通信标准：地址空间、信息模型、客户端/服务器、安全通道、订阅与发布（PubSub）。
+  why: 设备到平台、SCADA 到 MES 的数据互通首选；选设备时问"支不支持 OPC UA"能省掉一半集成工作量。
+  systems:
+  - M4-02
+  - M5-15
+  - M6-04
+  - M6-05
+  - M6-08
+  - M7-01
+  - M7-05
+  - M7-06
+  - M7-07
+  - M7-13
+  - M11-09
+  - M12-10
+  id: S-11
+- code: EDI/EDIFACT
+  name: 电子数据交换标准
+  org: UN/CEFACT（EDIFACT）/ ANSI（X12）
+  region: 全球 贸易
+  level: 国际标准
+  what: 企业间用标准化报文交换订单、发货通知、发票、对账单等（如 ORDERS、DESADV、INVOIC）。
+  why: 汽车/零售大客户指定的对接方式；EDI 对接的字段规范和变更管理是集成团队的基本功。
+  systems:
+  - M2-08
+  - M2-11
+  - M2-15
+  - M4-08
+  - M4-09
+  - M4-10
+  - M4-12
+  - M11-02
+  - M11-10
+  id: S-12
+- code: GB/T 33000
+  name: 企业安全生产标准化基本规范
+  org: 应急管理部（原安监总局）
+  region: 中国 工矿商贸
+  level: 国家标准（安全生产标准化依据）
+  what: 安全生产标准化的核心要求：目标职责、制度化管理、教育培训、现场管理、安全风险管控及隐患排查双重预防、应急管理、事故管理。
+  why: EHS 系统把安全培训、隐患整改、作业许可、应急演练全部线上化留痕，是标准化评审最省力的做法。
+  systems:
+  - M6-10
+  - M9-01
+  - M9-08
+  - M9-09
+  - M9-10
+  - M9-11
+  - M9-12
+  - M9-13
+  id: S-13
+- code: IEC 61131-3
+  name: 可编程控制器编程语言标准
+  org: IEC
+  region: 全球 工业控制
+  level: 国际标准
+  what: 规定 PLC 编程语言：梯形图 LD、功能块图 FBD、顺序功能图 SFC、指令表 IL、结构化文本 ST。
+  why: PLC 程序员都按它写程序；做设备-平台集成时要了解程序里的数据结构与变量命名。
+  systems:
+  - M1-05
+  - M1-17
+  - M3-16
+  - M4-02
+  - M4-04
+  - M6-04
+  - M7-03
+  - M7-04
+  id: S-14
+- code: ISO 55001
+  name: 资产管理体系
+  org: ISO
+  region: 全球通用
+  level: 体系认证
+  what: 以资产全生命周期（规划、采购、使用、维护、更新、报废）价值最大化为目标，要求建立资产管理政策、目标与计划。
+  why: EAM/CMMS 数据要能支撑资产绩效与全生命周期成本；设备台账与财务资产卡片要统一。
+  systems:
+  - M6-01
+  - M6-02
+  - M6-03
+  - M6-05
+  - M6-06
+  - M6-11
+  - M10-12
+  - M10-13
+  id: S-15
+- code: ISA-88/IEC 61512
+  name: 批控制
+  org: ISA / IEC
+  region: 流程工业
+  level: 国际标准
+  what: 定义批次生产控制的层次模型（单元→过程→阶段→操作）和配方类型（通用/现场/主/控制配方）。
+  why: 制药、食品、化工的 MES 批次管理与 DCS 配方下发都遵循它；批次记录和配方变更必须可追溯。
+  systems:
+  - M1-16
+  - M3-02
+  - M7-02
+  - M8-03
+  - M12-04
+  - M12-08
+  - M12-11
+  id: S-16
+- code: ISO 13485
+  name: 医疗器械质量管理体系
+  org: ISO
+  region: 医疗器械
+  level: 法规转化（国内注册要求）
+  what: 专门面向医疗器械全生命周期的质量管理体系要求：设计控制、风险控制、可追溯性、CAPA、生产与服务的预防措施。
+  why: 医疗器械（含 IVD）企业的基本盘；软件需要按设计控制、风险文件、UDI 追溯来支撑注册审评。
+  systems:
+  - M3-08
+  - M3-09
+  - M3-15
+  - M5-01
+  - M5-06
+  - M5-07
+  - M5-12
+  id: S-17
+- code: ISO/IEC 17025
+  name: 检测和校准实验室能力认可准则
+  org: ISO/CASCO
+  region: 实验室
+  level: 认可准则（CNAS 依据）
+  what: 检测和校准实验室的通用能力要求：人员资质、设备校准、方法确认、样品管理、结果报告与质量管理。
+  why: 企业实验室对客户出报告通常要过 CNAS 认可；LIMS 要按样品流转、方法版本、设备校准、报告审核来设计。
+  systems:
+  - M1-13
+  - M5-02
+  - M5-04
+  - M5-05
+  - M5-06
+  - M5-07
+  - M8-01
+  id: S-18
+- code: SEMI E10
+  name: 设备可靠性、可用性、可维护性定义
+  org: SEMI
+  region: 半导体/电子
+  level: 行业标准
+  what: 统一定义半导体设备的运行状态（设备状态分类）和可用率、MTBF、MTTR 等可靠性指标的计算口径。
+  why: 半导体厂评估设备 OEE/可用率的标准，国内的电子/锂电企业做设备绩效也常借鉴它。
+  systems:
+  - M3-10
+  - M6-11
+  - M12-01
+  - M12-02
+  - M12-03
+  - M12-05
+  id: S-19
+- code: AIAG PPAP
+  name: 生产件批准程序
+  org: AIAG
+  region: 汽车行业
+  level: 行业标准
+  what: 供应商大批量供货前必须向客户提交 18 项要素（设计记录、ECN、DFMEA/PFMEA、控制计划、MSA、SPC、样件、检验报告等）获得批准。
+  why: PPAP 证据包里有 80% 来自 PLM/MES/QMS；系统化做 PPAP 能把准备时间从数周缩到数天。
+  systems:
+  - M1-11
+  - M1-13
+  - M1-14
+  - M5-02
+  - M5-16
+  id: S-20
+- code: GB/T 36073 DCMM
+  name: 数据管理能力成熟度评估模型
+  org: 工信部 / 国家标准
+  region: 中国
+  level: 国家标准（评估）
+  what: 分 8 个数据管理能力域（数据战略、治理、架构、应用、安全、质量、标准、生存周期）和 5 级成熟度评估企业数据管理水平。
+  why: 在主数据、数据质量、数据中台建设前先做 DCMM 自评，可以明确短板优先级。
+  systems:
+  - M7-08
+  - M7-09
+  - M7-11
+  - M7-12
+  - M12-17
+  id: S-21
+- code: GMP
+  name: 药品生产质量管理规范（中国）
+  org: 国家药监局
+  region: 中国 药品/医疗器械/食品
+  level: 法规强制
+  what: 药品生产全过程强制要求：厂房设备、物料、批记录、质量控制、偏差、变更控制、验证、放行与持续稳定性考察。
+  why: 制药企业的 MES 必须支持电子批记录、审计追踪、电子签名，满足数据完整性（ALCOA+）要求。
+  systems:
+  - M1-15
+  - M1-16
+  - M5-06
+  - M5-08
+  - M12-08
+  id: S-22
+- code: 21 CFR Part 11
+  name: 电子记录与电子签名
+  org: 美国 FDA
+  region: 美国市场 医药/器械/食品
+  level: 法规强制
+  what: FDA 对电子记录和电子签名如何被视为可信、可靠、等同书面的规定：审计追踪、访问控制、电子签名、系统验证、记录保留。
+  why: 出口美国的制药/食品/器械企业，MES/LIMS/ERP 的电子记录要按 Part 11 做验证，否则 FDA 不认可系统数据。
+  systems:
+  - M1-16
+  - M5-06
+  - M7-04
+  - M12-08
+  id: S-23
+- code: AIAG APQP
+  name: 产品质量先期策划
+  org: AIAG
+  region: 汽车行业
+  level: 行业标准
+  what: 把新产品从概念到量产分 5 个阶段（计划、产品设计、过程设计、产品/过程确认、反馈与纠正），每阶段有交付物和评审关口。
+  why: 新品导入（NPI）系统的骨架；PLM/APQP 系统就是按它的阶段和交付物设计的。
+  systems:
+  - M1-08
+  - M1-11
+  - M3-17
+  - M5-13
+  id: S-24
+- code: ISO 14001
+  name: 环境管理体系
+  org: ISO
+  region: 全球通用
+  level: 基础体系认证
+  what: 要求组织识别环境因素、合规义务，建立环境管理方案并持续改进（PDCA），减少废水废气固废等环境影响。
+  why: 环保在线监测（CEMS）、危废台账、环保档案是审核取证来源；排污许可证执行报告也依赖系统数据。
+  systems:
+  - M6-09
+  - M9-09
+  - M9-10
+  - M9-11
+  id: S-25
+- code: SEMI E5/E30
+  name: SECS-II / GEM 设备通信标准
+  org: SEMI
+  region: 半导体制造
+  level: 行业标准
+  what: E5 定义设备与主机通信的 SECS-II 消息格式，E30 定义 GEM 通用设备模型（状态、报警、配方、变量），是 SEMI 设备联网的核心标准。
+  why: 做半导体/面板 MES（EAP 设备自动化程序）的基础，没有 GEM 接口的设备几乎无法进入 12 寸晶圆厂。
+  systems:
+  - M12-01
+  - M12-02
+  - M12-04
+  - M12-05
+  id: S-26
+- code: VDA 6.3
+  name: 过程审核（德系）
+  org: VDA（德国汽车工业协会）
+  region: 德系整车厂供应链
+  level: 行业强制（主机厂要求）
+  what: 对产品开发过程、量产过程、服务过程进行分级审核的方法（P2–P7 提问表），打分评级 A/B/C。
+  why: 大众、宝马等德系客户常用它审供应商；质量模块要能快速拿出过程能力、追溯、人员资质证据。
+  systems:
+  - M1-12
+  - M5-01
+  - M5-09
+  - M5-10
+  id: S-27
+- code: AS9100
+  name: 航空航天质量管理体系
+  org: IAQG
+  region: 航空航天供应链
+  level: 行业强制（客户要求）
+  what: 基于 ISO 9001 增加航空航天的特殊要求：首件检验 AS9102、关键特性、假冒件防控、产品安全、配置管理、项目与风险管理。
+  why: 航空/军工项目取证与供应商准入必查；对追溯、首件、配置管理的要求比汽车更严。
+  systems:
+  - M1-04
+  - M1-10
+  - M5-16
+  id: S-28
+- code: GB/T 23001 两化融合
+  name: 两化融合管理体系 要求
+  org: 工信部 / 国家标准
+  region: 中国
+  level: 国家标准（贯标认证）
+  what: 通过"评估、策划、实施、运行、改进"的体系化方法，要求企业识别与战略匹配的新型能力，用信息化支撑业务创新。
+  why: 两化融合贯标取证企业以国央企与规上制造企业居多；申报智能制造示范、专项补贴时常用。
+  systems:
+  - M12-15
+  - M12-16
+  - M12-17
+  id: S-29
+- code: GB/T 36132
+  name: 绿色工厂评价通则
+  org: 国家标准
+  region: 中国
+  level: 国家标准（评价认证用）
+  what: 绿色工厂评价指标体系：用地集约化、原料无害化、生产洁净化、废物资源化、能源低碳化等。
+  why: 申报绿色工厂要用到 EMS 能源管理、环保监测、碳排数据；对标评价指标提前建数据采集点最省事。
+  systems:
+  - M4-03
+  - M6-07
+  - M12-15
+  id: S-30
+- code: GB/T 39116 CMMM
+  name: 智能制造能力成熟度模型
+  org: 工信部 / 国家标准
+  region: 中国
+  level: 国家标准（评估）
+  what: 按 12 个能力域（设计、生产、物流、销售、服务、资源、人员、技术、信息、安全、战略等）分 5 级评价企业智能制造水平。
+  why: 自评或申报示范/补贴的主要依据；也是排"3 年信息化预算优先级"的好工具。
+  systems:
+  - M12-15
+  - M12-16
+  - M12-17
+  id: S-31
+- code: IEC 61511/ISA-84
+  name: 过程工业安全仪表系统的功能安全
+  org: IEC / ISA
+  region: 流程工业
+  level: 国际标准
+  what: 规范安全仪表系统（SIS）的全生命周期：安全生命周期、SIL 等级定级、设计、验证、安装调试与维护。
+  why: 化工/石化/制药的过程控制系统与安全仪表设计必须满足；安全仪表与 DCS 的区别就是它专门用于"出事时保命"。
+  systems:
+  - M7-02
+  - M7-03
+  - M12-11
+  id: S-32
+- code: IEC 63278 AAS
+  name: 资产管理壳（工业 4.0）
+  org: IEC（IDTA 维护）
+  region: 全球 工业 4.0
+  level: 国际标准
+  what: 给每个资产（设备、部件、产品）一个标准化的"数字身份证"：子模型描述它的标识、参数、文件、能力与状态。
+  why: 德国工业 4.0 的核心标准，做设备资产数字化、跨企业数据交换时用；国内也逐步在数字孪生项目中出现。
+  systems:
+  - M7-13
+  - M7-14
+  - M8-05
+  id: S-33
+- code: IPC-A-610
+  name: 电子组件的可接受性
+  org: IPC
+  region: 电子制造
+  level: 行业标准（事实强制）
+  what: 规定印制电路板组件（PCBA）可接受性的目检判据：焊接、元器件、清洁度等 1/2/3 级验收标准。
+  why: PCBA 的 AI 质检（AOI）模型大多按 IPC-A-610 判据标注缺陷；质量判定标准引用它可减少客诉争议。
+  systems:
+  - M1-09
+  - M3-14
+  - M12-06
+  id: S-34
+- code: ISA-18.2/IEC 62682
+  name: 报警管理
+  org: ISA / IEC
+  region: 流程/制造
+  level: 国际标准
+  what: 报警管理的全生命周期标准：报警哲学、报警分级与合理化（rationalization）、性能指标、操作员响应。
+  why: 报警泛滥（每 10 分钟上百条）会让操作员直接忽略警报；做 SCADA/ANDON 报警分级时照它设计。
+  systems:
+  - M3-06
+  - M7-01
+  - M7-02
+  id: S-35
+- code: ISO 22000
+  name: 食品安全管理体系
+  org: ISO
+  region: 食品链
+  level: 基础体系认证（出口常用）
+  what: 在 HACCP 基础上融合了质量管理要求，覆盖食品链全部组织，强调前提方案（PRP）、危害分析和关键控制点（HACCP）。
+  why: 食品企业追溯（正向/反向）、批次放行、留样与召回演练是审核重点。
+  systems:
+  - M3-09
+  - M5-12
+  - M12-09
+  id: S-36
+- code: Modbus
+  name: Modbus 通信协议
+  org: Modbus 组织
+  region: 全球 工业
+  level: 事实标准
+  what: 最简单的工业协议（RTU 串口/TCP 以太网），读写线圈和寄存器的功能码很少但生态极广。
+  why: 老旧仪表、电表、简单设备 90% 支持 Modbus；数据采集网关的最低门槛就是"能读 Modbus"。
+  systems:
+  - M6-04
+  - M6-08
+  - M7-05
+  id: S-37
+- code: REACH/RoHS
+  name: 化学品注册评估授权与限制法规 / 有害物质限制指令
+  org: 欧盟 ECHA / 欧盟
+  region: 欧盟 出口产品
+  level: 法规强制
+  what: REACH 管高关注物质（SVHC）的申报与限制；RoHS 限制电子产品中铅、汞、镉等 10 种有害物质含量。
+  why: 出口欧盟的整机厂要供应商上报材质数据（IMDS/材料申报），这项合规是采购准入硬门槛。
+  systems:
+  - M1-09
+  - M1-18
+  - M2-15
+  id: S-38
+- code: UDI
+  name: 医疗器械唯一标识
+  org: NMPA / 国家药监局等
+  region: 中国/全球 医疗器械
+  level: 法规强制
+  what: 为每个医疗器械赋予唯一标识（产品标识 DI + 生产标识 PI：批号、序列号、效期），贯穿生产、流通、使用、召回。
+  why: 器械企业 MES 的标签与追溯必须能生成并校验 UDI；发码、赋码、关联、召回全靠它。
+  systems:
+  - M3-15
+  - M5-12
+  - M11-12
+  id: S-39
+- code: AutomationML
+  name: 自动化标记语言
+  org: AutomationML e.V.（IEC 62714）
+  region: 全球 工程
+  level: 国际标准
+  what: 用于交换工程数据的 XML 格式：把拓扑（CAEX）、几何（COLLADA）、PLC 逻辑（PLCopen XML）组合在一起。
+  why: 做虚拟调试（Virtual Commissioning）和数字孪生时，设备厂商交付的工程数据常是 AML 格式。
+  systems:
+  - M1-17
+  - M8-05
+  id: S-40
+- code: B2MML
+  name: 企业到制造标记语言
+  org: MESA（现 OAGi 维护）
+  region: 全球 制造
+  level: 行业标准（ISA-95 XML）
+  what: ISA-95 模型的 XML 实现，定义了工单、物料、设备、质量等业务对象的 XML 方案，是 ERP-MES 标准接口的语言。
+  why: 集成商说"按 B2MML 对接"意味着接口字段有现成规范可对；但不是所有 ERP 都原生支持，落标时要注意字段裁剪。
+  systems:
+  - M3-01
+  - M7-10
+  id: S-41
+- code: IEC 61360/ECLASS
+  name: 零部件分类与属性字典
+  org: IEC / ECLASS e.V.
+  region: 全球 工程/采购
+  level: 国际标准
+  what: 标准化的零部件分类体系与属性字典（ECLASS 提供约 4 万多个类别与上万个属性），用于采购、设计与主数据。
+  why: 主数据管理里物料分类与属性的"标准词表"；用 ECLASS 分类可避免"同一类零件各自编类"。
+  systems:
+  - M1-01
+  - M7-09
+  id: S-42
+- code: IPC-CFX
+  name: 互联工厂数据交换标准（IPC-2591）
+  org: IPC
+  region: 电子制造
+  level: 行业标准
+  what: 为 SMT 贴片/电子制造定义的设备在线数据交换协议（基于 MQTT/AMQP），把贴片机、AOI、锡膏印刷机等数据统一接出。
+  why: SMT 车间 MES 的"标准接口"；相比各家设备私有协议，CFX 让产线级数据采集"即插即用"。
+  systems:
+  - M3-14
+  - M12-06
+  id: S-43
+- code: ISA-101
+  name: HMI 设计与规范
+  org: ISA
+  region: 全球 工业控制
+  level: 国际标准
+  what: 人机界面的设计规范：按"异常管理"原则分层展示（概览、过程、细节），强调配色、报警与态势感知的设计。
+  why: 组态画面做得花里胡哨、操作员看不懂？ISA-101 就是 HMI 设计的"美学与安全教科书"。
+  systems:
+  - M7-01
+  - M7-04
+  id: S-44
+- code: ISO 10012
+  name: 测量管理体系 要求
+  org: ISO
+  region: 全球通用
+  level: 标准（计量）
+  what: 要求组织对测量设备和测量过程进行控制，确保测量结果有效（设备校准、过程满足测量需求）。
+  why: 量检具台账、校准计划、MSA 都是它的落地；计量器具漏校在审核里是高频不符合项。
+  systems:
+  - M5-05
+  - M5-15
+  id: S-45
+- code: ISO 14064/14067
+  name: 温室气体核算与产品碳足迹
+  org: ISO
+  region: 全球通用
+  level: 标准（碳管理）
+  what: ISO 14064（组织温室气体盘查与核查）与 ISO 14067（产品碳足迹量化方法），规定排放边界、活动数据、排放因子与核算报告。
+  why: 这是"企业碳账"和"单件产品碳足迹"的计算规则；欧盟 CBAM 与出口客户要求都引用它。
+  systems:
+  - M1-18
+  - M6-09
+  id: S-46
+- code: ISO 22301
+  name: 业务连续性管理体系
+  org: ISO
+  region: 全球通用
+  level: 体系认证
+  what: 要求组织识别关键业务、做业务影响分析（BIA）、制定应急预案与恢复方案并演练。
+  why: MES/ERP/SCADA 的灾备与应急演练就归它管；关键系统要做同城/异地备份和切换演练。
+  systems:
+  - M2-13
+  - M9-14
+  id: S-47
+- code: ISO 50001
+  name: 能源管理体系
+  org: ISO
+  region: 全球通用
+  level: 体系认证
+  what: 以能源基准（EnB）、能源绩效指标（EnPI）和能源绩效改进为主线，建立能源评审、目标与行动计划。
+  why: EMS 能源管理系统的数据要能支撑能源基准和 EnPI；没有分项计量就没法做 ISO 50001 认证。
+  systems:
+  - M6-07
+  - M8-10
+  id: S-48
+- code: MQTT
+  name: 消息队列遥测传输协议
+  org: OASIS
+  region: 全球 物联网
+  level: 国际标准（事实标准）
+  what: 轻量级发布/订阅协议，适合低带宽、不稳定网络下的设备数据上报，广泛用于工业物联网平台。
+  why: 设备上云最常见的入口协议；要注意主题命名规范、QoS 等级与安全（TLS/用户名密码）。
+  systems:
+  - M7-05
+  - M7-07
+  id: S-49
+- code: NIST SP 800-82
+  name: 工业控制系统安全指南
+  org: NIST（美国国家标准与技术研究院）
+  region: 全球（参考标准）
+  level: 指南（事实参考）
+  what: 面向工业控制系统的安全指南：OT 网络架构与分区、访问控制、补丁管理、无线安全、监控与日志、事件响应。
+  why: IEC 62443 的"好朋友"，很多工控安全厂商的方案架构直接对照它写。
+  systems:
+  - M9-01
+  - M9-03
+  id: S-50
+- code: Sparkplug B
+  name: Sparkplug B 工业 MQTT 规范
+  org: Eclipse Sparkplug 工作组
+  region: 全球 工业物联网
+  level: 行业规范
+  what: 在 MQTT 上定义工业设备的统一状态/数据模型、生命周期管理和"死亡通知"，解决"设备数据格式各说各话"的问题。
+  why: 做 UNS/统一命名空间的基础；选工业互联网平台时可看是否支持 Sparkplug B，设备数据接入标准化能省大量对接工作。
+  systems:
+  - M7-05
+  - M7-07
+  id: S-51
+- code: AIAG FMEA
+  name: 失效模式与影响分析
+  org: AIAG / VDA（AIAG-VDA FMEA 手册）
+  region: 汽车及通用制造
+  level: 行业标准
+  what: 新版 AIAG-VDA 七步法：策划、结构分析、功能分析、失效分析、风险分析（AP 措施优先级替代旧 RPN）、优化、结果文件化。
+  why: FMEA 与控制计划、检验计划必须一条线联动；只做在 Excel 里、没人更新是审核最常见的严重不符合项。
+  systems:
+  - M1-12
+  id: S-52
+- code: AIAG MSA
+  name: 测量系统分析
+  org: AIAG
+  region: 汽车及通用制造
+  level: 行业标准
+  what: 评估量具和测量过程是否可靠的方法，核心是 GR&R（重复性与再现性）、偏倚、线性、稳定性；GR&R<10% 接受，10-30% 视情况。
+  why: 量具校准（ISO 10012）不等于测量系统合格；MSA 没过，后面 SPC 和 Cpk 全部不可信。
+  systems:
+  - M5-04
+  id: S-53
+- code: AIAG SPC
+  name: 统计过程控制
+  org: AIAG
+  region: 汽车及通用制造
+  level: 行业标准
+  what: 用控制图和分析工具监控过程稳定性的方法，要求基于控制图判定过程是否受控，再评估能力（Cp/Cpk）。
+  why: SPC 是"事前预警"不是"事后罚款"：控制图超限要按反应计划停线、隔离、分析，而不是改数据。
+  systems:
+  - M5-03
+  id: S-54
+- code: EU GMP Annex 11
+  name: 计算机化系统（欧盟 GMP 附录 11）
+  org: EMA
+  region: 欧盟 药品
+  level: 法规强制
+  what: 欧盟 GMP 对计算机化系统生命周期、验证、数据完整性、变更与配置管理、事件管理、安全与审计追踪的要求。
+  why: 出口欧盟的制药企业，任何影响 GMP 的系统都要按它做验证与审计追踪，常与 GAMP 5 配合实施。
+  systems:
+  - M12-08
+  id: S-55
+- code: EtherCAT
+  name: EtherCAT 实时以太网
+  org: ETG（EtherCAT Technology Group）
+  region: 全球 运动控制
+  level: 国际标准（IEC 61158）
+  what: 高性能实时以太网，从站数据"飞过"即可处理，用于伺服、机器人、高速产线的微秒级同步控制。
+  why: 锂电、半导体、高端装备的运动控制网络；对时间同步要求极高，调试和网络分析门槛也高。
+  systems:
+  - M9-02
+  id: S-56
+- code: EtherNet/IP
+  name: EtherNet/IP 工业协议
+  org: ODVA
+  region: 全球 工业
+  level: 国际标准（IEC 61158）
+  what: 基于标准以太网和 CIP（控制与信息协议）的实时工业网络，罗克韦尔（Rockwell）自动化主力协议。
+  why: 北美的汽车/包装装备大量使用；CIP 是它的信息模型，CIP Safety 用于安全控制。
+  systems:
+  - M9-02
+  id: S-57
+- code: GAMP 5
+  name: 良好自动化生产实践指南（第二版）
+  org: ISPE
+  region: 全球 制药/器械
+  level: 行业指南（事实标准）
+  what: 基于风险的计算机化系统验证（CSV）方法：系统分类（1–5 类）、可伸缩合规、CSA 关键思考、供应商评估、验证计划。
+  why: 制药/器械上 MES、LIMS、WMS 时的实施方法论；不搞"一屋子验证文件"也能合规，关键是按风险分级。
+  systems:
+  - M12-08
+  id: S-58
+- code: GHG Protocol
+  name: 温室气体核算体系
+  org: WRI / WBCSD
+  region: 全球通用
+  level: 企业碳会计事实标准
+  what: 把企业排放分为范围 1（直接排放）、范围 2（外购电/热）、范围 3（价值链上下游），并规定核算与报告原则。
+  why: 客户问卷（CDP、新势力车企）要的就是按它算的数；碳管理软件必须支持三范围口径。
+  systems:
+  - M6-09
+  id: S-59
+- code: HACCP
+  name: 危害分析与关键控制点
+  org: Codex / 中国 GB 14881 等
+  region: 食品饮料
+  level: 法规强制（食品生产许可）
+  what: 识别生物/化学/物理危害，确定关键控制点（CCP）、关键限值、监控、纠偏和验证，是食品安全的核心工具。
+  why: 食品/饮料 MES 必须把 CCP 参数（杀菌温度、金属探测等）实时采集并防篡改；HACCP 记录就是法定记录。
+  systems:
+  - M12-09
+  id: S-60
+- code: IMDS
+  name: 国际材料数据系统
+  org: DXC/汽车行业
+  region: 汽车行业
+  level: 行业强制（主机厂要求）
+  what: 汽车行业统一收集零部件材质、重量、有害物含量的在线系统，供应商提交材料数据表，主机厂审核批准。
+  why: PLM/材料合规系统需要与 IMDS 数据对接；数据不全零件无法获批量产批准。
+  systems:
+  - M1-18
+  id: S-61
+- code: ISO 14971
+  name: 医疗器械风险管理
+  org: ISO
+  region: 医疗器械
+  level: 标准（法规引用）
+  what: 给出"风险管理计划→危害识别→风险估计与评价→风险控制→剩余风险评价→生产和生产后信息收集"的完整循环。
+  why: 器械企业 FMEA 与设计变更不能只算技术账，还要对风险流程闭环；MES/QMS 要保存风险管理追溯记录。
+  systems:
+  - M1-12
+  id: S-62
+- code: ISO 28000
+  name: 供应链安全管理体系
+  org: ISO
+  region: 全球供应链
+  level: 体系认证
+  what: 对供应链安全风险（盗窃、走私、恐怖主义、信息安全）进行管理，要求对供应商与运输环节风险管理。
+  why: 汽车/电子出口企业客户审厂会看；与供应商准入、承运商管理、访问控制相关。
+  systems:
+  - M2-13
+  id: S-63
+- code: MTConnect
+  name: 机床互联标准
+  org: MTConnect Institute（ANSI/MTC1.4）
+  region: 机床/离散加工
+  level: 美国国家标准
+  what: 为数控机床定义统一的 HTTP/XML 语义接口，把设备状态、产量、报警、程序名标准化输出。
+  why: 做机床数据采集（MDC/MES）时比硬解 FANUC/西门子私有协议省事得多；新机床采购可以要求支持 MTConnect。
+  systems:
+  - M6-04
+  id: S-64
+- code: OPC UA PubSub
+  name: OPC UA 发布订阅
+  org: OPC Foundation
+  region: 全球 工业
+  level: 国际标准扩展
+  what: OPC UA 的 PubSub 扩展，支持通过 MQTT、AMQP 或 UDP 传输，适合高频、多对多的设备数据分发。
+  why: 设备高频数据（如振动）走 PubSub+MQTT 比逐点轮询更省资源，是工业物联网的新主流。
+  systems:
+  - M7-13
+  id: S-65
+- code: PROFINET
+  name: PROFINET 工业以太网
+  org: PI（PROFIBUS & PROFINET International）
+  region: 全球 工业
+  level: 国际标准（IEC 61158）
+  what: 西门子主导的实时以太网标准，用于 PLC 与远程 IO、驱动器、设备之间的高速实时通信（RT/IRT）。
+  why: 西门子 S7 系列 PLC 现场必用；设备联网时不能直接抓 PROFINET 报文，通常通过 PLC 侧或边缘网关转 OPC UA。
+  systems:
+  - M9-02
+  id: S-66
+- code: VDA MLA
+  name: VDA 材料合规申报指南
+  org: VDA
+  region: 汽车行业
+  level: 行业标准
+  what: 与 IMDS 配合的德国汽车行业材料合规数据填报与申报要求，用于说明零部件材料的合规性与有害物质含量。
+  why: 向德系客户供货时，IMDS/VDA MLA 数据填错漏填会直接卡住量产放行。
+  systems:
+  - M1-11
+  id: S-67
+industries:
+- key: auto
+  name: 汽车零部件（Tier-1）
+  mark: 参照场景
+  summary: 多工厂、多客户、混线生产、JIT 交付，IATF 16949 审核常态。本知识库以一家典型的汽车零部件集团为参照场景（180 个系统清单按它的业务流展开）。
+  features:
+  - 客户（主机厂）强势：要 JIT/JIS 交付、PPM 考核、8D 报告、4 周滚动预测
+  - BOM 层级深、配置多（同一平台几十种变型）、ECN 变更频繁
+  - 混线生产、换型多，对 APS 与防错（扫码上料）依赖强
+  - 追溯要求到"关键件批次 + 整机序列号"，召回要在小时级定位
+  software_notes:
+  - APQP/PPAP 五大工具（APQP/FMEA/MSA/SPC/PPAP）必须系统化，审核要能一键调证据
+  - EDI/ASN 对接主机厂 SRM 系统；供应商协同门户是关键
+  - MES 要能按工位防错、绑定关键件序列号、自动生成质量追溯档案
+  - 供应商质量（SCAR）和 8D 必须在系统里闭环并与供应商绩效挂钩
+  must:
+  - M1-01
+  - M1-11
+  - M1-12
+  - M2-01
+  - M2-03
+  - M3-01
+  - M3-09
+  - M4-01
+  - M5-01
+  - M5-03
+  - M5-09
+  - M5-10
+  - M7-09
+  - M7-10
+  kpis:
+  - OEE
+  - 客户PPM
+  - 订单准时交付率
+  - 一次交检合格率
+  - Cpk
+  - 库存周转天数
+  - 变更周期
+  compliance:
+  - IATF 16949
+  - VDA 6.3
+  - AIAG APQP
+  - AIAG PPAP
+  - AIAG FMEA
+  - AIAG MSA
+  - AIAG SPC
+  - IMDS
+  - REACH/RoHS
+  roadmap:
+  - ERP + MES 打通工单、报工、批次追溯（6-9 个月）
+  - QMS/SPC/MSA 与 APQP 体系数字化（同步推进）
+  - APS 排程 + 供应商协同门户（12 个月后）
+  - MDC 设备联网 + OEE 透明化 + 预测性维护试点
+  advice: 汽车零部件企业的信息化"入场券"是审核证据链：先保证追溯、PPAP、SPC 数据真实完整，再谈智能排产与 AI 质检。别先买 AI 再补数据。
+- key: electronics
+  name: 电子 / 半导体
+  mark: 高速高混
+  summary: SMT 高速贴片与半导体前道是制造业数字化的"天花板"：设备联网率高、数据频密、对良率与设备可用率极度敏感。
+  features:
+  - SMT 产线节拍以秒计，换线频繁、料站多达上百个，贴错一颗料整板报废
+  - 半导体：几百道工序、数千个设备参数、良率靠数据"挖"出来
+  - 客户审核（苹果/华为等）要求全流程追溯与 EHS 合规
+  - 设备品牌杂，SECS/GEM、IPC-CFX、私有协议并存
+  software_notes:
+  - 电子 MES 的核心是"上料防错 + 工序过站 + 料站表 + 炉温/AOI 数据采集"
+  - 半导体要上 EAP/FDC/YMS/APC 一整套，SEMI E5/E30/E10 是基础
+  - 设备联网（MDC）与 IPC-CFX 接口是 ROI 最高的项目
+  - 主数据（料号、封装、BOM 版本）与 ECN 必须严格管控
+  must:
+  - M3-01
+  - M3-14
+  - M12-06
+  - M12-01
+  - M12-02
+  - M12-03
+  - M5-03
+  - M8-01
+  - M6-04
+  - M7-06
+  - M4-01
+  - M4-06
+  kpis:
+  - 良率
+  - OEE
+  - 设备可用率
+  - 漏检率
+  - 一次交检合格率
+  - 换型时间
+  - 库存周转天数
+  compliance:
+  - ISO 9001
+  - ISO 14001
+  - IPC-A-610
+  - IPC-CFX
+  - SEMI E10
+  - SEMI E5/E30
+  - REACH/RoHS
+  - IATF 16949（车规）
+  roadmap:
+  - MES 过站与上料防错（先解决贴错料/混批）
+  - 设备联网 + AOI/SPI 数据接入 + OEE
+  - SPC/良率分析（YMS）与 FDC
+  - AI 质检与预测性维护、数字化排产
+  advice: 电子行业的钱藏在"料站防错"和"设备数据"里。先别买大平台：把 MES 过站 + 上料防错 + 设备联网三件事做扎实，ROI 半年就能看见。
+- key: equipment
+  name: 装备 / 机械制造
+  mark: 多品种小批量
+  summary: 多品种小批量、按订单设计/装配（ETO/ATO）为主：一台或几十台一件，设计和制造深度耦合，项目进度与成本核算是命门。
+  features:
+  - 产品定制化强，BOM/工艺几乎每单不同，设计变更发生在制造过程中
+  - 机加工、钣金、焊接、装配混合，关键设备（龙门铣、加工中心）是瓶颈
+  - 交期压力大、插单频繁，车间排产靠"老师傅经验"
+  - 售后远程运维与备件服务是新的收入来源（服务型制造）
+  software_notes:
+  - PLM + CAPP/MPM 是源头：设计 BOM 转工艺 BOM 要顺
+  - 项目型制造管理（ETO）与 APS 是核心；MES 侧重报工、在制品、工时
+  - DNC/MDC 采集数控机床数据（MTConnect/OPC UA）门槛不高效果明显
+  - CRM + CPQ + 服务工单 + 备件目录打通，做"卖设备+卖服务"
+  must:
+  - M1-01
+  - M1-06
+  - M1-07
+  - M1-14
+  - M2-01
+  - M2-03
+  - M3-01
+  - M3-05
+  - M6-04
+  - M11-05
+  - M11-06
+  - M10-12
+  kpis:
+  - 订单准时交付率
+  - 生产周期
+  - 设备可用率
+  - 人均产值
+  - 库存周转天数
+  - 项目交付周期
+  - 报价准确率
+  compliance:
+  - ISO 9001
+  - ISO 45001
+  - ISO 14001
+  - GB/T 23001 两化融合
+  roadmap:
+  - ERP + PLM（或 PDM）先把料、图、BOM 三件事管住
+  - MES 轻量版：工单、派工、报工、在制品可视化
+  - APS/项目计划 + 机床数据采集（MDC）
+  - 服务型制造：远程运维、备件、保修
+  advice: 装备行业的软件最怕"按汽车 MES 照搬"。你们的核心不是节拍，而是"一台一项目"：先管住项目进度、设计变更、车间完工确认三件事。
+- key: process
+  name: 流程化工 / 冶金
+  mark: 连续生产
+  summary: 连续或批次生产，装置一开就不能停：DCS/APC 是核心，安全（SIS）与环保（CEMS）是红线，能耗与收率决定利润。
+  features:
+  - 24 小时连续运行，停车损失以百万计；工艺参数（温度/压力/流量）就是质量
+  - 批量化工/制药有强批次概念与配方管理；冶金有 L2 过程控制
+  - 安全环保监管最严：危险源、作业许可、排放达标
+  - 能源成本占比高，能耗单耗是核心竞争力
+  software_notes:
+  - DCS/SCADA 是第一现场，MES 要能接实时数据、做批次与物料平衡
+  - LIMS 与 MES 批次联动，检验结果决定放行
+  - EMS 能源管理系统 + 碳管理是政策刚需（CBAM/双碳）
+  - EHS 双重预防、危化品重大危险源、环保在线监测要一体化
+  must:
+  - M7-02
+  - M7-01
+  - M7-06
+  - M12-11
+  - M1-16
+  - M3-01
+  - M5-06
+  - M6-07
+  - M6-08
+  - M6-09
+  - M9-09
+  - M9-10
+  - M9-11
+  kpis:
+  - 装置平稳率
+  - 能耗单耗
+  - 碳排放强度
+  - 一次交检合格率
+  - 批次一致性
+  - OEE
+  - 设备可用率
+  compliance:
+  - ISO 9001
+  - ISO 45001
+  - ISO 14001
+  - ISO 50001
+  - IEC 61511/ISA-84
+  - IEC 62443
+  - GB/T 33000
+  - REACH/RoHS
+  roadmap:
+  - DCS/SCADA 数据接入 + 时序数据库 + 生产看板
+  - MES（批次/配方/物料平衡）+ LIMS 打通
+  - EMS 能源分项计量 + 碳核算
+  - APC 先进过程控制 + 预测性维护
+  advice: 流程行业别照搬离散 MES 的"工单-工序"模型，要用 ISA-88 的批次/配方模型。第一优先级是"数据接得上来、批次追得下去、能耗算得清楚"。
+- key: food
+  name: 食品饮料
+  mark: 合规追溯
+  summary: 快速消费品：SKU 多、保质期短、渠道复杂，食品安全（HACCP）与全链路追溯是底线，产销协同与渠道管理决定周转。
+  features:
+  - 保质期与批次（效期）管理是核心：先进先出、临期预警、召回演练
+  - 季节性需求波动大，促销频繁，预测与销售协同难
+  - 多工厂+代工厂，配方与工艺标准化要求高
+  - 渠道/经销商多，B2B 订货、防窜货、终端追溯
+  software_notes:
+  - MES 批次管理 + 配方管控 + CCP 在线监控 + 电子批记录
+  - WMS 必须做效期与批次先出；TMS/冷链在途温控可追溯
+  - LIMS 检验与放行；食品安全追溯与召回模块必备
+  - 经销商管理 DMS 与 B2B 订货平台是销售端抓手
+  must:
+  - M3-01
+  - M3-09
+  - M5-12
+  - M12-09
+  - M4-01
+  - M6-07
+  - M11-02
+  - M11-10
+  - M2-04
+  - M5-06
+  kpis:
+  - 库存周转天数
+  - 库存准确率
+  - 客户投诉率
+  - 订单准时交付率
+  - OEE
+  - 能耗单耗
+  - 追溯完成时间
+  compliance:
+  - ISO 22000
+  - HACCP
+  - GB/T 27341（HACCP 体系）
+  - ISO 9001
+  - ISO 14001
+  - GB/T 33300（食品工业企业诚信体系）
+  roadmap:
+  - WMS（效期/批次）+ 追溯平台先落地
+  - MES 批次与 CCP 数据采集 + LIMS 放行
+  - TMS/订单协同与经销商平台
+  - 需求预测与 S&OP、产线 OEE 优化
+  advice: 食品企业的命门是"快"与"准"：效期管理不准会直接产生报废和召回；追溯必须做到正向/反向 5 分钟内查清。
+- key: pharma
+  name: 医药 / 医疗器械
+  mark: 强监管
+  summary: 强监管行业：GMP 与数据完整性（ALCOA+）是生命线，任何系统都要验证并留审计追踪。
+  features:
+  - 电子批记录（EBR）与电子签名必须合规（Part 11 / Annex 11 / GMP）
+  - 批次、有效期、隔离与放行由质量部门说了算（QbD/QA）
+  - 变更控制、偏差、CAPO/CAPA 流程严格；验证文件繁多
+  - 医疗器械企业还要做 UDI、ISO 13485、风险管理（ISO 14971）
+  software_notes:
+  - Pharma MES（EBR）或 MES 合规模块 + LIMS 是核心；DCS/WMS 需验证
+  - 必须做 CSV（计算机化系统验证），审计追踪不可关闭、不可删除
+  - 设备与系统数据完整性：账号不共享、时间戳可信、修改留痕
+  - LIMS 样品全生命周期 + 稳定性考察 + 电子报告
+  must:
+  - M12-08
+  - M3-01
+  - M5-06
+  - M5-01
+  - M5-09
+  - M1-16
+  - M4-01
+  - M7-02
+  - M9-05
+  - M9-04
+  - M7-10
+  - M5-12
+  kpis:
+  - 批次一致性
+  - 一次交检合格率
+  - 客户投诉率
+  - OEE
+  - 库存准确率
+  - 实验室报告周期
+  - 偏差/变更关闭率
+  compliance:
+  - GMP
+  - 21 CFR Part 11
+  - EU GMP Annex 11
+  - GAMP 5
+  - ISO 13485
+  - ISO 14971
+  - UDI
+  - ISO/IEC 17025
+  roadmap:
+  - 先做现状差距分析与 CSV 策略（GAMP 5 分类）
+  - LIMS + WMS（验证）优先，MES EBR 分阶段上线
+  - 设备联网自动采集（避免人工转录）
+  - 数据完整性与审计追踪常态化自查
+  advice: 医药行业最大的坑是"IT 觉得是个软件项目，监管觉得是个合规项目"。预算里一定要留出验证与质量人员的工时（通常占项目 20%-30%）。
+- key: newenergy
+  name: 锂电 / 新能源
+  mark: 极速扩张
+  summary: 锂电、光伏等新能源制造近几年扩产极快：产能爬坡、良率提升、设备数据密集、MES/APS 需求刚性。
+  features:
+  - 电芯制造流程长（搅拌、涂布、辊压、分切、卷绕/叠片、装配、注液、化成、分容），每段工艺参数多
+  - 良率与一致性是生命线（微短路、容量衰减），追溯要求到单体电芯
+  - 设备国产化程度高但协议乱，设备联网与数据采集挑战大
+  - 客户（车企/储能）审核要求全流程追溯与碳足迹
+  software_notes:
+  - 锂电 MES 强调工序数据采集、SPC 实时监控（涂布面密度、极片尺寸）、单体条码追溯
+  - 设备联网（OPC UA/以太网/PROFINET）+ 边缘网关 + 时序库
+  - APS 排产与良率分析（YMS 思路）价值高
+  - 能源管理（涂布烘干、化成耗电大）+ 碳足迹（产品碳足迹 PCF）
+  must:
+  - M12-07
+  - M3-01
+  - M3-09
+  - M5-03
+  - M5-02
+  - M6-04
+  - M7-06
+  - M2-03
+  - M6-07
+  - M6-09
+  - M4-01
+  kpis:
+  - 良率
+  - OEE
+  - 一次交检合格率
+  - 能耗单耗
+  - 碳排放强度
+  - 设备可用率
+  - 追溯完成时间
+  compliance:
+  - ISO 9001
+  - IATF 16949（车用）
+  - ISO 14001
+  - ISO 45001
+  - ISO 50001
+  - GB/T 36132
+  - 欧盟新电池法（碳足迹/电池护照，参考）
+  roadmap:
+  - MES 工序追溯（单电芯条码）+ 关键工序数据采集
+  - 设备联网与 OEE、SPC 在线监控
+  - APS 排产与良率分析、预测性维护
+  - EMS 能源管理 + 产品碳足迹
+  advice: 锂电企业的软件要跟着"一条线一个配方"走：设备数据采集的完整性和实时性决定良率分析能不能做成，别先买分析工具却没有可信数据。
+- key: aerospace
+  name: 航空航天 / 军工
+  mark: 质量至上
+  summary: 单件小批、按项目研制、质量与合规证据要求最高：首件检验、配置管理、可追溯性与保密要求是硬约束。
+  features:
+  - 型号研制周期长、构型管理复杂、设计更改控制严格
+  - 单件/小批，关键工序与特殊过程（焊接、热处理、无损检测）必须持证操作
+  - 客户/军代表驻厂验收：首件检验、工序记录、材料证明要齐全可查
+  - 涉密与出口管制对 IT 系统提出安全合规要求（等保+保密资格）
+  software_notes:
+  - PLM/PDM 配置管理与 AS9100 首件检验（AS9102）是核心
+  - MES 强调工序记录电子化、持证上岗校验、材料炉批号追溯
+  - LIMS 材料化验与特殊过程记录；QMS 不合格与纠正措施
+  - 安全合规：等保 2.0（三级）、分级保护、数据不出厂
+  must:
+  - M1-01
+  - M1-14
+  - M1-02
+  - M3-01
+  - M3-18
+  - M5-01
+  - M5-16
+  - M5-06
+  - M3-09
+  - M9-04
+  - M9-01
+  - M6-10
+  kpis:
+  - 一次交检合格率
+  - NPI按期率
+  - 变更周期
+  - 客户投诉率
+  - 设备可用率
+  - 项目交付周期
+  compliance:
+  - AS9100
+  - ISO 9001
+  - ISO 14001
+  - ISO 45001
+  - 等保2.0
+  - ISO/IEC 27001
+  - REACH/RoHS（民用）
+  roadmap:
+  - PLM/PDM 配置管理 + 图文档受控
+  - MES 工序记录与持证上岗、材料追溯
+  - QMS 首件/不合格/纠正闭环 + LIMS
+  - 供应链协同与安全合规（等保三级）
+  advice: 航空军工的信息化，验收官看的不是界面多炫，而是"每一步有没有记录、谁有权改、配置是否一致"。宁可功能少，也要证据链完整。
+patterns:
+- id: P-01
+  name: 工单下发与报工回传（ERP ⇄ MES）
+  scenario: 计划层把生产订单下达给车间，车间完工后把产量、废品、工时回传，驱动库存与成本。
+  how: ERP 生成生产订单→集成平台按 B2MML/自定义接口下发（含物料、BOM 版本、工艺路线、数量、交期）→MES 接收生成工单并派工→报工后按约定频率（实时/每小时/完工时）回传合格数、报废数、工时、完工时间→ERP 更新订单状态并入库、结算成本。
+  keys:
+  - 必须做幂等：同一工单重复下发不能生成重复工单（业务键+版本号）
+  - 状态机对齐：ERP 的"下达/完工/关闭"与 MES 的"开立/开工/完工/关闭"要有映射表
+  - 失败要有重试与人工补推；日报与月结前要对平数量
+  pitfalls:
+  - 接口只传"数量"不传"哪批料"（批次），导致成本与追溯断链
+  - MES 工单只回完工数量不回报废/工时，成本算不准
+  - 人工在 ERP 补单、财务先结账，系统间永远对不平
+  systems:
+  - M2-01
+  - M2-02
+  - M3-01
+  - M3-05
+  - M7-10
+  - M10-02
+- id: P-02
+  name: BOM 与工艺路线同步（PLM → ERP / MES）
+  scenario: 研发发布 EBOM/MBOM 与工艺路线，制造与计划系统自动接收，避免手工二次录入。
+  how: PLM 中 BOM 评审发布（含版本、生效日期、BOM 类型）→集成平台做字段映射（单位、损耗、虚拟件、替代料）→ERP 接收为制造 BOM（用于 MRP/成本）、MES 接收为工艺 BOM（用于备料/投料）→返回接收确认与差异报表。
+  keys:
+  - 先统一主数据：物料编码、计量单位、工作中心、工序编码必须与目标系统一一映射
+  - 只传"已发布且生效"的 BOM 版本，并带生效日期/失效日期
+  - 必须有差异比对：PLM 与 ERP 的 BOM 不一致时自动报警
+  pitfalls:
+  - 研发改图后直接改 ERP BOM（绕过 PLM），造成"两个真相"
+  - EBOM 直接当 MBOM 下发，车间领不到辅料/装不上
+  - 没传替代料组，MRP 按主料算缺料，结果仓库里一堆可用替代料
+  systems:
+  - M1-01
+  - M1-06
+  - M1-07
+  - M2-01
+  - M3-01
+  - M7-09
+  - M7-10
+- id: P-03
+  name: 实时数据采集链路（PLC / SCADA → 边缘 → 时序库 → 平台）
+  scenario: 把设备的运行状态、工艺参数、报警稳定采集上来，供 OEE、SPC、PHM 使用。
+  how: 设备 PLC/DCS → OPC UA/Modbus/MTConnect 采集 → 边缘网关做协议转换、断线缓存、基础过滤 → 现场 SCADA 展示控制 → 通过 MQTT/OPC UA PubSub 送工业互联网平台/时序数据库 → 供 MES、BI、AI 订阅。
+  keys:
+  - 先定测点命名规范与字典（设备编码+类型+序号），采集"选点"分期：先关键设备、关键参数
+  - 边缘侧要能断网续传（本地缓存 24h 以上）
+  - 每个点位要有量程、单位、采集频率、质量码
+  pitfalls:
+  - 一上来全厂上万个点位全接，网络和预算扛不住，最后谁的数据都没用起来
+  - 网关在线但数据是常量/为 0，没人做数据质量校验
+  - 直连生产网从 IT 侧扫描，触发工控机异常或安全事件
+  systems:
+  - M7-03
+  - M7-01
+  - M7-05
+  - M7-06
+  - M7-07
+  - M6-04
+  - M7-13
+- id: P-04
+  name: 统一命名空间 / 消息总线（MQTT / Sparkplug B / OPC UA PubSub）
+  scenario: 多个系统都要用设备数据时，不再点对点拉专线，而是按统一主题订阅。
+  how: 按"企业/工厂/产线/设备/测量点"定义主题层级（如 enterprise/site/area/line/cell/tag）→设备或网关按 Sparkplug B 发布状态与数据 → 平台、MES、EMS、AI 各自订阅需要的主题 → 由平台负责权限、命名与 schema 注册。
+  keys:
+  - 命名规范要当作主数据管理，不能由各厂自己起名
+  - 定义好每个主题的 payload schema 与版本
+  - 考虑 QoS、保留消息与死信队列
+  pitfalls:
+  - 各厂自己定主题，最后"同一个电流值 6 种叫法"
+  - 把 UNS 当成"上一个 MQTT Broker 就完事"，没有命名与治理，很快又变孤岛
+  systems:
+  - M7-05
+  - M7-07
+  - M7-13
+  - M7-10
+  - M6-04
+- id: P-05
+  name: 主数据分发（MDM → 各业务系统）
+  scenario: 物料、客户、供应商、设备、人员等主数据在一处维护、多方使用。
+  how: 建立 MDM（或 ERP 作为源头）：申请→审批→生成唯一编码→分发到 ERP/MES/WMS/QMS/CRM/SRM→各系统回执→MDM 看分发状态与差异；变更（停用/改属性）同样走流程分发。
+  keys:
+  - 编码规则先行：物料编码建议"无含义流水码+分类属性"，避免把分类塞进编码
+  - 定义主数据所有权（谁有权新建/修改）和唯一可信源（System of Record）
+  - 用"主数据映射表"解决历史遗留的多码并存，逐步收敛
+  pitfalls:
+  - 让 ERP 和 PLM 各建一套物料主数据，集成时靠人工 Excel 对码
+  - 一物多码长期不治，报表永远对不上
+  - MDM 建好了但业务系统绕过它直接建档，形同虚设
+  systems:
+  - M7-09
+  - M2-01
+  - M3-01
+  - M4-01
+  - M1-01
+  - M7-10
+- id: P-06
+  name: 批次/序列号追溯链路（MES + WMS + QMS + SRM）
+  scenario: 从客户投诉或原料问题出发，几分钟内查清"谁用了这批料、做成了哪些成品、发给了谁"。
+  how: 采购收货：绑定供应商批次与内部批次 → 领料：MES 记录工单领用了哪些批次（条码扫描）→ 生产：记录工序、设备、操作工、关键参数、关键件序列号→检验：检验批与批次/序列号绑定→入库发货：批次/序列号与发货单、客户绑定→建立正向/反向追溯查询与召回影响分析。
+  keys:
+  - 批次标识必须全链路可扫码（条码/RFID），手工录入是追溯断链的头号原因
+  - 拆包、合批、代用要记录母子批次关系
+  - 定期做"模拟召回演练"，测追溯完成时间
+  pitfalls:
+  - 只做到"成品批次"追溯，查不到用了哪批原料
+  - 批次号不唯一或规则冲突（供应商码与内部码混用）
+  - 追溯数据分散在多个系统，没有统一的追溯查询入口
+  systems:
+  - M3-09
+  - M3-08
+  - M4-01
+  - M5-12
+  - M5-02
+  - M2-10
+  - M7-14
+- id: P-07
+  name: 检验与质量放行（MES → QMS → WMS/ERP）
+  scenario: 来料、过程、成品检验结果决定物料能否入库/流转/发货，不合格自动隔离。
+  how: MES/WMS 触发报检→QMS 按检验计划生成检验批与任务→检验员用移动端/量具录入结果→判定合格：WMS 允许上架/拣货，MES 允许转序；不合格：生成不合格品单并冻结库存，走 MRB 评审→结果回写工单与供应商绩效。
+  keys:
+  - '"冻结"必须在 WMS/ERP 库存层生效（不只是 QMS 里改状态）'
+  - 关键特性要自动接 SPC，超限自动触发报警/停线
+  - 检验标准（规格、频次）变更要版本化并留痕
+  pitfalls:
+  - 系统判"不合格"但仓库照发，因为冻结没回写 ERP
+  - 质检员"先放行后补单"，追溯记录与实物不符
+  - 检验计划与图纸新版本不同步，按旧标准判合格
+  systems:
+  - M5-02
+  - M5-08
+  - M5-13
+  - M3-01
+  - M4-01
+  - M2-01
+  - M5-10
+- id: P-08
+  name: 设备状态与 OEE 数据链（PLC → MDC → MES/BI）
+  scenario: 把设备"开机、运行、故障、换型、待料"等状态自动分出来，算出真实 OEE。
+  how: PLC 信号（运行/停机/报警/产量计数）→MDC/边缘采集并按状态机归类（计划/非计划停机、换型、待料）→MES 关联工单与班次、计算 OEE 三因子→BI 看板按设备/产线/班次下钻→与 CMMS 维修工单关联，形成损失分析。
+  keys:
+  - 状态定义要与企业 OEE 口径一致并写进《指标定义》
+  - 设备停机原因需要人工补录（在工位终端/Andon 上选原因），否则只有总停机时间
+  - 产量计数要校准（节拍×运行时间 vs 实际计数）
+  pitfalls:
+  - 把计划停机、待料都算成"可用"，OEE 虚高
+  - 口径没统一：生产部、设备部、财务各报一个 OEE
+  - 只报瓶颈设备，其余设备不看
+  systems:
+  - M6-04
+  - M3-10
+  - M3-06
+  - M6-02
+  - M7-06
+  - M7-11
+- id: P-09
+  name: 设计变更影响传播（PLM ECN → ERP / MES / WMS / QMS）
+  scenario: 一个 ECN 发布后，BOM、工艺、库存、在制品、检验标准、采购订单都要同步处理。
+  how: ECN 在 PLM 审批发布→集成平台按影响清单分发：ERP（新 BOM 版本、生效日期、旧料回收/替代）、MES（工艺路线与工单版本、在制品处置）、WMS（旧料冻结/优先消耗）、QMS（检验计划更新）→各系统回执确认→PLM 关闭 ECN 并归档证据。
+  keys:
+  - ECN 必须写清"生效方式"：立即生效/按批次/按日期，以及在制品与库存处置方案
+  - 新旧版本要设置切换点与"断点批次"
+  - 过程要可审计：谁改了、改了哪几个系统、谁确认
+  pitfalls:
+  - 变更不走系统，靠微信群通知，车间按旧图生产
+  - ERP 里 BOM 生效了但 MES 工艺没更新，备料对不上
+  - 旧料没处置方案，仓库积压一大批呆滞料
+  systems:
+  - M1-14
+  - M1-01
+  - M2-01
+  - M3-01
+  - M4-01
+  - M5-01
+  - M7-10
+- id: P-10
+  name: 供应商协同与电子交付（SRM ↔ 供应商门户 / EDI ↔ ERP）
+  scenario: 采购订单、预测、发货通知、对账在企业和供应商之间自动流转。
+  how: ERP 下采购单→SRM/门户发布订单与滚动预测→供应商在线确认交期、打印条码、提交 ASN→收货扫码自动生成收货单→质检结果与扣款回写→月度对账在线确认→开票开票差异处理。
+  keys:
+  - 给供应商"减负"是落地关键：支持网页端、Excel 模板上传、EDI 多种接入方式
+  - ASN 与收货单按箱子/托盘条码匹配，避免"数量差异扯皮"
+  - 订单变更（改期/改量）必须发通知并要求对方确认
+  pitfalls:
+  - 要求所有供应商用同一套门户，小供应商不会用，最后打回 Excel+微信
+  - 只有订单没有预测，供应商备货来不及，交期还是不准
+  - 对账靠邮件，月末扯不清
+  systems:
+  - M2-10
+  - M2-11
+  - M4-12
+  - M4-08
+  - M4-09
+  - M2-01
+  - M7-10
+- id: P-11
+  name: 高级计划与排程联动（APS → MES / ERP）
+  scenario: 把"能接多少、哪天交、怎么排"从 Excel 算出来变成系统算出来，并落到车间派工。
+  how: ERP 提供销售订单/预测、库存、BOM 与工艺→APS 导入资源日历、班次、模具、设备能力、换型矩阵→运行约束求解→输出排程结果（按机台/班次）→回写 ERP 计划日期、给 ATP/CTP 提供可承诺量→向 MES 下发派工单→MES 报工进度实时回传→APS 滚动重排。
+  keys:
+  - 先做"计划参数治理"：标准工时、换型时间、设备产能、日历、优先级规则必须真实
+  - 允许"人工调整+锁定"，排程结果要能解释（为什么这单排在后）
+  - 重排频率与冻结期（如 2 天内不重排）平衡稳定性
+  pitfalls:
+  - 没有 APS 前 ERP/MES 里的工艺工时数据已过期，算法再强也算不准
+  - 计划与车间两张皮：计划员排完照样现场吼单，系统失去信任
+  - 没有考虑模具、人员、换型，排出来的计划"纸面可行、现场做不出"
+  systems:
+  - M2-03
+  - M2-06
+  - M2-07
+  - M8-02
+  - M3-03
+  - M3-01
+  - M2-01
+- id: P-12
+  name: 能源计量与碳核算（表计 → EMS → 碳管理）
+  scenario: 把电、气、水、蒸汽的分项用量采上来，算单耗、找节能点、出碳账与产品碳足迹。
+  how: 表计（电表/流量计/气表）→ 采集网关/EMS 按 15 分钟或小时抄表 → 能耗账单与峰谷平电价核算 → 分摊到车间/产线/工单 → 折算碳排放（范围1/2）与产品碳足迹（PCF）→ 对接碳管理/ESG 披露与 CBAM 申报。
+  keys:
+  - 分项计量先行：总表→馈线→产线→关键设备，越往下越能找节能点
+  - 碳排因子要版本化、来源可查（电网因子、燃料因子）
+  - 分摊规则要公开并保持稳定（按产量、工时、面积）
+  pitfalls:
+  - 只有总电表，所有车间按面积均摊，节能改造无从考核
+  - 能耗数据与财务电费账单对不上，年底审计不认
+  - 碳因子用错或过期，报告出去被客户质疑
+  systems:
+  - M6-08
+  - M6-07
+  - M6-09
+  - M7-06
+  - M12-15
+  - M7-11
+- id: P-13
+  name: 集成平台的接口治理（ESB / iPaaS 的熔断、重试与监控）
+  scenario: 几十上百个接口在跑，如何保证"数据不丢、出错能发现、问题能定位"。
+  how: 所有接口统一注册到 ESB/集成平台：接口清单（源/目标/协议/频率/负责人）→统一日志与链路追踪→失败重试（指数退避）与死信队列→熔断限流→业务监控看板（接口成功率、延迟、积压量）→定期对账（业务记录数/金额双向核对）。
+  keys:
+  - 接口不是"一调了之"：要定期做业务对账（如 ERP 与 MES 工单数）
+  - 关键接口要有告警到人（钉钉/企微/短信），并提供补推工具
+  - 接口变更要走版本管理与回归测试
+  pitfalls:
+  - 接口失败无告警，过了几天月底结账才发现丢单
+  - 点对点直连几十条，换一个系统全断
+  - 同一个数据接口被多个系统分别调用，口径不一致
+  systems:
+  - M7-10
+  - M7-12
+  - M7-09
+  - M2-01
+  - M3-01
+  - M4-01
+- id: P-14
+  name: OT 与 IT 跨区数据交换（工业防火墙 / DMZ / 单向网闸）
+  scenario: 生产网必须与办公网隔离，但数据又要安全地送出去做分析。
+  how: 划区：L0-L2 现场网络独立 VLAN（生产区）→ DMZ 放置数据采集网关/边缘服务器/历史库镜像 → 通过工业防火墙按"白名单地址+端口+协议"放行 → 平台侧从 DMZ 拉取数据（原则上数据单向向上）→ 远程运维走堡垒机+双重认证+录屏审计。
+  keys:
+  - 先做资产测绘与网络分区图，再开策略；禁止从 IT 网直接扫描/直连 PLC
+  - 远程运维用堡垒机 + 审批 + 审计录像，供应商账号临时开通
+  - 按 IEC 62443 的区域/通道模型设计安全等级
+  pitfalls:
+  - 为了"方便"把生产网网关直接连到办公网，勒索病毒一封全厂停
+  - USB 口不封，工程笔记本带毒，设备程序被改
+  - 数采网络与生产控制网络共用，采集流量太大影响 PLC 通信
+  systems:
+  - M9-01
+  - M9-02
+  - M9-03
+  - M9-04
+  - M7-05
+  - M7-10
+  - M9-14
+vendors:
+- name: Siemens（西门子）
+  country: 德国
+  camp: 国际
+  tracks:
+  - M1
+  - M2
+  - M3
+  - M7
+  - M10
+  products: Teamcenter、NX、Opcenter（MES/APS/Quality）、SIMATIC、Insights Hub、Xcelerator
+  note: 全球唯一能在"研发设计-制造运营-自动化设备"全链打通的工业软件巨头，产品线最完整也最贵。
+  fit: 预算充足、多工厂跨国集团，尤其汽车/装备；实施强依赖西门子咨询伙伴。
+- name: SAP
+  country: 德国
+  camp: 国际
+  tracks:
+  - M2
+  - M3
+  - M10
+  - M7
+  products: S/4HANA（ERP）、IBP、EWM、QM、PM、MDG、Signavio
+  note: 企业资源计划（ERP）与业财一体的全球标准，制造行业深度行业包（汽车、离散、流程）。
+  fit: 中大型集团，需要业财一体与多公司多币种；成本高、实施周期长，需配套 SI。
+- name: Dassault Systèmes（达索系统）
+  country: 法国
+  camp: 国际
+  tracks:
+  - M1
+  - M2
+  - M3
+  products: 3DEXPERIENCE（CATIA、ENOVIA、DELMIA、SIMULIA）
+  note: 以三维体验平台统一"设计-仿真-制造工艺-运营（DELMIA Apriso MES）"的 PLM 王者。
+  fit: 汽车、航空航天、高端装备等以复杂产品研发为核心的企业。
+- name: PTC
+  country: 美国
+  camp: 国际
+  tracks:
+  - M1
+  - M11
+  - M7
+  products: Windchill（PLM）、Creo（CAD）、ThingWorx（IIoT）、Servigistics（服务备件）
+  note: PLM + 工业物联网 + 服务备件优化组合，强调服务型制造。
+  fit: 装备制造、电子企业，重视售后备件与物联网服务。
+- name: Rockwell Automation（罗克韦尔）
+  country: 美国
+  camp: 国际
+  tracks:
+  - M3
+  - M7
+  products: FactoryTalk（ProductionCentre MES、View、PharmaSuite）、ControlLogix、Arena
+  note: 北美自动化与工控主流，PLC/DCS 到 MES 一体，电子与制药行业 MES 能力强。
+  fit: 流程/制药/电子产线自动化与 MES 同步建设的企业。
+- name: AVEVA
+  country: 英国
+  camp: 国际
+  tracks:
+  - M7
+  - M3
+  - M6
+  products: PI System（时序历史库）、System Platform（SCADA）、InTouch、AVEVA MES
+  note: 工业数据管理与 OT 软件巨头，PI System 是工业时序数据的事实标准。
+  fit: 流程行业、能源、设备数据采集与历史库需求强的企业。
+- name: Honeywell（霍尼韦尔）
+  country: 美国
+  camp: 国际
+  tracks:
+  - M7
+  - M6
+  - M12
+  products: Experion DCS、Forge（工业 IoT/能源）、UniSim（流程模拟）
+  note: 流程自动化与先进控制领跑者，在炼化、化工、冶金有深厚积累。
+  fit: 流程工业（石化、冶金、化工）企业的 APC/能源优化。
+- name: Emerson（艾默生）
+  country: 美国
+  camp: 国际
+  tracks:
+  - M7
+  - M12
+  - M1
+  products: DeltaV DCS、Plantweb、AspenTech（流程模拟/APC）
+  note: 流程控制与过程优化软件双强（DeltaV + AspenTech）。
+  fit: 化工、制药、油气等流程企业。
+- name: Schneider Electric（施耐德电气）
+  country: 法国
+  camp: 国际
+  tracks:
+  - M6
+  - M7
+  - M9
+  products: EcoStruxure（能源管理/配电/工业自动化）、AVEVA 生态
+  note: 能源管理与工业自动化结合，强在配电数字化、能碳管理。
+  fit: 对能耗与碳中和敏感的工厂、园区。
+- name: ABB
+  country: 瑞士
+  camp: 国际
+  tracks:
+  - M6
+  - M7
+  - M8
+  products: Ability 工业物联网、机器人、电气自动化
+  note: 机器人与电气自动化巨头，在重工、冶金、能源管理有强方案。
+  fit: 有大量机器人/电气设备的制造企业。
+- name: Oracle
+  country: 美国
+  camp: 国际
+  tracks:
+  - M2
+  - M10
+  - M11
+  products: Fusion ERP / Cloud EAM / Supply Chain、NetSuite（中小）
+  note: 云 ERP 与供应链套件，财务与供应链齐强；在制造行业有离散/流程两套方案。
+  fit: 外企、出海企业与中大型集团。
+- name: Microsoft（微软）
+  country: 美国
+  camp: 国际
+  tracks:
+  - M7
+  - M8
+  - M10
+  products: Dynamics 365（ERP/SCM）、Azure IoT、Fabric、Power BI、Power Platform
+  note: 以云与低代码/BI/AI 生态见长，Dynamics 在中小制造企业灵活。
+  fit: 预算有限、IT 能力强、想快速做 BI/低代码/AI 的企业。
+- name: Infor
+  country: 美国
+  camp: 国际
+  tracks:
+  - M2
+  - M6
+  - M3
+  - M10
+  products: CloudSuite Industrial（ERP）、EAM、HRM、Birst
+  note: 面向细分制造业的云 ERP（装备、汽配、食品），行业模板较全。
+  fit: 中小到中型制造企业、装备与汽配。
+- name: Blue Yonder
+  country: 美国
+  camp: 国际
+  tracks:
+  - M2
+  - M3
+  - M4
+  products: 供应链计划（Demand/ESP）、仓储 WMS、TMS、Dock
+  note: 零售与制造供应链端到端计划与物流软件老牌厂商。
+  fit: 多仓库、多渠道、供应链复杂的快消/零售制造企业。
+- name: Kinaxis
+  country: 加拿大
+  camp: 国际
+  tracks:
+  - M2
+  products: RapidResponse（S&OP/并发计划）
+  note: 以"并发计划"闻名的供应链控制塔与 S&OP 软件，适合高波动需求。
+  fit: 产品生命周期短、需求波动大的电子/汽车/消费品企业。
+- name: Manhattan Associates
+  country: 美国
+  camp: 国际
+  tracks:
+  - M4
+  - M9
+  products: Manhattan Active Warehouse Management / TMS
+  note: 仓储与运输管理（WMS/TMS）高端玩家，适合大型配送中心。
+  fit: 大型成品仓、配送中心、电商物流。
+- name: Critical Manufacturing
+  country: 葡萄牙
+  camp: 国际
+  tracks:
+  - M3
+  - M12
+  products: cMES（半导体/电子/医疗设备）
+  note: 专注高复杂度离散制造（半导体、电子、医疗器械）的 MES 专家。
+  fit: 半导体/电子/医疗器械中大型工厂。
+- name: Applied Materials（应用材料）
+  country: 美国
+  camp: 国际
+  tracks:
+  - M12
+  products: SmartFactory（半导体 MES/EAP）、Fabrics
+  note: 半导体制造软件全球主导者（晶圆厂 MES 事实标准）。
+  fit: 12 寸晶圆厂、先进封测等高复杂度电子厂。
+- name: AspenTech
+  country: 美国
+  camp: 国际
+  tracks:
+  - M12
+  - M7
+  - M6
+  products: AspenPlus、DMC+（APC）、InfoPlus.21
+  note: 流程工业过程模拟与先进控制（APC）的行业标杆。
+  fit: 化工、炼化、冶金等流程企业。
+- name: NVIDIA
+  country: 美国
+  camp: 国际
+  tracks:
+  - M8
+  - M1
+  products: Omniverse（数字孪生/仿真）、Isaac（机器人仿真）、CUDA 边缘 AI
+  note: 工业数字孪生与工业 AI 算力底座，Omniverse 做虚拟工厂协同。
+  fit: 做产线仿真、数字孪生、机器视觉的企业。
+- name: Salesforce
+  country: 美国
+  camp: 国际
+  tracks:
+  - M11
+  products: Sales Cloud、Service Cloud、Field Service、Manufacturing Cloud
+  note: CRM 与客户服务云全球第一，适合做"从线索到售后"的客户主档。
+  fit: 以客户经营为核心的装备/消费品企业；国内数据合规要评估。
+- name: ServiceNow
+  country: 美国
+  camp: 国际
+  tracks:
+  - M10
+  - M6
+  products: ITSM、CSM、Enterprise Asset Management
+  note: 企业流程自动化与 IT 服务管理平台，也延伸到设备维护与项目管理。
+  fit: IT 服务体系化、多系统流程编排需求强的集团。
+- name: IBM
+  country: 美国
+  camp: 国际
+  tracks:
+  - M6
+  - M8
+  - M7
+  products: Maximo（EAM/APM）、watsonx、Sterling（EDI/B2B）
+  note: 资产管理（Maximo）与 B2B 集成的老牌强者。
+  fit: 资产密集型、设备维护需求强的大中型企业。
+- name: 用友
+  country: 中国
+  camp: 国内
+  tracks:
+  - M2
+  - M10
+  - M1
+  - M7
+  products: BIP / U9+ / 用友PLM / DHR
+  note: 国产 ERP 老大哥，从核算型财务软件长成企业云平台，制造行业客户面广。
+  fit: 国企、中大型制造集团；看重国产化与财务一体化。
+- name: 金蝶
+  country: 中国
+  camp: 国内
+  tracks:
+  - M2
+  - M10
+  - M1
+  products: 金蝶云·星空 / 苍穹 / 星瀚
+  note: 国产云 ERP 头部，中小制造企业占比高，星瀚面向大型集团。
+  fit: 中小制造企业的"财务+供应链+生产"一体化首选。
+- name: 鼎捷
+  country: 中国
+  camp: 国内
+  tracks:
+  - M2
+  - M3
+  - M10
+  products: 鼎捷雅典娜 / T100 / E10
+  note: 专注制造业的 ERP/MES 一体化厂商，电子与机械行业经验深。
+  fit: 中型电子、机械、汽配制造企业。
+- name: 浪潮
+  country: 中国
+  camp: 国内
+  tracks:
+  - M2
+  - M10
+  - M9
+  products: 浪潮海岳 / GS Cloud、浪潮工业互联网
+  note: 国资背景的 ERP 与云服务商，政府与国企信息化份额高。
+  fit: 国企、地方制造集团。
+- name: 宝信软件
+  country: 中国
+  camp: 国内
+  tracks:
+  - M12
+  - M3
+  - M7
+  products: 冶金 MES（L2/L3）、工业互联网平台
+  note: 宝武背景的冶金行业软件龙头，钢铁 MES 国内市场领先。
+  fit: 钢铁、有色、冶金流程制造企业。
+- name: 中控技术
+  country: 中国
+  camp: 国内
+  tracks:
+  - M7
+  - M12
+  - M6
+  products: DCS、APC、工业软件（流程工业）
+  note: 国产 DCS 龙头，流程工业自动化与工业软件一体。
+  fit: 化工、石化、冶金、医药等流程企业。
+- name: 和利时
+  country: 中国
+  camp: 国内
+  tracks:
+  - M7
+  - M3
+  products: DCS、PLC、MES（流程）
+  note: 国产自动化与工业软件企业，DCS/PLC/MES 都做。
+  fit: 电力、化工、食品等流程工业。
+- name: 黑湖科技
+  country: 中国
+  camp: 国内
+  tracks:
+  - M3
+  products: 黑湖智造（SaaS MES）、黑湖小工单
+  note: 面向中小制造企业的云 MES，上手快、价格友好。
+  fit: 中小离散制造企业（汽配、电子、五金、食品）。
+- name: 摩尔元数
+  country: 中国
+  camp: 国内
+  tracks:
+  - M3
+  products: N2-MES 等云化 MES 平台
+  note: 以低代码平台+行业 MES 为特色的国产 MES 厂商。
+  fit: 中型制造企业、多品种小批量场景。
+- name: 盘古信息
+  country: 中国
+  camp: 国内
+  tracks:
+  - M3
+  - M4
+  products: IMS-MES、WMS、数字化工厂
+  note: 华南电子/SMT 行业起家的 MES/WMS 厂商。
+  fit: 电子制造、SMT 产线。
+- name: 赛意信息
+  country: 中国
+  camp: 国内
+  tracks:
+  - M3
+  - M10
+  - M7
+  products: SMOM（制造运营）、SIE 中台、SAP 实施伙伴
+  note: 从 SAP 实施伙伴转型工业软件，制造运营平台（MOM）较强。
+  fit: 大中型制造集团的 MOM/MES 与 SAP 集成。
+- name: 兰光创新
+  country: 中国
+  camp: 国内
+  tracks:
+  - M3
+  - M6
+  products: MES、DNC、车间数字化
+  note: 机床/离散制造车间数字化老牌厂商，DNC/MDC 经验多。
+  fit: 机械加工、装备制造车间。
+- name: 华天软件
+  country: 中国
+  camp: 国内
+  tracks:
+  - M1
+  products: InforCenter（PLM）、SINOVATION（3D CAD）、CAPP
+  note: 国产 PLM/CAD/CAPP 一体化厂商，研发设计类国产替代代表。
+  fit: 装备、军工、汽车零部件企业的 PLM。
+- name: 数码大方 CAXA
+  country: 中国
+  camp: 国内
+  tracks:
+  - M1
+  products: CAXA CAD、CAPP、PLM、MES 轻量
+  note: 国产 CAD/CAPP/PLM 老牌，工艺设计（CAPP）见长。
+  fit: 机械制造企业研发工艺一体化。
+- name: 中望软件
+  country: 中国
+  camp: 国内
+  tracks:
+  - M1
+  products: 中望3D、ZWCAD、中望仿真
+  note: 国产 CAD/CAE 龙头，三维 CAD 国产替代主力。
+  fit: 对软件成本敏感、要求国产化的设计部门。
+- name: 帆软
+  country: 中国
+  camp: 国内
+  tracks:
+  - M7
+  - M10
+  products: FineReport、FineBI
+  note: 国产 BI 与报表工具，制造业 BI 市占率高。
+  fit: 需要快速做管理驾驶舱和车间看板的制造企业。
+- name: 海尔卡奥斯 COSMOPlat
+  country: 中国
+  camp: 国内
+  tracks:
+  - M7
+  - M3
+  - M12
+  products: 工业互联网平台、海云智造（MES）、灯塔工厂方案
+  note: 家电行业孵化的大规模定制与工业互联网平台，跨行业复制。
+  fit: 要整体数字化转型方案的中大型制造企业。
+- name: 树根互联
+  country: 中国
+  camp: 国内
+  tracks:
+  - M7
+  - M6
+  - M11
+  products: 根云平台（设备联网、远程运维、工业互联网）
+  note: 三一孵化的设备物联与工业互联网平台，设备管理经验深。
+  fit: 设备联网、远程运维、设备金融类场景。
+- name: 徐工汉云
+  country: 中国
+  camp: 国内
+  tracks:
+  - M7
+  - M6
+  products: 汉云工业互联网平台
+  note: 工程机械背景的工业互联网平台，设备远程管理见长。
+  fit: 装备制造、工程机械、设备租赁。
+- name: 华为
+  country: 中国
+  camp: 国内
+  tracks:
+  - M7
+  - M9
+  - M8
+  - M5
+  products: 华为云、ROMA（集成）、盘古大模型、工业腾飞
+  note: 云+AI+ICT 基础设施与行业大模型，平台与安全底座强。
+  fit: 大型集团云化、AI 平台、信创与安全建设。
+- name: 阿里云
+  country: 中国
+  camp: 国内
+  tracks:
+  - M7
+  - M8
+  products: supET/阿里云工业互联网、DataWorks、通义大模型
+  note: 云计算与数据中台生态强，工业互联网平台项目多。
+  fit: 数据中台、AI 平台、批量设备上云。
+- name: 微亿智造 / 阿丘科技（AI 质检）
+  country: 中国
+  camp: 国内
+  tracks:
+  - M8
+  products: 工业质检视觉模型与设备
+  note: 国内工业 AI 视觉质检代表厂商（3C、汽车零部件）。
+  fit: 外观缺陷检测、装配错漏检场景。
+- name: 明度智云
+  country: 中国
+  camp: 国内
+  tracks:
+  - M12
+  - M5
+  products: 生命科学行业 MES/ELN/LIMS/QMS
+  note: 专注医药行业的国产数字化厂商（研发到生产）。
+  fit: 制药、生物技术、医疗器械企业。
+- name: 上扬软件
+  country: 中国
+  camp: 国内
+  tracks:
+  - M12
+  products: 半导体/光伏 MES、EAP
+  note: 国产半导体与光伏制造执行系统头部。
+  fit: 半导体、光伏电池/组件、LED 工厂。
+- name: 极智嘉 / 海康机器人 / 新松
+  country: 中国
+  camp: 国内
+  tracks:
+  - M4
+  products: AGV/AMR、RCS 调度、立库集成
+  note: 国产移动机器人与仓储自动化主力（全球 AMR 市占前列/安防龙头/机器人国家队）。
+  fit: 仓储自动化、线边配送、智能物流改造。
+- name: 奇安信 / 六方云 / 安恒信息
+  country: 中国
+  camp: 国内
+  tracks:
+  - M9
+  products: 工控防火墙、OT 安全监测、等保测评服务
+  note: 国内 OT 安全与等保合规主力厂商。
+  fit: 等保测评、工控安全防护、OT 资产测绘。
+- name: 纷享销客 / 销售易
+  country: 中国
+  camp: 国内
+  tracks:
+  - M11
+  products: 连接型 CRM / 企业级 CRM
+  note: 国产制造业 CRM 双强，适合渠道型与项目型销售。
+  fit: 装备、汽配、消费品制造企业的销售管理。
+weeks:
+- week: 1
+  theme: 建立全景认知
+  desc: 先把"制造业软件到底有哪些、谁管谁"想清楚，不求记住每个系统，只求建立一张能随时查阅的地图。
+- week: 2
+  theme: 吃透核心系统
+  desc: 聚焦 ERP、MRP、APS、MES、WMS 五个最核心的系统，用一条订单把它们串起来。
+- week: 3
+  theme: 质量、设备与数据底座
+  desc: 看懂质量与设备两大"数据富矿"，再理解让数据流动起来的集成与主数据。
+- week: 4
+  theme: 安全、智能与行业差异
+  desc: 安全合规是护栏、AI 是加速器、行业差异是落地前提；三者缺一不可。
+- week: 5
+  theme: 选型、落地与个人路线
+  desc: 从"懂系统"走到"能推动项目"：选型、避坑、成熟度评估、蓝图与汇报。
+roadmap:
+- day: 1
+  week: 1
+  title: 工业软件地图：ISA-95 五层
+  goal: 制造业软件不是"一个系统"，而是按 L0 设备到 L4 企业分层的几十套系统。
+  tasks:
+  - 打开 map.html，把 7 个层级每个点 3 个系统看一遍
+  - 用自己的话写出 L2/L3/L4 各管什么、给谁用
+  - 记住三个词：OT、IT、ET
+  output: 一页手绘五层图
+  systems:
+  - M2-01
+  - M3-01
+  - M7-01
+  - M7-07
+  kind: 概念
+- day: 2
+  week: 1
+  title: 两条大动脉：研发设计与计划
+  goal: 研发定义"造什么"，计划决定"什么时候造、买多少"。
+  tasks:
+  - 看 M1-01 PLM 与 M2-02 MRP 两个系统详情
+  - 画出 EBOM → MBOM → MRP 的箭头
+  - 读术语：BOM、EBOM、MBOM、MRP
+  output: 一张"产品定义→物料需求"流程草图
+  systems:
+  - M1-01
+  - M1-06
+  - M2-02
+  - M2-01
+  kind: 概念
+- day: 3
+  week: 1
+  title: 订单到交付（O2C）全流程
+  goal: 从客户下单到收到货，系统之间是怎么接力跑的。
+  tasks:
+  - 打开 knowledge.html 的"订单到交付"链路，逐个节点看
+  - 在 index.html 搜"销售订单"与"发货单"对应的系统
+  - 读业务链路里每个节点的"坑"
+  output: 一条 O2C 泳道图（手绘即可）
+  systems:
+  - M11-01
+  - M2-08
+  - M2-03
+  - M3-01
+  - M4-12
+  kind: 概念
+- day: 4
+  week: 1
+  title: 主数据三件套：物料、BOM、工艺路线
+  goal: 所有系统对不上账的根子，八成在主数据。
+  tasks:
+  - 看 M7-09 主数据管理 + glossary 里"主数据""物料主数据"
+  - 读 objects 里的 BOM、工艺路线、物料主数据三个对象
+  - 想一想：你们公司物料编码规则是什么？
+  output: 一页"物料编码规则"建议稿
+  systems:
+  - M7-09
+  - M1-01
+  - M2-01
+  - M3-01
+  kind: 概念
+- day: 5
+  week: 1
+  title: 质量黑话入门：IQC、SPC、Cpk、8D
+  goal: 质量术语密集，但逻辑就一句话：说合格要有证据，出了问题要闭环。
+  tasks:
+  - 看 M5-01、M5-02、M5-03、M5-09 四个系统
+  - 在 glossary.html 读 8D、Cpk、MSA、NCR、CAPA
+  - 理解"一次交检合格率"和"直通率"的区别
+  output: 一张质量业务流程图（来料→过程→成品→客诉）
+  systems:
+  - M5-01
+  - M5-02
+  - M5-03
+  - M5-09
+  kind: 概念
+- day: 6
+  week: 1
+  title: 第 1 周复盘：画出你的全景图
+  goal: 把前 5 天零散的知识整合成一张属于自己的"工厂软件地图"。
+  tasks:
+  - 打开 labs 里的"工单状态机"，走一遍状态流转
+  - 对照 map.html 自查：哪层最陌生？
+  - 把全景图拍照或写在纸上，存下来
+  output: 一页纸全景图（可向同事讲解 5 分钟）
+  systems:
+  - M7-01
+  - M3-01
+  - M2-01
+  - M1-01
+  kind: 动手
+- day: 7
+  week: 2
+  title: ERP 到底管什么
+  goal: ERP 不是财务软件，是企业的"总账本 + 主计划 + 采购销售库存"。
+  tasks:
+  - 看 M2-01 ERP、M10-01 财务共享系统详情
+  - 读 glossary 的 MTO/MTS/ATO/ETO 四种生产模式
+  - 理解 ERP 与 MES 的分工边界
+  output: 一页"ERP 模块清单 + 一句话职责"
+  systems:
+  - M2-01
+  - M10-01
+  - M2-02
+  kind: 系统
+- day: 8
+  week: 2
+  title: 手算一次 MRP
+  goal: 看懂 MRP 的是怎么"倒推"的，比背定义强一百倍。
+  tasks:
+  - 看 M2-02 MRP 系统的 functions 与 data_objects
+  - 读 kpis"物料齐套率""库存周转天数"
+  - 在纸上用 1 个产品、2 层 BOM 算一次净需求
+  output: 一份手算 MRP 的算例（含毛需求→净需求）
+  systems:
+  - M2-02
+  - M2-01
+  - M2-14
+  kind: 动手
+- day: 9
+  week: 2
+  title: APS 排程：为什么排产这么难
+  goal: APS 不是"排个序"，而是在设备、模具、人员、交期之间找平衡。
+  tasks:
+  - 看 M2-03 APS 与 M3-03 车间排产系统
+  - 读 glossary 里"节拍""换型 SMED""CRP"
+  - 在 lab.html 的"安全库存/再订货点"里试算一次
+  output: 一张"排产约束清单"（5 个约束 + 3 条优先级规则）
+  systems:
+  - M2-03
+  - M3-03
+  - M2-06
+  - M8-02
+  kind: 系统
+- day: 10
+  week: 2
+  title: MES 走一遍工单
+  goal: MES 是制造业软件的心脏，核心就是"工单-工序-报工-追溯"。
+  tasks:
+  - 看 M3-01 MES 的 6 项核心功能
+  - 在 lab.html 的"工单状态机"里走完 开立→下达→开工→完工
+  - 读 kpis 的 OEE、计划达成率、生产周期
+  output: 一张工单生命周期状态图
+  systems:
+  - M3-01
+  - M3-03
+  - M3-05
+  - M3-20
+  kind: 系统
+- day: 11
+  week: 2
+  title: 追溯：从客诉倒查原料
+  goal: 消费溯源靠二维码，工业追溯靠"批次 + 序列号 + 工艺记录"的正反向链条。
+  tasks:
+  - 看 M3-09 产品族谱与全链路追溯、M5-12 质量追溯与召回
+  - 在 lab.html 玩"批次追溯"，正查与反查各一次
+  - 读 objects 里"批次""序列号"
+  output: 一张正反向追溯示意（含"断链点"风险）
+  systems:
+  - M3-09
+  - M3-08
+  - M5-12
+  - M4-01
+  kind: 动手
+- day: 12
+  week: 2
+  title: WMS 与场内物流
+  goal: 仓库不是"放东西的地方"，而是需要精算的"库存账本 + 动线系统"。
+  tasks:
+  - 看 M4-01 WMS、M4-05 线边配送、M4-04 AGV 调度
+  - 读 glossary 的 FIFO（先进先出）、线边库、Milk-run、ASN
+  - 读 kpis 的库存准确率、库存周转天数
+  output: 一张"从收货到上线"的物料流程图
+  systems:
+  - M4-01
+  - M4-05
+  - M4-04
+  - M4-12
+  kind: 系统
+- day: 13
+  week: 2
+  title: 第 2 周复盘：用实验室验证理解
+  goal: 把 OEE 和工单状态真正"动手"算一遍、走一遍。
+  tasks:
+  - 在 lab.html 输入一组班次数据，算出 OEE 并解释三大损失
+  - 在 lab.html 做一次 BOM 展开，看成本怎么卷上去
+  - 写下你最大的一个"原来如此"
+  output: OEE 计算记录 + 一句话复盘
+  systems:
+  - M3-10
+  - M3-01
+  - M1-01
+  - M2-02
+  kind: 动手
+- day: 14
+  week: 3
+  title: QMS/SPC/MSA：质量数据可信吗
+  goal: 质量系统不是"存报告"，而是让每一个合格结论都可证明。
+  tasks:
+  - 看 M5-01 QMS、M5-04 MSA、M5-05 量检具、M5-15 在线测量
+  - 读 kpis 的 Cpk、一次交检合格率、客户PPM
+  - 读 glossary 的 GR&R、控制计划
+  output: 一页"质量数据可信度检查清单"
+  systems:
+  - M5-01
+  - M5-04
+  - M5-03
+  - M5-15
+  kind: 系统
+- day: 15
+  week: 3
+  title: 设备管理：EAM、点检、MTBF
+  goal: 设备管理的本质是"让维修从救火变防火"。
+  tasks:
+  - 看 M6-01 EAM、M6-02 CMMS、M6-03 TPM 系统
+  - 读 glossary 的 MTBF、MTTR、TPM、点检
+  - 看 kpis 的维修成本、设备可用率
+  output: 一张设备全生命周期（采购→点检→维修→报废）流程图
+  systems:
+  - M6-01
+  - M6-02
+  - M6-03
+  - M6-06
+  kind: 系统
+- day: 16
+  week: 3
+  title: 设备联网与 OEE：让数据说话
+  goal: PLC 的信号怎么变成 OEE 报表？中间要经过采集、状态判定、口径统一。
+  tasks:
+  - 看 M6-04 设备联网 MDC、M7-01 SCADA、M7-06 时序数据库
+  - 读 wiki 里的集成模式 P-03 与 P-08
+  - 在 lab.html 再算一次 OEE：这次用"真实班次数据"
+  output: 一条"PLC→OEE 看板"的数据链路草图
+  systems:
+  - M6-04
+  - M7-01
+  - M7-06
+  - M3-10
+  kind: 动手
+- day: 17
+  week: 3
+  title: 能源与碳：从电表到产品碳足迹
+  goal: 双碳不是口号：先有分项计量，才有单耗、才有碳账。
+  tasks:
+  - 看 M6-07 EMS、M6-08 能源计量、M6-09 碳管理
+  - 读 glossary 的 范围1/2/3 与 GHG Protocol
+  - 读 kpis 的能耗单耗、碳排放强度
+  output: 一张"表计→分项能耗→车间接单耗→碳排"的数据流图
+  systems:
+  - M6-07
+  - M6-08
+  - M6-09
+  - M9-09
+  kind: 系统
+- day: 18
+  week: 3
+  title: 集成与协议：让系统说同一种话
+  goal: OPC UA、Modbus、MQTT、ESB/API，是系统之间的"普通话"与"立交桥"。
+  tasks:
+  - 打开 knowledge.html 的"全局关系网络"，找一个系统的上下游
+  - 读 glossary 的 OPC UA、MQTT、ESB、主数据 MDM
+  - 读 wiki 的集成模式 P-01、P-02、P-05
+  output: 一张"点对点集成 vs 总线集成"对比图
+  systems:
+  - M7-05
+  - M7-10
+  - M7-07
+  - M7-09
+  kind: 概念
+- day: 19
+  week: 3
+  title: 第 3 周复盘：设计一条最小可行数据链路
+  goal: 不用买设备：用公开数据或模拟数据画一条"采集→存储→展示"链路。
+  tasks:
+  - 选一台"关键设备"，列出 6 个要采的测点
+  - 设计状态判定规则（运行/停机/故障/换型）
+  - 画出数据流向图并标注每个节点的负责人
+  output: 一页"最小可行采集方案"
+  systems:
+  - M7-05
+  - M7-06
+  - M6-04
+  - M3-10
+  kind: 动手
+- day: 20
+  week: 4
+  title: OT 安全与等保：护栏怎么建
+  goal: 设备联网后，安全不是"加个防火墙"，而是分区、测绘、监测、审计一起上。
+  tasks:
+  - 看 M9-01 工控防火墙、M9-03 OT 资产测绘、M9-04 等保合规
+  - 读 glossary 的 IEC 62443、IT/OT 隔离、等保 2.0
+  - 读 wiki 的集成模式 P-14
+  output: 一张"IT/OT 分区 + 数据单向流"安全草图
+  systems:
+  - M9-01
+  - M9-03
+  - M9-04
+  - M9-02
+  kind: 概念
+- day: 21
+  week: 4
+  title: EHS 与双重预防：安全怎么数字化
+  goal: 安全生产是法定动作：风险分级管控 + 隐患排查治理，两道防线都要留痕。
+  tasks:
+  - 看 M9-11 安全生产双控、M9-10 危化品、M9-09 环保在线监测
+  - 读 glossary 的 EHS、双重预防机制、作业许可
+  - 读 kpis 的隐患整改率、安全事件数
+  output: 一张"隐患排查-整改-验收"闭环流程图
+  systems:
+  - M9-11
+  - M9-10
+  - M9-09
+  - M6-10
+  kind: 系统
+- day: 22
+  week: 4
+  title: AI 在工厂能干什么、不能干什么
+  goal: AI 不是万能：数据质量决定上限，场景边界决定成败。
+  tasks:
+  - 看 M8-01 机器视觉、M8-03 工艺参数推荐、M8-04 工业大模型
+  - 读 wiki 的术语 机器视觉、预测性维护、工业大模型
+  - 列出你身边 3 个"值得试 AI"的场景并说明数据够不够
+  output: 一张"AI 场景筛选表"（场景/数据/ROI/风险）
+  systems:
+  - M8-01
+  - M8-03
+  - M8-04
+  - M8-12
+  kind: 概念
+- day: 23
+  week: 4
+  title: 数字孪生与虚拟调试：值得吗
+  goal: 数字孪生不是好看的三维动画，而是"用模型做决策"的工具。
+  tasks:
+  - 看 M8-05 数字孪生、M1-17 虚拟调试
+  - 读 wiki 的术语 数字孪生、虚拟调试
+  - 想清楚：你们的哪条产线值得做仿真？
+  output: 一页"数字孪生项目立项判断表"
+  systems:
+  - M8-05
+  - M1-17
+  - M7-13
+  kind: 概念
+- day: 24
+  week: 4
+  title: 流程行业 vs 离散行业
+  goal: 一个是"配方+批次+连续参数"，一个是"BOM+工单+工序"，软件差别很大。
+  tasks:
+  - 看 M1-16 配方管理、M7-02 DCS、M12-08 制药 MES
+  - 在 glossary.html 读"离散制造""流程制造""ISA-88"
+  - 在 industries.html 对比"汽车零部件"与"流程化工"的必选系统
+  output: 一张"离散 vs 流程"对照表（10 个维度）
+  systems:
+  - M1-16
+  - M7-02
+  - M12-08
+  - M12-11
+  kind: 概念
+- day: 25
+  week: 4
+  title: 第 4 周复盘：选一个行业画像做清单
+  goal: 对照你所在（或最想去的）行业，把"必选系统"排成优先级。
+  tasks:
+  - 在 industries.html 看目标行业的必选系统、KPI、合规
+  - 按 P0/P1/P2 给你认为必选的 10 个系统排序
+  - 写出你的排序理由（每条不超过一句话）
+  output: 一页"行业必选系统优先级清单"
+  systems:
+  - M12-15
+  - M12-16
+  - M1-01
+  - M3-01
+  kind: 动手
+- day: 26
+  week: 5
+  title: 怎么选型：TCO 与实施商
+  goal: 买软件不是买白菜：TCO（总拥有成本）与实施商能力往往比软件本身更决定成败。
+  tasks:
+  - 读 docs/08-项目实施方法论.md 的选型章节
+  - 读 vendors.html 里的厂商格局与"适合谁"
+  - 列出 5 个 POC 验证问题
+  output: 一份《软件选型评估表》（功能/集成/TCO/实施商/风险）
+  systems:
+  - M12-16
+  - M7-09
+  - M7-10
+  kind: 概念
+- day: 27
+  week: 5
+  title: 项目为什么失败：10 个常见坑
+  goal: 知道别人怎么翻车，比知道别人怎么成功更有用。
+  tasks:
+  - 读 docs/09-新手30问.md
+  - 读数据 / 业务链路里每条链路的"常见坑"
+  - 对照自己参与的（或听说的）项目找 3 个坑
+  output: 一页"项目避坑清单"
+  systems:
+  - M12-16
+  - M10-12
+  - M3-01
+  kind: 概念
+- day: 28
+  week: 5
+  title: 用成熟度模型做一次自评
+  goal: CMMM 的 12 个能力域是"体检表"，用来决定下一步钱花在哪。
+  tasks:
+  - 看 M12-15 CMMM 评估系统
+  - 读 glossary 的 CMMM、成熟度等级
+  - 挑 3 个能力域给自己公司打 1-5 分并写证据
+  output: 一页 CMMM 自评（3 个能力域）
+  systems:
+  - M12-15
+  - M12-17
+  - M7-12
+  kind: 动手
+- day: 29
+  week: 5
+  title: 写一份 3 年蓝图与第一年预算
+  goal: 把前面 28 天的知识收束成一份能拿去汇报的方案。
+  tasks:
+  - 用 docs/00-制造业软件全景知识地图.md 搭蓝图层级
+  - 列出第一年 3 个必做项目 + 预算量级
+  - 定义 3 个可量化的 KPI 目标
+  output: 一页纸《3 年数字化蓝图（v0.1）》
+  systems:
+  - M12-16
+  - M10-12
+  - M7-11
+  kind: 动手
+- day: 30
+  week: 5
+  title: 结业：讲给老板/同事听
+  goal: 能用大白话讲清楚"我们要上什么、为什么、先做什么"，才算真的懂了。
+  tasks:
+  - 准备 15 分钟分享：一张全景图 + 3 个必做项目 + 1 个避坑故事
+  - 回答两个灵魂问题：能省多少钱？多久见效？
+  - 把 30 天的产出归档，作为下一次复盘的起点
+  output: 一份 15 分钟分享稿（可存为文档）
+  systems:
+  - M12-15
+  - M12-16
+  - M7-11
+  kind: 动手
+roles:
+- key: plant
+  name: 总经理 / 厂长
+  concern: 交不了货、质量赔钱、库存压资金、设备老停；想要"一屏看清工厂"。
+  must:
+  - M7-11
+  - M10-02
+  - M3-10
+  - M2-13
+  - M5-14
+  - M6-07
+  - M12-15
+  kpis:
+  - OEE
+  - 订单准时交付率
+  - 质量成本率
+  - 库存周转天数
+  - 能耗单耗
+  advice: 你不需要懂每个系统，但必须懂三件事：钱在哪（成本）、货在哪（订单/库存）、问题在哪（质量/设备）。让 IT 用这三张图汇报。
+  days: 15-16, 20-21, 28-30
+- key: cio
+  name: CIO / IT 负责人
+  concern: 系统一堆、接口乱、数据对不上、老板觉得 IT 只会花钱；要拿得出 3 年蓝图。
+  must:
+  - M7-09
+  - M7-10
+  - M7-12
+  - M7-08
+  - M9-01
+  - M9-04
+  - M9-14
+  - M12-16
+  kpis:
+  - 系统可用率
+  - 接口成功率
+  - 主数据准确率
+  - 数据采集完整率
+  advice: 先当"主数据 + 集成 + 安全"的管家，再谈 AI 和数字孪生。IT 的价值要用业务指标（交付、质量、成本）来证明。
+  days: 1, 4, 18-20, 26-30
+- key: eng
+  name: 研发 / 工艺工程师
+  concern: 图纸版本乱、BOM 改一处乱一片、工艺靠老师傅；客户 APQP/PPAP 审核要材料。
+  must:
+  - M1-01
+  - M1-02
+  - M1-06
+  - M1-07
+  - M1-14
+  - M1-12
+  - M1-15
+  - M1-11
+  kpis:
+  - BOM准确率
+  - 变更周期
+  - NPI按期率
+  - 工程图纸发放准确率
+  advice: PLM 的核心不是"存文件"，而是"BOM 与变更"。把 ECN 流程从群里搬到系统里，你的日子会好过一半。
+  days: 2, 4, 10-11, 24
+- key: plan
+  name: 计划 / 供应链经理
+  concern: 销售天天催、采购天天缺料、仓库一堆呆滞；排产靠 Excel 和拍脑袋。
+  must:
+  - M2-02
+  - M2-03
+  - M2-04
+  - M2-05
+  - M2-07
+  - M2-08
+  - M2-10
+  - M2-14
+  kpis:
+  - 预测准确率
+  - 订单准时交付率
+  - 库存周转天数
+  - 物料齐套率
+  - 供应商准时交付率
+  advice: 先把 BOM、提前期、库存准确率这三个"计划参数"治理好，MRP 才准；APS 是锦上添花，不是救命稻草。
+  days: 3, 8-9, 12, 26-27
+- key: prod
+  name: 生产 / 车间经理
+  concern: 插单、停线、等料、返工；老板问 OEE 为什么这么低，谁也说不清。
+  must:
+  - M3-01
+  - M3-03
+  - M3-05
+  - M3-06
+  - M3-10
+  - M3-04
+  - M3-07
+  - M4-05
+  kpis:
+  - OEE
+  - 计划达成率
+  - 一次交检合格率
+  - 生产周期
+  - 换型时间
+  advice: MES 落地的关键是"报工别补填、异常要按灯、数据要拿来用"。先让班组长看到系统帮他少填两张表，再谈数据。
+  days: 6, 10, 13, 16
+- key: qa
+  name: 质量经理
+  concern: 客诉 PPM 下不来、8D 写了没人改、审核一来满世界找记录。
+  must:
+  - M5-01
+  - M5-02
+  - M5-03
+  - M5-04
+  - M5-08
+  - M5-09
+  - M5-10
+  - M5-12
+  kpis:
+  - 客户PPM
+  - Cpk
+  - 一次交检合格率
+  - 质量成本率
+  - 追溯完成时间
+  advice: 质量系统必须长在 MES 的工序数据上；8D 的终点不是关闭，而是把措施写回 FMEA 和控制计划。
+  days: 5, 11, 14, 21, 24
+- key: eq
+  name: 设备 / 能源经理
+  concern: 设备坏了才修、备件找不到、能耗糊里糊涂；OEE 数据没人信。
+  must:
+  - M6-01
+  - M6-02
+  - M6-03
+  - M6-04
+  - M6-05
+  - M6-07
+  - M6-08
+  - M6-09
+  kpis:
+  - 设备可用率
+  - MTBF
+  - MTTR
+  - 能耗单耗
+  - OEE
+  advice: 先做台账 + 点检 + 维修工单，让故障"有记录、能分析"；联网只接关键瓶颈设备，别为老设备花冤枉钱。
+  days: 15-17, 20, 23
+- key: data
+  name: 数据 / BI 分析师
+  concern: 报表天天对不上、口径全靠吵、老板要的数要跑 3 个系统拼。
+  must:
+  - M7-06
+  - M7-08
+  - M7-11
+  - M7-12
+  - M7-10
+  - M3-10
+  - M5-03
+  kpis:
+  - 数据采集完整率
+  - 报表按时率
+  - 主数据准确率
+  - 接口成功率
+  advice: 先做《指标定义》再动手拉报表：口径、公式、数据源、责任人写清楚，抵得过十次扯皮。
+  days: 4, 18, 22, 28-29

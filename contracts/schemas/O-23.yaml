@@ -1,0 +1,31 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-23
+name: 隐患整改单
+en: Hazard Rectification
+kind: 事务
+owner_system: M9-11
+owner_name: 安全生产双控与作业许可
+definition: 安全生产隐患排查的闭环记录：什么隐患、等级、责任人、整改措施、期限、验收销号。
+fields:
+- 隐患单号
+- 检查来源
+- 隐患描述
+- 等级(重大
+- 一般)
+- 所属区域
+- 部门
+- 责任人
+- 整改措施
+- 整改期限
+- 完成时间
+- 验收人
+- 状态
+pitfall: 隐患单由安全员一个人"补录"凑数；逾期未整改的没有升级机制，重大隐患拖到检查前才突击。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

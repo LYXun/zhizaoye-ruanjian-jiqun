@@ -1,0 +1,32 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-14
+name: 图文档
+en: Document / Drawing
+kind: 文档
+owner_system: M1-02
+owner_name: 产品数据管理
+definition: 产品的图纸、三维模型、技术规范、作业指导书等受控文件的统一管理对象，有版本、密级、发放范围与审批状态。
+fields:
+- 文档编号
+- 名称
+- 版本
+- 状态(草稿
+- 审签
+- 受控
+- 作废)
+- 密级
+- 关联物料
+- 文件类型
+- 发放范围
+- 生效日期
+- 替换关系
+- 签审人
+pitfall: 图纸存在个人电脑和微信里，车间用过期版本；作废图纸没有回收；版本号规则混乱（V1.0、A版、2024终版并存）。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

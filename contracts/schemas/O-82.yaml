@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-82
+name: 计量器具
+en: Measuring Equipment & Gauge
+kind: 主数据 / 资产
+owner_system: M5-05
+owner_name: 量检具与校准管理
+definition: 用于质量检测的量具与仪器（卡尺、千分尺、三坐标、拉力机、温度计）的登记与校准档案，是 MSA 与溯源的执行对象。
+fields:
+- 器具编号
+- 名称型号
+- 测量范围与精度
+- 准确度等级
+- 校准周期
+- 上次与下次校准日期
+- 校准结果与证书
+- 状态(在用
+- 停用
+- 报废)
+- 使用人
+- 存放位置
+pitfall: 超期未校准还在用，出问题倒查全部检验失效；现场量具与台账对不上，编号磨掉；校准证书纸质归档，审核时找不到哪把量具测的哪个产品。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

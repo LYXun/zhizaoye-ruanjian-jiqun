@@ -1,0 +1,33 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-29
+name: 变更单ECN
+en: Engineering Change Notice
+kind: 事务
+owner_system: M1-14
+owner_name: 工程变更管理
+definition: 设计/工艺变更的正式指令：改什么图/物料/工艺、为什么改、生效批次、在制品与库存如何处置、谁审批。
+fields:
+- ECN编号
+- 变更对象(图号
+- 物料
+- BOM
+- 工艺)
+- 变更原因
+- 变更内容
+- 影响范围
+- 生效方式(立即
+- 按批次
+- 按日期)
+- 会签人
+- 在制品处置
+- 库存处置
+- 关闭时间
+pitfall: 变更不走 ECN 直接"口头改"，导致车间按旧版做；生效点按日期切导致在制品混乱，没写清旧料怎么处理。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

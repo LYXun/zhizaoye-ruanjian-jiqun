@@ -1,0 +1,85 @@
+# 质量门禁唯一定义（对应 skeleton/16 节 G0~G8 与 ADR-0002 参考技术栈）
+# 平台映射模板见 templates/ci/github-actions.yml.base 与 gitlab-ci.yml.base；
+# 任何 blocking=true 的项失败即中止合并与发布。
+
+version: "2.0"
+policy:
+  fail_fast: true
+  require_review: true
+  require_green_audit: true
+  must_case_pass_rate: 1.0
+  max_high_severity_vulns: 0
+
+stages:
+  - id: G0-doc-completeness
+    name: 资料齐套性
+    blocking: true
+    checks:
+      - "python scripts/build_skeleton_pack.py && python scripts/build_pm_pack.py"
+      - "python scripts/build_runtime_skeleton.py && python db/seed.py --backend json"
+      - "校验 skeleton/00~21、pm/ 180 套项目管理文件夹与 13 模板、data/ 四份清单、config/、contracts/、db/、architecture/、decisions/、templates/、app/blueprint.html 与 app/ops/ 10 页面齐全"
+
+  - id: G1-data-consistency
+    name: 数据与引用一致性
+    blocking: true
+    checks:
+      - "python scripts/audit_ledger.py"
+      - "ERROR 0 / WARN 0；清单数量与 data/*.yaml 一致"
+
+  - id: G2-contract-consistency
+    name: 契约与主数据一致性
+    blocking: true
+    checks:
+      - "yaml 解析 skeleton/contracts/openapi.yaml 与 events.yaml"
+      - "接口 from/to 属于 180 系统集合；所有必填字段符合 openapi.yaml"
+      - "数据对象、KPI、标准名称与 data/wiki.yaml 严格一致"
+      - "新增接口具备 03-接口契约总表第 1 节的 8 项必备条款"
+
+  - id: G3-static-analysis
+    name: 静态与语法检查
+    blocking: true
+    checks:
+      - "node --check app/common.js app/js/*.js app/ops/ops-common.js app/ops/js/*.js app/ops-data.js"
+      - "python -m compileall -q scripts db shared services tests"
+      - "ruff check shared services tests && mypy shared services（工具可用时启用）"
+
+  - id: G4-sensitive-scan
+    name: 敏感信息与依赖漏洞
+    blocking: true
+    checks:
+      - "python scripts/audit_ledger.py（口令/密钥、内网 IP、手机号、邮箱扫描）"
+      - "pip-audit --strict（高危漏洞 0）"
+      - "忽略规则校验：.env / *.pem / *.key 不得入库"
+
+  - id: G5-tests
+    name: 测试与验收
+    blocking: true
+    checks:
+      - "python scripts/run_tests.py（35 项共享包/API/安全/契约/12 域/数据模型/前台资料包测试全绿；pytest 安装时亦可收集）"
+      - "无头浏览器抽检 app/ops/ 10 个运行态页面与 app/blueprint.html 四视图渲染及深链；首页 Apple 简约前台与知识态 9 页面回归通过"
+      - "全集群 206 个端口全为五位数且唯一（180 子系统一对一 22001-22180），config/port-registry.yaml 与 skeleton/config/base.yaml 一致"
+      - "pytest -q -m 'must or contract' + Playwright Must 场景（工具就绪后启用）"
+      - "按 templates/tests/acceptance-checklist.md 勾选"
+
+  - id: G6-release-gate
+    name: 发布前门禁
+    blocking: true
+    checks:
+      - "_scratch/台账巡检报告.md 结论为通过"
+      - "SBOM、回退预案与运维交接清单已归档（17 节）"
+      - "对应阶段签字人确认"
+
+  - id: G7-performance
+    name: 性能与容量
+    blocking: true
+    checks:
+      - "同步接口 P95/P99 满足 ADR-0008 对应优先级 SLO"
+      - "批量与时序写入吞吐达标，压测报告归档"
+
+  - id: G8-runtime-security
+    name: 运行与安全复盘
+    blocking: true
+    checks:
+      - "告警规则与 Runbook 就绪（18 / 17 节）"
+      - "安全测试高危 0，依赖 SBOM 归档（19 节）"
+      - "P0 备份恢复演练记录通过"

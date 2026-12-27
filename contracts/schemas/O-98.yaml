@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-98
+name: 工位
+en: Workstation / Work Center Station
+kind: 主数据
+owner_system: M3-20
+owner_name: 工位智能终端
+definition: 产线上最小作业单元：工位编号、所属产线/工段、绑定设备与工装、作业内容、节拍、定员与所在车间位置。
+fields:
+- 工位编码
+- 名称
+- 所属产线与工段
+- 工位类型
+- 绑定设备
+- 工装
+- 工序
+- 标准作业与SOP
+- 节拍与定员
+- 线边库位
+- 状态
+pitfall: 工位编码一套、设备编号一套，数据对不上；工位与工序多对多未维护，报工选错工位；换线后工位用途变更但系统不改。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

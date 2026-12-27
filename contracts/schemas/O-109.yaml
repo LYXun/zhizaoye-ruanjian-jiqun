@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-109
+name: 控制计划
+en: Control Plan
+kind: 配置
+owner_system: M1-11
+owner_name: 产品质量先期策划与新品导入
+definition: 由 FMEA 导出的"每道关键工序要控制什么、怎么控、控不住怎么办"的文件，是现场检验与 SPC 的直接依据。
+fields:
+- 工序号
+- 特性编号
+- 产品
+- 过程特性
+- 规格与公差
+- 评价方法
+- 样本量
+- 频率
+- 控制方法
+- 反应计划
+- 责任人
+pitfall: 控制计划只在 PPAP 审核时用，现场执行的是另一套；改了 FMEA 没同步改控制计划，审核一查一个不符合项。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

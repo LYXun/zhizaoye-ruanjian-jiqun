@@ -1,0 +1,31 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-58
+name: 检验报告
+en: Inspection Report
+kind: 文档 / 质量
+owner_system: M5-02
+owner_name: 检验执行与检验计划
+definition: 一次检验活动（来料/过程/成品/出货）结束后生成的正式结论文件，含检验依据、抽样、实测数据、判定与签核，对客户与审核员是可交付的证据。
+fields:
+- 报告编号
+- 检验类型
+- 物料或批次
+- 检验依据(图纸
+- 标准
+- 检验计划)
+- 抽样数量
+- 实测数据
+- 判定结论
+- 检验员
+- 审核人
+- 附件(PDF
+- COA)
+pitfall: 报告靠 Word 手工拼，数据与系统脱节；客户要 8D 时翻箱倒柜找报告；实测值只写"合格"不留数值，SPC 无数据可用。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

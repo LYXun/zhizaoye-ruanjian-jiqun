@@ -1,0 +1,614 @@
+# 制造业软件集群 · 12 业务域数据模型（v2.0 单一事实源）
+# 由 scripts/build_data_model.py 派生：skeleton/db/schema.sql、db/schema_domains.sql、
+# db/migrations/versions/0002_domain_tables.py、docs/数据模型与表结构清单.md、app/v2-data.js。
+# 核心 19 表位于 db/schema_core.sql（由 build_data_model.py 与域表合并输出全量 DDL）。
+# 约定：域内禁止跨域直写；所有业务表统一带 plant_code / 审计列 / 乐观锁 version / trace_id。
+meta:
+  version: "2.0.0"
+  standard: "PostgreSQL 16 + TimescaleDB（ADR-0003 / ADR-0009）"
+  core_sql: db/schema_core.sql
+  common_columns:
+    - {name: "id", type: "UUID PRIMARY KEY DEFAULT gen_random_uuid()"}
+    - {name: "plant_code", type: "VARCHAR(32) NOT NULL DEFAULT 'DEFAULT'"}
+    - {name: "created_at", type: "TIMESTAMPTZ NOT NULL DEFAULT now()"}
+    - {name: "updated_at", type: "TIMESTAMPTZ NOT NULL DEFAULT now()"}
+    - {name: "created_by", type: "VARCHAR(64)"}
+    - {name: "version", type: "INTEGER NOT NULL DEFAULT 1"}
+    - {name: "trace_id", type: "VARCHAR(64)"}
+
+domains:
+  m1:
+    code: M1
+    name: 研发设计与产品工程
+    port: 21001
+    owner_role: 研发中心 / 工艺部
+    tables:
+      - name: eng_document
+        comment: 图文档与 CAD 模型版本登记（M1-01/M1-03）
+        key: doc_no
+        idx: [product_code, revision_state]
+        columns:
+          {doc_no: {type: "VARCHAR(64)", null: false, note: "图文档编号"},
+           doc_type: {type: "VARCHAR(32)", null: false, note: "图纸/模型/工艺文件"},
+           title: {type: "VARCHAR(256)", null: false, note: "图文档名称"},
+           product_code: {type: "VARCHAR(64)", null: false, note: "所属产品编码"},
+           doc_version: {type: "VARCHAR(32)", null: false, note: "版本号"},
+           revision_state: {type: "VARCHAR(24)", null: false, note: "修订状态"},
+           file_ref: {type: "VARCHAR(256)", note: "对象存储引用名，不含真实路径"}}
+        states: [DRAFT, REVIEW, RELEASED, OBSOLETE]
+        transitions: {DRAFT: [REVIEW], REVIEW: [RELEASED, DRAFT], RELEASED: [OBSOLETE], OBSOLETE: []}
+      - name: eng_bom
+        comment: EBOM/MBOM 层级行（M1-01/M1-06）
+        key: bom_no
+        idx: [parent_code, child_code, status]
+        columns:
+          {bom_no: {type: "VARCHAR(64)", null: false, note: "BOM 行编号"},
+           parent_code: {type: "VARCHAR(64)", null: false, note: "父项物料"},
+           child_code: {type: "VARCHAR(64)", null: false, note: "子项物料"},
+           qty_per: {type: "NUMERIC(18,6)", null: false, note: "单位用量"},
+           bom_type: {type: "VARCHAR(16)", null: false, note: "EBOM/MBOM/SBOM"},
+           ecn_no: {type: "VARCHAR(64)", note: "生效变更单"},
+           status: {type: "VARCHAR(24)", null: false, note: "BOM 状态"}}
+        states: [DRAFT, REVIEW, RELEASED, OBSOLETE]
+        transitions: {DRAFT: [REVIEW], REVIEW: [RELEASED, DRAFT], RELEASED: [OBSOLETE], OBSOLETE: []}
+      - name: eng_ecn
+        comment: 工程变更单 ECR/ECO/ECN（M1-14）
+        key: ecn_no
+        idx: [status, effective_at]
+        columns:
+          {ecn_no: {type: "VARCHAR(64)", null: false, note: "变更单编号"},
+           change_type: {type: "VARCHAR(24)", null: false, note: "ECR/ECO/ECN"},
+           affected_item: {type: "VARCHAR(128)", null: false, note: "受影响物料或图文档"},
+           reason: {type: "TEXT", note: "变更原因"},
+           status: {type: "VARCHAR(24)", null: false, note: "审批状态"},
+           effective_at: {type: "TIMESTAMPTZ", note: "计划生效时间"}}
+        states: [DRAFT, SUBMITTED, APPROVED, IMPLEMENTED, REJECTED]
+        transitions: {DRAFT: [SUBMITTED], SUBMITTED: [APPROVED, REJECTED], APPROVED: [IMPLEMENTED], IMPLEMENTED: [], REJECTED: []}
+      - name: eng_npi_project
+        comment: 新品导入 NPI 与阶段门禁（M1-11）
+        key: project_no
+        idx: [product_code, gate_code]
+        columns:
+          {project_no: {type: "VARCHAR(64)", null: false, note: "NPI 项目编号"},
+           product_code: {type: "VARCHAR(64)", null: false, note: "目标产品"},
+           phase: {type: "VARCHAR(32)", null: false, note: "试制/小批/量产"},
+           gate_code: {type: "VARCHAR(16)", null: false, note: "当前门禁"},
+           owner_role: {type: "VARCHAR(64)", note: "项目负责人角色"},
+           due_at: {type: "TIMESTAMPTZ", note: "节点计划时间"}}
+        states: [G0, G1, G2, G3, G4, G5, CLOSED]
+        transitions: {G0: [G1], G1: [G2], G2: [G3], G3: [G4], G4: [G5], G5: [CLOSED], CLOSED: []}
+
+  m2:
+    code: M2
+    name: 计划与供应链
+    port: 21002
+    owner_role: 计划部 / 采购部
+    tables:
+      - name: plan_demand
+        comment: 客户需求与预测（M2-01/M2-02）
+        key: demand_no
+        idx: [product_code, status, due_at]
+        columns:
+          {demand_no: {type: "VARCHAR(64)", null: false, note: "需求单号"},
+           source_system: {type: "VARCHAR(16)", null: false, note: "来源系统 ID"},
+           product_code: {type: "VARCHAR(64)", null: false, note: "产品编码"},
+           qty: {type: "NUMERIC(18,6)", null: false, note: "需求数量"},
+           due_at: {type: "TIMESTAMPTZ", null: false, note: "需求交期"},
+           status: {type: "VARCHAR(24)", null: false, note: "需求状态"}}
+        states: [OPEN, CONFIRMED, PLANNED, CLOSED]
+        transitions: {OPEN: [CONFIRMED, CLOSED], CONFIRMED: [PLANNED, CLOSED], PLANNED: [CLOSED], CLOSED: []}
+      - name: plan_mrp_run
+        comment: MRP 运算批次与 shortage 汇总（M2-02）
+        key: run_no
+        idx: [status, horizon_start]
+        columns:
+          {run_no: {type: "VARCHAR(64)", null: false, note: "运算批次号"},
+           horizon_start: {type: "TIMESTAMPTZ", null: false, note: "计划起期"},
+           horizon_end: {type: "TIMESTAMPTZ", null: false, note: "计划止期"},
+           status: {type: "VARCHAR(24)", null: false, note: "运算状态"},
+           shortage_count: {type: "INTEGER", null: false, note: "缺料条目数"},
+           result_ref: {type: "VARCHAR(128)", note: "运算结果归档引用"}}
+        states: [QUEUED, RUNNING, SUCCEEDED, FAILED]
+        transitions: {QUEUED: [RUNNING], RUNNING: [SUCCEEDED, FAILED], SUCCEEDED: [], FAILED: [QUEUED]}
+      - name: plan_supply_order
+        comment: 采购与委外订单（M2-01）
+        key: order_no
+        idx: [item_code, supplier_code, status]
+        columns:
+          {order_no: {type: "VARCHAR(64)", null: false, note: "采购订单号"},
+           item_code: {type: "VARCHAR(64)", null: false, note: "物料编码"},
+           qty: {type: "NUMERIC(18,6)", null: false, note: "订购数量"},
+           supplier_code: {type: "VARCHAR(64)", null: false, note: "供应商编码"},
+           promised_at: {type: "TIMESTAMPTZ", note: "承诺到货时间"},
+           status: {type: "VARCHAR(24)", null: false, note: "订单状态"}}
+        states: [DRAFT, ISSUED, PARTIAL, RECEIVED, CANCELLED]
+        transitions: {DRAFT: [ISSUED, CANCELLED], ISSUED: [PARTIAL, RECEIVED, CANCELLED], PARTIAL: [RECEIVED, CANCELLED], RECEIVED: [], CANCELLED: []}
+      - name: plan_aps_schedule
+        comment: APS 有限产能排程（M2-03）
+        key: schedule_no
+        idx: [work_order_no, line_code, status]
+        columns:
+          {schedule_no: {type: "VARCHAR(64)", null: false, note: "排程编号"},
+           work_order_no: {type: "VARCHAR(64)", null: false, note: "工单号"},
+           line_code: {type: "VARCHAR(32)", null: false, note: "产线编码"},
+           planned_start: {type: "TIMESTAMPTZ", null: false, note: "计划开工"},
+           planned_end: {type: "TIMESTAMPTZ", null: false, note: "计划完工"},
+           status: {type: "VARCHAR(24)", null: false, note: "排程状态"}}
+        states: [DRAFT, RELEASED, FROZEN, DISPATCHED]
+        transitions: {DRAFT: [RELEASED], RELEASED: [FROZEN, DRAFT], FROZEN: [DISPATCHED], DISPATCHED: []}
+
+  m3:
+    code: M3
+    name: 生产运营与制造执行
+    port: 21003
+    owner_role: 制造部 / 生产运营中心
+    tables:
+      - name: op_routing
+        comment: 工艺路线与工序工时（M1-06/M3-01）
+        key: routing_no
+        idx: [product_code, operation_no, status]
+        columns:
+          {routing_no: {type: "VARCHAR(64)", null: false, note: "工艺路线行号"},
+           product_code: {type: "VARCHAR(64)", null: false, note: "产品编码"},
+           operation_no: {type: "VARCHAR(32)", null: false, note: "工序号"},
+           work_center: {type: "VARCHAR(64)", null: false, note: "工作中心"},
+           std_minutes: {type: "NUMERIC(12,3)", null: false, note: "标准工时（分钟）"},
+           status: {type: "VARCHAR(24)", null: false, note: "路线状态"}}
+        states: [DRAFT, RELEASED, OBSOLETE]
+        transitions: {DRAFT: [RELEASED], RELEASED: [OBSOLETE], OBSOLETE: []}
+      - name: op_operation_report
+        comment: 工序报工记录（M3-01，CH-06）
+        key: report_no
+        idx: [work_order_no, operation_no, batch_no]
+        columns:
+          {report_no: {type: "VARCHAR(64)", null: false, note: "报工单号"},
+           work_order_no: {type: "VARCHAR(64)", null: false, note: "工单号"},
+           operation_no: {type: "VARCHAR(32)", null: false, note: "工序号"},
+           qty: {type: "NUMERIC(18,6)", null: false, note: "报工数量"},
+           batch_no: {type: "VARCHAR(64)", note: "产出批次"},
+           operator: {type: "VARCHAR(64)", note: "报工人员或角色"},
+           report_state: {type: "VARCHAR(24)", null: false, note: "报工状态"}}
+        states: [POSTED, VERIFIED, REVERSED]
+        transitions: {POSTED: [VERIFIED, REVERSED], VERIFIED: [REVERSED], REVERSED: []}
+      - name: op_genealogy_edge
+        comment: 批次谱系关系边（M3-09，CH-08）
+        key: edge_no
+        idx: [parent_batch_no, child_batch_no, relation_type]
+        columns:
+          {edge_no: {type: "VARCHAR(64)", null: false, note: "谱系边号"},
+           parent_batch_no: {type: "VARCHAR(64)", null: false, note: "上游批次"},
+           child_batch_no: {type: "VARCHAR(64)", null: false, note: "下游批次"},
+           relation_type: {type: "VARCHAR(24)", null: false, note: "INPUT/OUTPUT/REWORK"},
+           qty: {type: "NUMERIC(18,6)", null: false, note: "关联数量"},
+           occurred_at: {type: "TIMESTAMPTZ", null: false, note: "发生时间"},
+           edge_state: {type: "VARCHAR(16)", null: false, note: "谱系边状态"}}
+        states: [ACTIVE, VOID]
+        transitions: {ACTIVE: [VOID], VOID: []}
+
+  m4:
+    code: M4
+    name: 仓储物流与场内配送
+    port: 21004
+    owner_role: 物流部 / 仓储中心
+    tables:
+      - name: wms_location
+        comment: 仓库库位主数据（M4-01）
+        key: location_code
+        idx: [warehouse_code, zone_code, status]
+        columns:
+          {location_code: {type: "VARCHAR(64)", null: false, note: "库位编码"},
+           warehouse_code: {type: "VARCHAR(32)", null: false, note: "仓库编码"},
+           zone_code: {type: "VARCHAR(32)", null: false, note: "库区编码"},
+           storage_type: {type: "VARCHAR(24)", null: false, note: "存储类型"},
+           capacity_qty: {type: "NUMERIC(18,6)", null: false, note: "容量"},
+           status: {type: "VARCHAR(24)", null: false, note: "库位状态"}}
+        states: [ACTIVE, FROZEN, DISABLED]
+        transitions: {ACTIVE: [FROZEN, DISABLED], FROZEN: [ACTIVE, DISABLED], DISABLED: []}
+      - name: wms_inventory
+        comment: 批次库存与可用量（M4-01，FIFO）
+        key: inventory_no
+        idx: [material_code, batch_no, location_code]
+        columns:
+          {inventory_no: {type: "VARCHAR(64)", null: false, note: "库存记录号"},
+           material_code: {type: "VARCHAR(64)", null: false, note: "物料编码"},
+           batch_no: {type: "VARCHAR(64)", null: false, note: "批次号"},
+           location_code: {type: "VARCHAR(64)", null: false, note: "库位编码"},
+           qty_on_hand: {type: "NUMERIC(18,6)", null: false, note: "现存量"},
+           qty_reserved: {type: "NUMERIC(18,6)", null: false, note: "预留量"},
+           stock_state: {type: "VARCHAR(24)", null: false, note: "库存状态"}}
+        states: [AVAILABLE, QUARANTINE, BLOCKED]
+        transitions: {AVAILABLE: [QUARANTINE, BLOCKED], QUARANTINE: [AVAILABLE, BLOCKED], BLOCKED: [AVAILABLE]}
+      - name: wms_delivery_order
+        comment: 线边配送单（M4-01，CH-06）
+        key: delivery_no
+        idx: [work_order_no, material_code, status]
+        columns:
+          {delivery_no: {type: "VARCHAR(64)", null: false, note: "配送单号"},
+           work_order_no: {type: "VARCHAR(64)", null: false, note: "配送目标工单"},
+           material_code: {type: "VARCHAR(64)", null: false, note: "物料编码"},
+           qty: {type: "NUMERIC(18,6)", null: false, note: "配送数量"},
+           to_location: {type: "VARCHAR(64)", null: false, note: "线边库位"},
+           status: {type: "VARCHAR(24)", null: false, note: "配送状态"}}
+        states: [CREATED, DISPATCHED, DELIVERED, CONFIRMED]
+        transitions: {CREATED: [DISPATCHED], DISPATCHED: [DELIVERED], DELIVERED: [CONFIRMED], CONFIRMED: []}
+
+  m5:
+    code: M5
+    name: 质量与实验室
+    port: 21005
+    owner_role: 质量部 / 实验室
+    tables:
+      - name: qms_control_plan
+        comment: 检验计划与公差（M5-01）
+        key: plan_no
+        idx: [product_code, operation_no, status]
+        columns:
+          {plan_no: {type: "VARCHAR(64)", null: false, note: "检验计划号"},
+           product_code: {type: "VARCHAR(64)", null: false, note: "产品编码"},
+           operation_no: {type: "VARCHAR(32)", null: false, note: "检验工序"},
+           char_code: {type: "VARCHAR(64)", null: false, note: "特性编码"},
+           spec_min: {type: "NUMERIC(18,6)", note: "规格下限"},
+           spec_max: {type: "NUMERIC(18,6)", note: "规格上限"},
+           sample_size: {type: "INTEGER", null: false, note: "抽样数量"},
+           status: {type: "VARCHAR(24)", null: false, note: "计划状态"}}
+        states: [DRAFT, RELEASED, OBSOLETE]
+        transitions: {DRAFT: [RELEASED], RELEASED: [OBSOLETE], OBSOLETE: []}
+      - name: qms_defect
+        comment: 缺陷与不合格品处置（M5-01）
+        key: defect_no
+        idx: [batch_no, defect_code, disposition]
+        columns:
+          {defect_no: {type: "VARCHAR(64)", null: false, note: "缺陷记录号"},
+           batch_no: {type: "VARCHAR(64)", null: false, note: "批次号"},
+           defect_code: {type: "VARCHAR(64)", null: false, note: "缺陷代码"},
+           severity: {type: "VARCHAR(24)", null: false, note: "严重度"},
+           qty: {type: "NUMERIC(18,6)", null: false, note: "不良数量"},
+           disposition: {type: "VARCHAR(24)", null: false, note: "处置结论"}}
+        states: [PENDING, REWORK, SCRAP, CONCESSION]
+        transitions: {PENDING: [REWORK, SCRAP, CONCESSION], REWORK: [SCRAP], SCRAP: [], CONCESSION: []}
+      - name: qms_capa
+        comment: 8D / CAPA 纠正预防措施闭环（M5-01）
+        key: capa_no
+        idx: [source_defect_no, status, due_at]
+        columns:
+          {capa_no: {type: "VARCHAR(64)", null: false, note: "CAPA 编号"},
+           source_defect_no: {type: "VARCHAR(64)", null: false, note: "来源缺陷号"},
+           root_cause: {type: "TEXT", note: "根因分析"},
+           action_plan: {type: "TEXT", note: "纠正措施"},
+           status: {type: "VARCHAR(24)", null: false, note: "闭环状态"},
+           due_at: {type: "TIMESTAMPTZ", note: "关闭期限"}}
+        states: [OPEN, CONTAINED, VERIFIED, CLOSED]
+        transitions: {OPEN: [CONTAINED], CONTAINED: [VERIFIED], VERIFIED: [CLOSED], CLOSED: []}
+
+  m6:
+    code: M6
+    name: 设备资产与能源
+    port: 21006
+    owner_role: 设备部 / 能源管理
+    tables:
+      - name: eam_asset
+        comment: 设备资产台账（M6-02）
+        key: asset_code
+        idx: [asset_type, line_code, status]
+        columns:
+          {asset_code: {type: "VARCHAR(64)", null: false, note: "设备编码"},
+           asset_name: {type: "VARCHAR(128)", null: false, note: "设备名称"},
+           asset_type: {type: "VARCHAR(32)", null: false, note: "设备类型"},
+           line_code: {type: "VARCHAR(32)", note: "所属产线"},
+           install_at: {type: "TIMESTAMPTZ", note: "安装时间"},
+           status: {type: "VARCHAR(24)", null: false, note: "设备状态"}}
+        states: [ACTIVE, MAINTENANCE, IDLE, RETIRED]
+        transitions: {ACTIVE: [MAINTENANCE, IDLE, RETIRED], MAINTENANCE: [ACTIVE, RETIRED], IDLE: [ACTIVE, RETIRED], RETIRED: []}
+      - name: eam_maintenance_order
+        comment: 设备维保工单与停机归因（M6-02）
+        key: mo_no
+        idx: [asset_code, status, planned_at]
+        columns:
+          {mo_no: {type: "VARCHAR(64)", null: false, note: "维保工单号"},
+           asset_code: {type: "VARCHAR(64)", null: false, note: "设备编码"},
+           mo_type: {type: "VARCHAR(24)", null: false, note: "点检/保养/维修"},
+           downtime_code: {type: "VARCHAR(32)", note: "停机代码（OEE 归因）"},
+           status: {type: "VARCHAR(24)", null: false, note: "工单状态"},
+           planned_at: {type: "TIMESTAMPTZ", note: "计划执行时间"}}
+        states: [CREATED, SCHEDULED, IN_PROGRESS, DONE, CANCELLED]
+        transitions: {CREATED: [SCHEDULED, CANCELLED], SCHEDULED: [IN_PROGRESS, CANCELLED], IN_PROGRESS: [DONE], DONE: [], CANCELLED: []}
+      - name: eam_energy_meter
+        comment: 能源计量读数（M6-04）
+        key: meter_no
+        idx: [asset_code, energy_type, measured_at]
+        columns:
+          {meter_no: {type: "VARCHAR(64)", null: false, note: "计量记录号"},
+           asset_code: {type: "VARCHAR(64)", null: false, note: "设备编码"},
+           energy_type: {type: "VARCHAR(24)", null: false, note: "电/气/汽/水"},
+           uom: {type: "VARCHAR(16)", null: false, note: "计量单位"},
+           reading_num: {type: "NUMERIC(18,6)", null: false, note: "读数"},
+           measured_at: {type: "TIMESTAMPTZ", null: false, note: "采集时间"}}
+
+  m7:
+    code: M7
+    name: 工业数据与集成底座
+    port: 21007
+    owner_role: 数据治理部 / 平台工程
+    tables:
+      - name: iot_tag
+        comment: 采集测点字典（M7-01/M6-04）
+        key: tag_code
+        idx: [asset_code, metric_code, status]
+        columns:
+          {tag_code: {type: "VARCHAR(64)", null: false, note: "测点编码"},
+           asset_code: {type: "VARCHAR(64)", null: false, note: "设备编码"},
+           metric_code: {type: "VARCHAR(64)", null: false, note: "指标编码"},
+           protocol: {type: "VARCHAR(32)", null: false, note: "OPC UA/MQTT/Modbus"},
+           uom: {type: "VARCHAR(16)", note: "单位"},
+           sample_interval_ms: {type: "INTEGER", null: false, note: "采样周期毫秒"},
+           status: {type: "VARCHAR(24)", null: false, note: "测点状态"}}
+        states: [ACTIVE, DISABLED]
+        transitions: {ACTIVE: [DISABLED], DISABLED: [ACTIVE]}
+      - name: esb_route
+        comment: 集成路由与契约绑定（M7-10）
+        key: route_no
+        idx: [contract_id, status]
+        columns:
+          {route_no: {type: "VARCHAR(64)", null: false, note: "路由编号"},
+           contract_id: {type: "VARCHAR(16)", null: false, note: "IF 契约号"},
+           source_system: {type: "VARCHAR(16)", null: false, note: "源系统"},
+           target_system: {type: "VARCHAR(16)", null: false, note: "目标系统"},
+           mode: {type: "VARCHAR(24)", null: false, note: "SYNC/ASYNC/EVENT"},
+           status: {type: "VARCHAR(24)", null: false, note: "路由状态"}}
+        states: [DRAFT, ACTIVE, PAUSED, RETIRED]
+        transitions: {DRAFT: [ACTIVE], ACTIVE: [PAUSED, RETIRED], PAUSED: [ACTIVE, RETIRED], RETIRED: []}
+      - name: md_quality_rule
+        comment: 主数据质量规则（M7-09）
+        key: rule_no
+        idx: [object_name, severity, status]
+        columns:
+          {rule_no: {type: "VARCHAR(64)", null: false, note: "规则编号"},
+           object_name: {type: "VARCHAR(128)", null: false, note: "数据对象"},
+           field_name: {type: "VARCHAR(64)", null: false, note: "字段"},
+           rule_type: {type: "VARCHAR(32)", null: false, note: "非空/唯一/枚举/正则"},
+           severity: {type: "VARCHAR(16)", null: false, note: "blocker/warning"},
+           status: {type: "VARCHAR(24)", null: false, note: "规则状态"}}
+        states: [ACTIVE, DISABLED]
+        transitions: {ACTIVE: [DISABLED], DISABLED: [ACTIVE]}
+
+  m8:
+    code: M8
+    name: 智能应用与工业AI
+    port: 21008
+    owner_role: 数字化创新部 / 数据科学
+    tables:
+      - name: ai_model_registry
+        comment: 工业 AI 模型登记与版本（M8）
+        key: model_no
+        idx: [domain_code, status]
+        columns:
+          {model_no: {type: "VARCHAR(64)", null: false, note: "模型编号"},
+           model_type: {type: "VARCHAR(32)", null: false, note: "预测/视觉/异常检测"},
+           domain_code: {type: "VARCHAR(8)", null: false, note: "应用业务域"},
+           model_version: {type: "VARCHAR(32)", null: false, note: "模型版本"},
+           accuracy_num: {type: "NUMERIC(8,5)", note: "离线评估准确率"},
+           status: {type: "VARCHAR(24)", null: false, note: "模型状态"}}
+        states: [DRAFT, VALIDATED, DEPLOYED, RETIRED]
+        transitions: {DRAFT: [VALIDATED], VALIDATED: [DEPLOYED], DEPLOYED: [RETIRED], RETIRED: []}
+      - name: ai_inference_log
+        comment: 模型推理调用日志
+        key: inference_no
+        idx: [model_no, status]
+        columns:
+          {inference_no: {type: "VARCHAR(64)", null: false, note: "推理编号"},
+           model_no: {type: "VARCHAR(64)", null: false, note: "模型编号"},
+           input_ref: {type: "VARCHAR(128)", note: "输入引用"},
+           output_ref: {type: "VARCHAR(128)", note: "输出引用"},
+           latency_ms: {type: "INTEGER", null: false, note: "推理耗时"},
+           status: {type: "VARCHAR(24)", null: false, note: "调用状态"}}
+        states: [OK, DEGRADED, FAILED]
+        transitions: {OK: [DEGRADED, FAILED], DEGRADED: [OK, FAILED], FAILED: [OK]}
+      - name: ai_anomaly_alert
+        comment: AI 异常与质量预警
+        key: alert_no
+        idx: [model_no, severity, status]
+        columns:
+          {alert_no: {type: "VARCHAR(64)", null: false, note: "告警编号"},
+           model_no: {type: "VARCHAR(64)", null: false, note: "模型编号"},
+           asset_code: {type: "VARCHAR(64)", note: "关联设备"},
+           severity: {type: "VARCHAR(16)", null: false, note: "P1/P2/P3"},
+           status: {type: "VARCHAR(24)", null: false, note: "处置状态"},
+           detected_at: {type: "TIMESTAMPTZ", null: false, note: "检出时间"}}
+        states: [OPEN, ACKED, RESOLVED, FALSE_POSITIVE]
+        transitions: {OPEN: [ACKED, FALSE_POSITIVE], ACKED: [RESOLVED, FALSE_POSITIVE], RESOLVED: [], FALSE_POSITIVE: []}
+
+  m9:
+    code: M9
+    name: 工厂基础设施与OT安全
+    port: 21009
+    owner_role: 信息安全部 / OT 运维
+    tables:
+      - name: ot_asset
+        comment: OT 资产清单与分区（M9-01）
+        key: ot_asset_code
+        idx: [zone_code, status]
+        columns:
+          {ot_asset_code: {type: "VARCHAR(64)", null: false, note: "OT 资产编码"},
+           asset_name: {type: "VARCHAR(128)", null: false, note: "资产名称"},
+           zone_code: {type: "VARCHAR(32)", null: false, note: "安全分区"},
+           vendor: {type: "VARCHAR(64)", note: "厂商"},
+           firmware_ver: {type: "VARCHAR(64)", note: "固件版本"},
+           status: {type: "VARCHAR(24)", null: false, note: "资产状态"}}
+        states: [ACTIVE, ISOLATED, RETIRED]
+        transitions: {ACTIVE: [ISOLATED, RETIRED], ISOLATED: [ACTIVE, RETIRED], RETIRED: []}
+      - name: ot_firewall_rule
+        comment: 跨区白名单策略（M9-01，infra/network-zones）
+        key: rule_no
+        idx: [src_zone, dst_zone, status]
+        columns:
+          {rule_no: {type: "VARCHAR(64)", null: false, note: "策略编号"},
+           src_zone: {type: "VARCHAR(32)", null: false, note: "源安全区"},
+           dst_zone: {type: "VARCHAR(32)", null: false, note: "目标安全区"},
+           protocol: {type: "VARCHAR(16)", null: false, note: "协议"},
+           port_num: {type: "INTEGER", null: false, note: "端口"},
+           action: {type: "VARCHAR(16)", null: false, note: "ALLOW/DENY"},
+           status: {type: "VARCHAR(24)", null: false, note: "策略状态"}}
+        states: [DRAFT, ACTIVE, DISABLED]
+        transitions: {DRAFT: [ACTIVE], ACTIVE: [DISABLED], DISABLED: [ACTIVE]}
+      - name: ot_security_incident
+        comment: OT 安全事件与取证（M9-01）
+        key: incident_no
+        idx: [ot_asset_code, severity, status]
+        columns:
+          {incident_no: {type: "VARCHAR(64)", null: false, note: "事件编号"},
+           ot_asset_code: {type: "VARCHAR(64)", null: false, note: "涉及资产"},
+           severity: {type: "VARCHAR(16)", null: false, note: "严重级别"},
+           status: {type: "VARCHAR(24)", null: false, note: "处置状态"},
+           detected_at: {type: "TIMESTAMPTZ", null: false, note: "发现时间"}}
+        states: [DETECTED, CONTAINED, ERADICATED, CLOSED]
+        transitions: {DETECTED: [CONTAINED], CONTAINED: [ERADICATED], ERADICATED: [CLOSED], CLOSED: []}
+
+  m10:
+    code: M10
+    name: 运营管理与财经人力
+    port: 21010
+    owner_role: 财务部 / 人力资源部
+    tables:
+      - name: fin_voucher
+        comment: 财务凭证（M10-01）
+        key: voucher_no
+        idx: [period, status]
+        columns:
+          {voucher_no: {type: "VARCHAR(64)", null: false, note: "凭证号"},
+           voucher_type: {type: "VARCHAR(24)", null: false, note: "收/付/转"},
+           period: {type: "VARCHAR(16)", null: false, note: "会计期间"},
+           debit_amt: {type: "NUMERIC(18,6)", null: false, note: "借方金额"},
+           credit_amt: {type: "NUMERIC(18,6)", null: false, note: "贷方金额"},
+           status: {type: "VARCHAR(24)", null: false, note: "凭证状态"},
+           posted_at: {type: "TIMESTAMPTZ", note: "过账时间"}}
+        states: [DRAFT, POSTED, VOID]
+        transitions: {DRAFT: [POSTED, VOID], POSTED: [], VOID: []}
+      - name: fin_cost_object
+        comment: 工单/产品成本对象（M10-01，CH-06）
+        key: cost_no
+        idx: [work_order_no, cost_type, status]
+        columns:
+          {cost_no: {type: "VARCHAR(64)", null: false, note: "成本记录号"},
+           work_order_no: {type: "VARCHAR(64)", null: false, note: "工单号"},
+           cost_type: {type: "VARCHAR(24)", null: false, note: "料/工/费"},
+           amount_num: {type: "NUMERIC(18,6)", null: false, note: "金额"},
+           uom: {type: "VARCHAR(16)", null: false, note: "币种"},
+           status: {type: "VARCHAR(24)", null: false, note: "归集状态"}}
+        states: [OPEN, SETTLED, ADJUSTED]
+        transitions: {OPEN: [SETTLED], SETTLED: [ADJUSTED], ADJUSTED: []}
+      - name: fin_ar_ap
+        comment: 应收应付单据
+        key: bill_no
+        idx: [bill_type, partner_code, status]
+        columns:
+          {bill_no: {type: "VARCHAR(64)", null: false, note: "单据号"},
+           bill_type: {type: "VARCHAR(16)", null: false, note: "AR/AP"},
+           partner_code: {type: "VARCHAR(64)", null: false, note: "往来单位"},
+           amount_num: {type: "NUMERIC(18,6)", null: false, note: "金额"},
+           due_at: {type: "TIMESTAMPTZ", null: false, note: "到期日"},
+           status: {type: "VARCHAR(24)", null: false, note: "结算状态"}}
+        states: [OPEN, PARTIAL, SETTLED, OVERDUE]
+        transitions: {OPEN: [PARTIAL, SETTLED, OVERDUE], PARTIAL: [SETTLED, OVERDUE], OVERDUE: [PARTIAL, SETTLED], SETTLED: []}
+      - name: hr_shift_roster
+        comment: 产线班次与角色排班
+        key: roster_no
+        idx: [line_code, effective_date, status]
+        columns:
+          {roster_no: {type: "VARCHAR(64)", null: false, note: "排班编号"},
+           line_code: {type: "VARCHAR(32)", null: false, note: "产线"},
+           shift_code: {type: "VARCHAR(24)", null: false, note: "班次"},
+           role_code: {type: "VARCHAR(32)", null: false, note: "岗位角色"},
+           effective_date: {type: "DATE", null: false, note: "生效日期"},
+           status: {type: "VARCHAR(24)", null: false, note: "发布状态"}}
+        states: [DRAFT, PUBLISHED, CLOSED]
+        transitions: {DRAFT: [PUBLISHED], PUBLISHED: [CLOSED], CLOSED: []}
+
+  m11:
+    code: M11
+    name: 营销客户与售后服务
+    port: 21011
+    owner_role: 销售部 / 客户服务中心
+    tables:
+      - name: crm_customer_order
+        comment: 销售订单（M11）
+        key: sales_no
+        idx: [customer_code, product_code, status]
+        columns:
+          {sales_no: {type: "VARCHAR(64)", null: false, note: "销售订单号"},
+           customer_code: {type: "VARCHAR(64)", null: false, note: "客户编码"},
+           product_code: {type: "VARCHAR(64)", null: false, note: "产品编码"},
+           qty: {type: "NUMERIC(18,6)", null: false, note: "订购数量"},
+           promised_at: {type: "TIMESTAMPTZ", null: false, note: "承诺交期"},
+           status: {type: "VARCHAR(24)", null: false, note: "订单状态"}}
+        states: [CREATED, CONFIRMED, SHIPPED, CLOSED, CANCELLED]
+        transitions: {CREATED: [CONFIRMED, CANCELLED], CONFIRMED: [SHIPPED, CANCELLED], SHIPPED: [CLOSED], CLOSED: [], CANCELLED: []}
+      - name: crm_shipment
+        comment: 成品发运单（M11/M4）
+        key: shipment_no
+        idx: [sales_no, batch_no, status]
+        columns:
+          {shipment_no: {type: "VARCHAR(64)", null: false, note: "发运单号"},
+           sales_no: {type: "VARCHAR(64)", null: false, note: "销售订单号"},
+           batch_no: {type: "VARCHAR(64)", null: false, note: "发运批次"},
+           qty: {type: "NUMERIC(18,6)", null: false, note: "发运数量"},
+           carrier: {type: "VARCHAR(64)", note: "承运方"},
+           status: {type: "VARCHAR(24)", null: false, note: "发运状态"}}
+        states: [PLANNED, LOADED, IN_TRANSIT, DELIVERED]
+        transitions: {PLANNED: [LOADED], LOADED: [IN_TRANSIT], IN_TRANSIT: [DELIVERED], DELIVERED: []}
+      - name: crm_service_ticket
+        comment: 售后质量工单与召回线索（M11/M5，CH-08）
+        key: ticket_no
+        idx: [customer_code, serial_no, status]
+        columns:
+          {ticket_no: {type: "VARCHAR(64)", null: false, note: "售后单号"},
+           customer_code: {type: "VARCHAR(64)", null: false, note: "客户编码"},
+           serial_no: {type: "VARCHAR(64)", null: false, note: "序列号/批次"},
+           issue_type: {type: "VARCHAR(32)", null: false, note: "问题类型"},
+           status: {type: "VARCHAR(24)", null: false, note: "处理状态"},
+           opened_at: {type: "TIMESTAMPTZ", null: false, note: "开单时间"}}
+        states: [OPEN, ASSIGNED, IN_PROGRESS, CLOSED]
+        transitions: {OPEN: [ASSIGNED], ASSIGNED: [IN_PROGRESS], IN_PROGRESS: [CLOSED], CLOSED: []}
+
+  m12:
+    code: M12
+    name: 行业专用与转型治理
+    port: 21012
+    owner_role: 集团数字化转型办公室
+    tables:
+      - name: gov_program
+        comment: 数字化转型项目群（M12）
+        key: program_no
+        idx: [wave_code, status]
+        columns:
+          {program_no: {type: "VARCHAR(64)", null: false, note: "项目编号"},
+           program_name: {type: "VARCHAR(128)", null: false, note: "项目名称"},
+           sponsor_role: {type: "VARCHAR(64)", null: false, note: "发起人角色"},
+           wave_code: {type: "VARCHAR(24)", null: false, note: "Wave 批次"},
+           status: {type: "VARCHAR(24)", null: false, note: "项目状态"}}
+        states: [CHARTER, PLANNING, EXECUTING, CLOSED]
+        transitions: {CHARTER: [PLANNING], PLANNING: [EXECUTING], EXECUTING: [CLOSED], CLOSED: []}
+      - name: gov_milestone
+        comment: 阶段门禁与验收里程碑（S00~S10）
+        key: milestone_no
+        idx: [program_no, gate_code, status]
+        columns:
+          {milestone_no: {type: "VARCHAR(64)", null: false, note: "里程碑号"},
+           program_no: {type: "VARCHAR(64)", null: false, note: "所属项目"},
+           gate_code: {type: "VARCHAR(16)", null: false, note: "门禁编码"},
+           status: {type: "VARCHAR(24)", null: false, note: "评审状态"},
+           review_at: {type: "TIMESTAMPTZ", note: "评审时间"}}
+        states: [PENDING, IN_REVIEW, PASSED, REJECTED]
+        transitions: {PENDING: [IN_REVIEW], IN_REVIEW: [PASSED, REJECTED], REJECTED: [IN_REVIEW], PASSED: []}
+      - name: gov_risk_issue
+        comment: 风险、阻塞与待办问题台账
+        key: issue_no
+        idx: [program_no, severity, status]
+        columns:
+          {issue_no: {type: "VARCHAR(64)", null: false, note: "问题编号"},
+           program_no: {type: "VARCHAR(64)", null: false, note: "所属项目"},
+           category: {type: "VARCHAR(32)", null: false, note: "范围/进度/数据/合规"},
+           severity: {type: "VARCHAR(16)", null: false, note: "P0/P1/P2"},
+           status: {type: "VARCHAR(24)", null: false, note: "处理状态"},
+           owner_role: {type: "VARCHAR(64)", null: false, note: "责任角色"}}
+        states: [OPEN, MITIGATING, ESCALATED, CLOSED]
+        transitions: {OPEN: [MITIGATING, ESCALATED], MITIGATING: [ESCALATED, CLOSED], ESCALATED: [MITIGATING, CLOSED], CLOSED: []}

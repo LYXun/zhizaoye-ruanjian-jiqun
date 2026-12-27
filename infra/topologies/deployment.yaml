@@ -1,0 +1,25 @@
+# 四环境部署拓扑基线（ADR-0004；资源规格待真实点数与工单量输入后定量）
+version: "1.0"
+environments:
+  dev:
+    topology: "单机 Docker Compose"
+    services: ["api-gateway", "identity-service", "integration-core"]
+    data: "本地容器化 PostgreSQL/TimescaleDB + Redis + RabbitMQ（合成数据）"
+    config: "config/dev.yaml"
+  test:
+    topology: "独立 Compose 测试栈"
+    services: ["api-gateway", "identity-service", "integration-core"]
+    data: "每次构建重建的临时数据卷 + db/seeds/*.json"
+    config: "config/test.yaml"
+  staging:
+    topology: "Kubernetes 命名空间（同构脱敏快照）"
+    replicas: "<STAGING_REPLICAS_PLACEHOLDER>"
+    config: "config/staging.yaml"
+  prod:
+    topology: "Kubernetes 多可用区（OT/DMZ/IT-APP/IT-DATA 分区）"
+    replicas: "<PROD_REPLICAS_PLACEHOLDER>"
+    config: "config/prod.yaml"
+    requirements:
+      - "Q-06~Q-10 企业真实信息签字关闭"
+      - "P0 备份恢复演练通过（G8）"
+      - "SBOM 与回退预案归档（G6）"

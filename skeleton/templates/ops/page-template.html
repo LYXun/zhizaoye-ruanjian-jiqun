@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>运行态页面模板 · 制造业软件集群</title>
+<link rel="stylesheet" href="../../common.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../index.html">MFG<span>集群</span></a>
+    <nav class="nav" id="nav"></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="small amber">运行态 · 页面模板</div>
+    <h1>页面标题</h1>
+    <p class="muted">数据来源与用途说明（replace me）</p>
+  </section>
+  <section class="panel">
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="检索…" aria-label="检索" style="flex:1;min-width:200px">
+      <button class="btn sm" id="exportMd">导出 Markdown</button>
+      <span id="count" class="small dim"></span>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="list" class="grid"></div>
+  </section>
+</main>
+<footer class="foot wrap">
+  <span>制造业软件集群 · 运行态控制面（参考骨架）</span>
+  <span>离线可用 · 零外链 · 数据为占位/模拟</span>
+</footer>
+<script src="../../common.js"></script>
+<script>
+(function(){
+  /* 页面模板：复制后把 DATA 换成对应 skeleton/data/*.yaml 派生快照 */
+  const DATA = [];
+  const q = document.getElementById('q');
+  const list = document.getElementById('list');
+  const count = document.getElementById('count');
+  function render(){
+    const kw = q.value.trim().toLowerCase();
+    const items = DATA.filter(x => !kw || JSON.stringify(x).toLowerCase().includes(kw));
+    count.textContent = items.length + ' 条';
+    list.innerHTML = items.length ? items.map(x =>
+      '<article class="card"><h3>' + S.esc(x.name || '') + '</h3><p class="small muted">' +
+      S.esc(x.desc || '') + '</p></article>').join('')
+      : '<div class="empty">暂无数据（请由数据源快照填充）</div>';
+  }
+  q.addEventListener('input', render);
+  document.getElementById('exportMd').addEventListener('click', () => {
+    const md = ['# 导出数据', '', '| 名称 | 说明 |', '|---|---|']
+      .concat(DATA.map(x => '| ' + String(x.name || '').replace(/\|/g,'\\|') + ' | ' + String(x.desc || '').replace(/\|/g,'\\|') + ' |')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([md], {type:'text/markdown'}));
+    a.download = 'export.md'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    S.toast('已导出 Markdown');
+  });
+  render();
+})();
+</script>
+</body>
+</html>

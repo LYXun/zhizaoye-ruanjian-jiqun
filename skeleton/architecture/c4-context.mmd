@@ -1,0 +1,50 @@
+flowchart LR
+  %% C4 Context: 制造业软件集群与外部环境
+  actor OP["工厂操作员 / 班组长"]
+  actor ENG["工艺 · 质量 · 设备工程师"]
+  actor MGR["计划 · 经营 · 管理层"]
+  actor OPS["运维与安全合规"]
+
+  subgraph CLUSTER["制造业软件集群（12 业务域 / 180 系统参考范围）"]
+    EDGE["边缘采集网关\nL0·L1 · MQTT 单向发布"]
+    EXEC["制造执行域\nL2·L3 · MES/WMS/QMS/EAM/APS/LIMS"]
+    PLAN["计划与经营域\nL4 · ERP/PLM/S&OP"]
+    DECI["决策与协同域\nL5 · BI/数据中台/AI"]
+    BASE["集成与数据底座\nM7 · 网关/ESB/主数据/时序/指标"]
+    SEC["身份 · 安全 · 审计\nM9/X · OIDC/mTLS/SIEM"]
+  end
+
+  subgraph EXT["外部系统与环境"]
+    PLC["PLC / SCADA / DCS / 传感器"]
+    IDP["企业身份源 IdP"]
+    SUP["供应商 / 客户 / 物流外部系统"]
+    MON["企业监控 · 日志 · 告警平台"]
+    VAULT["外部密钥管理服务"]
+  end
+
+  PLC -->|"单向采集 · 断网缓存补传"| EDGE
+  EDGE -->|"受控发布 · DMZ 白名单"| BASE
+  OP --> EXEC
+  ENG --> EXEC
+  MGR --> PLAN
+  MGR --> DECI
+  OPS --> BASE
+  OPS --> SEC
+
+  PLAN -->|"主数据与计划下达"| BASE
+  BASE -->|"工单/配方/批次下发"| EXEC
+  EXEC -->|"报工/质量/能耗/追溯事件"| BASE
+  BASE -->|"只读指标与明细"| DECI
+  EXEC -->|"采购/入库/结算单据"| PLAN
+  BASE <-->|"受控外部单据交换"| SUP
+
+  OP -.->|"OIDC 登录"| IDP
+  SEC -.->|"校验令牌与策略"| IDP
+  SEC -.->|"密钥引用（不入库）"| VAULT
+  BASE -->|"指标/日志/追踪"| MON
+  SEC -->|"审计事件"| MON
+
+  classDef core fill:#e8f1fb,stroke:#2b5d9e,color:#102a43
+  classDef ext fill:#f4f5f7,stroke:#687585,color:#243b53
+  class EDGE,EXEC,PLAN,DECI,BASE,SEC core
+  class PLC,IDP,SUP,MON,VAULT ext

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文档中心 · 制造业软件集群</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* ===== 阅读版式：三栏（文档目录 / 正文 / 本文目录）+ 纸感浅色 + 字号/宽屏调节 ===== */
+  body{--read:15.5px;--readw:1010px}
+  body.wide{--readw:1280px}
+  body.paper{
+    --bg:#f6f2e9;--bg2:#f1ece1;--panel:#fffdf8;--panel2:#f1ece1;
+    --line:rgba(70,60,40,.14);--line2:rgba(70,60,40,.28);
+    --txt:#1f2937;--muted:#565f6e;--dim:#858b96;
+    --amber:#d97706;--amber2:#b45309;--cyan:#0369a1;--teal:#0f766e;
+    background:#f4f0e6;color:var(--txt);
+  }
+  body.paper .topbar{background:rgba(250,247,240,.94);border-bottom-color:var(--line)}
+  body.paper .brand{color:#1f2937}
+  body.paper .brand small{color:var(--muted)}
+  body.paper .nav a{color:#5b6472}
+  body.paper .nav a:hover{background:#efe9dc;color:#1f2937}
+  body.paper .nav a.on{color:#b45309;background:rgba(245,158,11,.13)}
+  body.paper .topbar .badge{color:#7c6f5a;border-color:var(--line2)}
+  body.paper .dside,body.paper .dmain,body.paper .dtoc{box-shadow:0 8px 28px rgba(80,60,30,.07)}
+  body.paper .ditem:hover{background:rgba(120,90,40,.06)}
+  body.paper input{background:#fff;color:#1f2937}
+  body.paper .dprog{background:#d6cfc0}
+  body.paper ::-webkit-scrollbar-thumb{background:#cfc6b4}
+
+  .dprog{position:fixed;left:0;top:0;height:3px;width:0;z-index:120;background:linear-gradient(90deg,var(--amber),var(--cyan));transition:width .08s linear}
+  .dwrap{display:grid;grid-template-columns:262px minmax(0,1fr) 208px;gap:18px;align-items:start;max-width:1600px;margin:0 auto}
+  @media(max-width:1200px){.dwrap{grid-template-columns:240px minmax(0,1fr)}.dtoc{display:none}}
+  @media(max-width:860px){.dwrap{grid-template-columns:1fr}.dside{position:static!important;max-height:280px}}
+
+  .dside{position:sticky;top:62px;max-height:calc(100vh - 82px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .dside input{width:100%;margin-bottom:10px}
+  .dgroup{margin-bottom:12px}
+  .dgroup h5{margin:6px 4px 5px;font-size:11px;color:var(--amber2);font-family:var(--mono);letter-spacing:.8px;font-weight:600}
+  .ditem{padding:6px 9px;border-radius:8px;cursor:pointer;font-size:12.5px;color:var(--muted);line-height:1.5;border-left:2px solid transparent}
+  .ditem:hover{background:rgba(255,255,255,.04);color:var(--txt)}
+  .ditem.on{background:rgba(245,158,11,.13);color:var(--amber2);border-left-color:var(--amber);font-weight:600}
+  .ditem small{display:block;color:var(--dim);font-size:10.5px;font-family:var(--mono);font-weight:400}
+
+  .dmain{background:var(--panel);border:1px solid var(--line);border-radius:16px;min-height:76vh;position:relative}
+  .dbar{position:sticky;top:52px;z-index:16;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:9px 22px;background:var(--panel);border-bottom:1px solid var(--line);border-radius:16px 16px 0 0}
+  .dmeta{font-size:11.5px;color:var(--dim);font-family:var(--mono);display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1;min-width:0}
+  .dmeta .chipm{border:1px solid var(--line);border-radius:20px;padding:2px 9px;white-space:nowrap;max-width:340px;overflow:hidden;text-overflow:ellipsis}
+  .dctrl{display:flex;gap:5px;align-items:center}
+  .dbtn{background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:8px;padding:3px 9px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .dbtn:hover{color:var(--amber2);border-color:var(--amber)}
+  .dbtn.on{background:rgba(245,158,11,.14);border-color:var(--amber);color:var(--amber2)}
+  .dinner{padding:34px 52px 8px;max-width:calc(var(--readw) + 104px);margin:0 auto}
+  @media(max-width:860px){.dinner{padding:22px 18px 8px}}
+
+  .dtoc{position:sticky;top:62px;max-height:calc(100vh - 84px);overflow:auto;padding:12px 6px 12px 0}
+  .dtoc h5{margin:0 0 8px 12px;font-size:11px;color:var(--dim);font-family:var(--mono);letter-spacing:.8px;font-weight:600}
+  .dtoc a{display:block;padding:4px 8px 4px 12px;font-size:12.5px;line-height:1.45;color:var(--muted);border-left:2px solid var(--line);border-radius:0 6px 6px 0;text-decoration:none}
+  .dtoc a.lv3{padding-left:24px;font-size:12px;opacity:.88}
+  .dtoc a:hover{color:var(--txt);background:rgba(255,255,255,.03)}
+  .dtoc a.on{color:var(--amber2);border-left-color:var(--amber);background:rgba(245,158,11,.08);font-weight:600}
+
+  /* ===== 正文排版 ===== */
+  .md{font-size:var(--read);line-height:1.92;color:var(--txt);letter-spacing:.15px;word-break:break-word}
+  .md [id]{scroll-margin-top:110px}
+  .md h1{font-size:29px;line-height:1.34;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line2);letter-spacing:.3px}
+  .md h2{font-size:21px;line-height:1.5;margin:46px 0 14px;padding:2px 0 2px 14px;border-left:4px solid var(--amber);color:var(--amber2);letter-spacing:.2px}
+  .md h2:first-of-type{margin-top:26px}
+  .md h3{font-size:17px;margin:30px 0 8px;line-height:1.5}
+  .md h4{font-size:15px;margin:22px 0 6px;color:var(--cyan)}
+  .md p{margin:13px 0}
+  .md strong{color:#f3f8ff;font-weight:700}
+  body.paper .md strong{color:#111827}
+  .md ul,.md ol{padding-left:1.55em;margin:12px 0}
+  .md li{margin:6px 0;padding-left:2px}
+  .md li::marker{color:var(--amber);font-weight:600}
+  .md a{color:var(--cyan);border-bottom:1px solid transparent;text-decoration:none}
+  .md a:hover{color:var(--amber2);border-bottom-color:var(--amber)}
+  .md hr{border:none;height:1px;margin:36px 0;background:linear-gradient(90deg,transparent,var(--line2) 20%,var(--line2) 80%,transparent)}
+  .md blockquote{margin:18px 0;padding:12px 16px;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:0 10px 10px 0;background:rgba(14,165,233,.07);color:var(--muted);font-size:.94em;line-height:1.85}
+  .md blockquote p{margin:4px 0}
+  .md blockquote.q-tip{border-left-color:var(--amber);background:rgba(245,158,11,.08)}
+  .md blockquote.q-warn{border-left-color:var(--red);background:rgba(239,68,68,.08)}
+  .md blockquote.q-note{border-left-color:var(--purple);background:rgba(167,139,250,.08)}
+  .md blockquote.q-link{border-left-color:var(--cyan);background:rgba(14,165,233,.07)}
+  .md code{background:rgba(6,18,36,.85);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:var(--mono);font-size:.84em;color:#fcd34d}
+  body.paper .md code{background:#f3eee2;color:#92400e;border-color:rgba(70,60,40,.18)}
+  .md pre{background:#061224;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;margin:16px 0;line-height:1.65}
+  .md pre code{background:none;border:none;padding:0;color:#cfe3ff;font-size:.84em}
+  body.paper .md pre{background:#2b2a26}
+  .md .tblwrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:12px}
+  .md table{width:100%;border-collapse:collapse;margin:0;font-size:.9em;line-height:1.72}
+  .md th{background:var(--panel2);color:var(--txt);font-weight:600;text-align:left;padding:9px 12px;border-bottom:1px solid var(--line2);white-space:nowrap;font-size:.93em}
+  .md td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  .md tbody tr:last-child td{border-bottom:none}
+  .md tbody tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+  body.paper .md tbody tr:nth-child(even) td{background:rgba(60,50,30,.035)}
+  .md tbody tr:hover td{background:rgba(245,158,11,.06)}
+  .md td strong{color:inherit}
+
+  .dpager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:46px;padding-top:22px;border-top:1px solid var(--line)}
+  .dpager a{display:block;padding:12px 15px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--txt);background:rgba(255,255,255,.02);transition:.15s}
+  .dpager a:hover{border-color:var(--amber);background:rgba(245,158,11,.07)}
+  .dpager small{display:block;color:var(--dim);font-size:11px;margin-bottom:3px}
+  .dpager b{font-size:13.5px;font-weight:600;line-height:1.45}
+  .dpager .nx{text-align:right}
+  @media(max-width:860px){.dpager{grid-template-columns:1fr}}
+  .dempty{padding:60px 20px;text-align:center;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="dprog" id="dprog"></div>
+<div id="topbar"></div>
+<div class="wrap" style="padding-top:14px">
+  <div class="dwrap">
+    <aside class="dside">
+      <input type="search" id="dq" placeholder="搜索文档标题 / 路径…">
+      <div id="dlist"></div>
+    </aside>
+    <main class="dmain">
+      <div class="dbar">
+        <div class="dmeta" id="dmeta"><span>从左侧选择一篇文档</span></div>
+        <div class="dctrl">
+          <button class="dbtn" id="dfDec" title="缩小字号">A−</button>
+          <button class="dbtn" id="dfInc" title="放大字号">A＋</button>
+          <button class="dbtn" id="dWide" title="宽屏 / 专注阅读宽度">宽屏</button>
+          <button class="dbtn" id="dPaper" title="切换纸感浅色主题">纸感</button>
+        </div>
+      </div>
+      <div class="dinner">
+        <div class="md" id="dcontent"><div class="dempty">从左侧选择一篇文档开始阅读</div></div>
+        <div class="dpager" id="dpager"></div>
+      </div>
+    </main>
+    <aside class="dtoc" id="dtoc">
+      <h5>本文目录</h5>
+      <nav id="dtoch"></nav>
+    </aside>
+  </div>
+</div>
+<footer class="foot wrap" style="padding-left:0;padding-right:0"><span>制造业软件集群 · 文档中心</span><span>由 scripts/build_docs_index.py 从 docs/*.md 自动生成索引 · 排版由 scripts/beautify_docs.py 统一美化</span></footer>
+
+<script src="docs-data.js"></script>
+<script src="common.js"></script>
+<script src="js/docs.js"></script>
+</body>
+</html>

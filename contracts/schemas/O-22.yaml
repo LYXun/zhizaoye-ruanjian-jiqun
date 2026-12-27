@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-22
+name: 运输单
+en: Shipment / Transport Order
+kind: 事务
+owner_system: M4-09
+owner_name: 运输管理系统
+definition: 承运商执行的运输任务：起终点、货物、车辆、司机、运费、在途节点与签收，是 TMS 的核心单据。
+fields:
+- 运输单号
+- 发货单
+- 采购单
+- 承运商
+- 车牌
+- 司机
+- 发运时间
+- 到达时间
+- 途经节点
+- 运费
+- 签收状态
+pitfall: 运费与承运商结算靠纸质对账单；在途信息靠司机微信群，客户问"到哪了"没人答得上。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

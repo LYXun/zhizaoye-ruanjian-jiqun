@@ -1,0 +1,28 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-76
+name: 技能资质
+en: Skill & Qualification Matrix
+kind: 主数据
+owner_system: M3-18
+owner_name: 技能矩阵与上岗资格管理
+definition: 员工—岗位—技能的矩阵：谁会哪台设备、哪个工序、是否持证（叉车、电工、焊接、特种设备），以及有效期。
+fields:
+- 员工工号
+- 岗位
+- 工位
+- 技能等级
+- 是否持证
+- 证书编号
+- 有效期
+- 已培训学时
+- 上岗授权状态
+- 上次评估日期
+pitfall: 技能矩阵贴在车间墙上从不更新；排班/派工不校验资质，无证上岗被审核开不符合项；关键工序只有 1 人会，请假就停线。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

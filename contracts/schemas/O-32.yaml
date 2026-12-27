@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-32
+name: 项目
+en: Project
+kind: 事务
+owner_system: M10-12
+owner_name: 项目组合与投资管理
+definition: 为交付非标产品/产线/数字化系统等设立的跨部门任务集合：范围、进度、预算、WBS、里程碑、风险。
+fields:
+- 项目编号
+- 名称
+- 类型
+- WBS
+- 负责人
+- 计划起止
+- 预算
+- 实际成本
+- 里程碑
+- 风险清单
+- 关联订单
+- 状态
+pitfall: 项目成本只统计直接材料，设计工时、差旅、调试成本不归集，项目结束后才发现亏。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

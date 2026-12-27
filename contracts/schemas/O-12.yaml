@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-12
+name: 发货单
+en: Shipment / Delivery Note
+kind: 事务
+owner_system: M4-12
+owner_name: 装箱发运与ASN协同
+definition: 成品出库交给客户的凭证：发了哪些批次/序列号、多少、由谁承运、何时到达。
+fields:
+- 发货单号
+- 销售订单
+- 客户
+- 物料
+- 数量
+- 批次
+- 序列号
+- 发货日期
+- 承运商
+- 车牌
+- 到货确认
+- 签收人
+pitfall: 发货单与装箱单、ASN 不一致；一张发货单里面混了多个订单/多个项目，客户对账困难。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,32 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-66
+name: 知识条目
+en: Knowledge Article
+kind: 文档 / 知识
+owner_system: M10-15
+owner_name: 企业知识库与文档协同
+definition: 沉淀下来的可复用经验：设备故障处置、工艺参数调整、客诉答复模板、SOP 与培训要点，通常带标签、作者、审核与使用反馈。
+fields:
+- 条目ID
+- 标题
+- 分类与标签
+- 正文或附件
+- 来源(故障
+- 项目
+- 客诉)
+- 作者与审核人
+- 适用产线
+- 设备
+- 工序
+- 版本
+- 浏览量
+- 有用反馈
+pitfall: 一个老师傅退休带走全部经验；知识库写成"会议室密码"式文件，没人看得懂也没人更新；与报修/客诉流程不联动，事发时搜不到。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

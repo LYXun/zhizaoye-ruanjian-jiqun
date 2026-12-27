@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知识图谱 · 制造业软件集群</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .khead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .khead input{min-width:220px}
+  .kgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:14px}
+  @media(max-width:960px){.kgrid{grid-template-columns:1fr}}
+  .chainlist{display:grid;gap:6px;max-height:640px;overflow:auto}
+  .chainlist .ci{border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;background:var(--panel)}
+  .chainlist .ci:hover{border-color:var(--line2)}
+  .chainlist .ci.on{border-color:var(--amber);background:rgba(245,158,11,.08)}
+  .chainlist .ci b{font-size:13px}.chainlist .ci span{display:block;font-size:11.5px;color:var(--muted)}
+  .step{display:grid;grid-template-columns:34px 1fr;gap:10px;position:relative;padding-bottom:12px}
+  .step::before{content:"";position:absolute;left:16px;top:32px;bottom:0;width:2px;background:linear-gradient(var(--line2),transparent)}
+  .step:last-child::before{display:none}
+  .step .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:12px;
+    background:var(--panel2);border:1px solid var(--line2);color:var(--amber2)}
+  .step .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  .step .box h4{margin:0 0 4px;font-size:14px}
+  .step .row{font-size:12.5px;display:grid;grid-template-columns:64px 1fr;gap:6px;margin:3px 0}
+  .step .row em{font-style:normal;color:var(--dim)}
+  .step .pain{color:#fca5a5}
+  .relgroup{margin:8px 0}
+  .relgroup h5{margin:0 0 4px;font-size:12px;color:var(--amber2);font-family:var(--mono)}
+  .relgroup .chips .chip{font-size:12px}
+  .matrix td,.matrix th{text-align:center}
+  .heat{border-radius:6px;padding:6px 4px;font-family:var(--mono);font-size:12px}
+</style>
+</head>
+<body>
+<div id="topbar"></div>
+<div class="wrap">
+  <section class="hero">
+    <h1>知识图谱：<em>180 个系统</em>怎么连成一张网</h1>
+    <p><b id="kgNodes">800+</b> 个节点、<b id="kgRels">4700+</b> 条关系的知识网络。可以看单个系统的「知识包」：它的上下游、指标、标准、数据对象、术语、业务链路和接口模式；也可以顺着 16 条端到端业务链路走一遍真实制造企业的流程；还能看层与层之间的依赖热力矩阵。</p>
+  </section>
+
+  <div class="lab-tabs" id="ktabs">
+    <button class="btn on" data-t="ego">单系统知识图谱</button>
+    <button class="btn" data-t="chains">16 条业务链路</button>
+    <button class="btn" data-t="explore">实体探索</button>
+    <button class="btn" data-t="global">全网层级依赖</button>
+  </div>
+
+  <!-- 单系统图谱 -->
+  <section id="pane-ego">
+    <div class="khead">
+      <input id="egoSearch" list="sysList" placeholder="输入系统名称 / 缩写 / 编号，如 MES、M3-01">
+      <datalist id="sysList"></datalist>
+      <button class="btn primary" id="egoGo">查看图谱</button>
+      <span class="muted small" id="egoHint"></span>
+      <button class="btn sm" id="egoExport" title="导出该系统的 JSON 知识包（可给 AI/程序继续用）">导出知识包 JSON</button>
+      <button class="btn sm" id="egoExportMd" title="导出该系统的 Markdown 知识包（可直接放进文档/知识库）">导出知识包 Markdown</button>
+    </div>
+    <div class="kgrid">
+      <div class="canvas-wrap"><canvas id="egoCanvas" height="540"></canvas>
+        <div class="legend" id="egoLegend"></div>
+      </div>
+      <div>
+        <div class="panel" id="egoInfo"><div class="empty">选择一个系统查看它的知识包</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 业务链路 -->
+  <section id="pane-chains" style="display:none">
+    <div class="kgrid">
+      <div class="chainlist" id="chainList"></div>
+      <div id="chainDetail"></div>
+    </div>
+  </section>
+
+  <!-- 实体探索 -->
+  <section id="pane-explore" style="display:none">
+    <div class="khead">
+      <input id="exSearch" placeholder="搜实体：如 OEE、批次、ISO 9001、8D、BOM…" style="flex:1;min-width:240px">
+      <div class="chips" id="exTypes"></div>
+    </div>
+    <div class="grid g2" id="exResults"></div>
+    <div class="panel" id="exDetail" style="display:none;margin-top:12px"></div>
+  </section>
+
+  <!-- 全网层级依赖 -->
+  <section id="pane-global" style="display:none">
+    <div class="kgrid">
+      <div class="panel">
+        <h3 class="sub" style="margin-top:0">层间依赖热力矩阵（行 = 上游供给方，列 = 下游消费方）</h3>
+        <p class="small muted">数字 = 从「行所在层」流向「列所在层」的系统间依赖边数。对角线数字大说明同层协同多（如 L3 内部 MES↔WMS↔QMS）；L4→L3、L3→L2 这些格子就是「OT/IT 打通」最容易扯皮的地方。</p>
+        <div id="matrix"></div>
+      </div>
+      <div>
+        <div class="panel tight" id="globalStats"></div>
+        <div class="panel tight" style="margin-top:12px">
+          <h3 class="sub" style="margin-top:0">怎么用这张图</h3>
+          <ul class="clean small muted">
+            <li>越靠下的层（L0/L1、L2）节点越少、越「硬」，选型时看协议支持（OPC UA、Modbus、Profinet、EtherCAT）。</li>
+            <li>L3 是系统最多的「重灾区」（74 个），MES/WMS/QMS/EAM/APS 之间的边界最容易写进合同扯皮。</li>
+            <li>依赖边是两个系统之间的「接口清单」，每条边至少要问：谁主数据、接口方向、频率、失败重试、对账方式。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="foot wrap" style="padding-left:0;padding-right:0"><span>制造业软件集群 · 知识图谱（离线版）</span><span id="kgFoot">节点 · 关系 · 单系统知识包 180</span></footer>
+
+<script src="systems-data.js"></script>
+<script src="wiki-data.js"></script>
+<script src="knowledge-data.js"></script>
+<script src="common.js"></script>
+<script src="js/knowledge.js"></script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+{
+  "_generated": "scripts/build_domain_services.py · db/data_model.yaml",
+  "version": "2.0.0",
+  "adr": "ADR-0009",
+  "domains": [
+    {
+      "code": "M1",
+      "schema": "m1",
+      "name": "研发设计与产品工程",
+      "port": 21001,
+      "api": "/api/domain-m1",
+      "owner_role": "研发中心 / 工艺部",
+      "systems": [
+        "M1-01",
+        "M1-02",
+        "M1-03",
+        "M1-04",
+        "M1-05",
+        "M1-06",
+        "M1-07",
+        "M1-08",
+        "M1-09",
+        "M1-10",
+        "M1-11",
+        "M1-12",
+        "M1-13",
+        "M1-14",
+        "M1-15",
+        "M1-16",
+        "M1-17",
+        "M1-18"
+      ],
+      "p0": [
+        "M1-01",
+        "M1-03",
+        "M1-06",
+        "M1-11",
+        "M1-14"
+      ],
+      "tables": [
+        "m1.eng_document",
+        "m1.eng_bom",
+        "m1.eng_ecn",
+        "m1.eng_npi_project"
+      ],
+      "resources": [
+        "eng_document",
+        "eng_bom",
+        "eng_ecn",
+        "eng_npi_project"
+      ]
+    },
+    {
+      "code": "M2",
+      "schema": "m2",
+      "name": "计划与供应链",
+      "port": 21002,
+      "api": "/api/domain-m2",
+      "owner_role": "计划部 / 采购部",
+      "systems": [
+        "M2-01",
+        "M2-02",
+        "M2-03",
+        "M2-04",
+        "M2-05",
+        "M2-06",
+        "M2-07",
+        "M2-08",
+        "M2-09",
+        "M2-10",
+        "M2-11",
+        "M2-12",
+        "M2-13",
+        "M2-14",
+        "M2-15",
+        "M2-16"
+      ],
+      "p0": [
+        "M2-01",
+        "M2-02",
+        "M2-03"
+      ],
+      "tables": [
+        "m2.plan_demand",
+        "m2.plan_mrp_run",
+        "m2.plan_supply_order",
+        "m2.plan_aps_schedule"
+      ],
+      "resources": [
+        "plan_demand",
+        "plan_mrp_run",
+        "plan_supply_order",
+        "plan_aps_schedule"
+      ]
+    },
+    {
+      "code": "M3",
+      "schema": "m3",
+      "name": "生产运营与制造执行",
+      "port": 21003,
+      "api": "/api/domain-m3",
+      "owner_role": "制造部 / 生产运营中心",
+      "systems": [
+        "M3-01",
+        "M3-02",
+        "M3-03",
+        "M3-04",
+        "M3-05",
+        "M3-06",
+        "M3-07",
+        "M3-08",
+        "M3-09",
+        "M3-10",
+        "M3-11",
+        "M3-12",
+        "M3-13",
+        "M3-14",
+        "M3-15",
+        "M3-16",
+        "M3-17",
+        "M3-18",
+        "M3-19",
+        "M3-20"
+      ],
+      "p0": [
+        "M3-01",
+        "M3-09"
+      ],
+      "tables": [
+        "m3.op_routing",
+        "m3.op_operation_report",
+        "m3.op_genealogy_edge"
+      ],
+      "resources": [
+        "op_routing",
+        "op_operation_report",
+        "op_genealogy_edge"
+      ]
+    },
+    {
+      "code": "M4",
+      "schema": "m4",
+      "name": "仓储物流与场内配送",
+      "port": 21004,
+      "api": "/api/domain-m4",
+      "owner_role": "物流部 / 仓储中心",
+      "systems": [
+        "M4-01",
+        "M4-02",
+        "M4-03",
+        "M4-04",
+        "M4-05",
+        "M4-06",
+        "M4-07",
+        "M4-08",
+        "M4-09",
+        "M4-10",
+        "M4-11",
+        "M4-12"
+      ],
+      "p0": [
+        "M4-01"
+      ],
+      "tables": [
+        "m4.wms_location",
+        "m4.wms_inventory",
+        "m4.wms_delivery_order"
+      ],
+      "resources": [
+        "wms_location",
+        "wms_inventory",
+        "wms_delivery_order"
+      ]
+    },
+    {
+      "code": "M5",
+      "schema": "m5",
+      "name": "质量与实验室",
+      "port": 21005,
+      "api": "/api/domain-m5",
+      "owner_role": "质量部 / 实验室",
+      "systems": [
+        "M5-01",
+        "M5-02",
+        "M5-03",
+        "M5-04",
+        "M5-05",
+        "M5-06",
+        "M5-07",
+        "M5-08",
+        "M5-09",
+        "M5-10",
+        "M5-11",
+        "M5-12",
+        "M5-13",
+        "M5-14",
+        "M5-15",
+        "M5-16"
+      ],
+      "p0": [
+        "M5-01"
+      ],
+      "tables": [
+        "m5.qms_control_plan",
+        "m5.qms_defect",
+        "m5.qms_capa"
+      ],
+      "resources": [
+        "qms_control_plan",
+        "qms_defect",
+        "qms_capa"
+      ]
+    },
+    {
+      "code": "M6",
+      "schema": "m6",
+      "name": "设备资产与能源",
+      "port": 21006,
+      "api": "/api/domain-m6",
+      "owner_role": "设备部 / 能源管理",
+      "systems": [
+        "M6-01",
+        "M6-02",
+        "M6-03",
+        "M6-04",
+        "M6-05",
+        "M6-06",
+        "M6-07",
+        "M6-08",
+        "M6-09",
+        "M6-10",
+        "M6-11"
+      ],
+      "p0": [
+        "M6-02",
+        "M6-04"
+      ],
+      "tables": [
+        "m6.eam_asset",
+        "m6.eam_maintenance_order",
+        "m6.eam_energy_meter"
+      ],
+      "resources": [
+        "eam_asset",
+        "eam_maintenance_order",
+        "eam_energy_meter"
+      ]
+    },
+    {
+      "code": "M7",
+      "schema": "m7",
+      "name": "工业数据与集成底座",
+      "port": 21007,
+      "api": "/api/domain-m7",
+      "owner_role": "数据治理部 / 平台工程",
+      "systems": [
+        "M7-01",
+        "M7-02",
+        "M7-03",
+        "M7-04",
+        "M7-05",
+        "M7-06",
+        "M7-07",
+        "M7-08",
+        "M7-09",
+        "M7-10",
+        "M7-11",
+        "M7-12",
+        "M7-13",
+        "M7-14",
+        "M7-15"
+      ],
+      "p0": [
+        "M7-01",
+        "M7-02",
+        "M7-03",
+        "M7-09",
+        "M7-10"
+      ],
+      "tables": [
+        "m7.iot_tag",
+        "m7.esb_route",
+        "m7.md_quality_rule"
+      ],
+      "resources": [
+        "iot_tag",
+        "esb_route",
+        "md_quality_rule"
+      ]
+    },
+    {
+      "code": "M8",
+      "schema": "m8",
+      "name": "智能应用与工业AI",
+      "port": 21008,
+      "api": "/api/domain-m8",
+      "owner_role": "数字化创新部 / 数据科学",
+      "systems": [
+        "M8-01",
+        "M8-02",
+        "M8-03",
+        "M8-04",
+        "M8-05",
+        "M8-06",
+        "M8-07",
+        "M8-08",
+        "M8-09",
+        "M8-10",
+        "M8-11",
+        "M8-12",
+        "M8-13"
+      ],
+      "p0": [],
+      "tables": [
+        "m8.ai_model_registry",
+        "m8.ai_inference_log",
+        "m8.ai_anomaly_alert"
+      ],
+      "resources": [
+        "ai_model_registry",
+        "ai_inference_log",
+        "ai_anomaly_alert"
+      ]
+    },
+    {
+      "code": "M9",
+      "schema": "m9",
+      "name": "工厂基础设施与OT安全",
+      "port": 21009,
+      "api": "/api/domain-m9",
+      "owner_role": "信息安全部 / OT 运维",
+      "systems": [
+        "M9-01",
+        "M9-02",
+        "M9-03",
+        "M9-04",
+        "M9-05",
+        "M9-06",
+        "M9-07",
+        "M9-08",
+        "M9-09",
+        "M9-10",
+        "M9-11",
+        "M9-12",
+        "M9-13",
+        "M9-14",
+        "M9-15"
+      ],
+      "p0": [
+        "M9-01"
+      ],
+      "tables": [
+        "m9.ot_asset",
+        "m9.ot_firewall_rule",
+        "m9.ot_security_incident"
+      ],
+      "resources": [
+        "ot_asset",
+        "ot_firewall_rule",
+        "ot_security_incident"
+      ]
+    },
+    {
+      "code": "M10",
+      "schema": "m10",
+      "name": "运营管理与财经人力",
+      "port": 21010,
+      "api": "/api/domain-m10",
+      "owner_role": "财务部 / 人力资源部",
+      "systems": [
+        "M10-01",
+        "M10-02",
+        "M10-03",
+        "M10-04",
+        "M10-05",
+        "M10-06",
+        "M10-07",
+        "M10-08",
+        "M10-09",
+        "M10-10",
+        "M10-11",
+        "M10-12",
+        "M10-13",
+        "M10-14",
+        "M10-15"
+      ],
+      "p0": [
+        "M10-01"
+      ],
+      "tables": [
+        "m10.fin_voucher",
+        "m10.fin_cost_object",
+        "m10.fin_ar_ap",
+        "m10.hr_shift_roster"
+      ],
+      "resources": [
+        "fin_voucher",
+        "fin_cost_object",
+        "fin_ar_ap",
+        "hr_shift_roster"
+      ]
+    },
+    {
+      "code": "M11",
+      "schema": "m11",
+      "name": "营销客户与售后服务",
+      "port": 21011,
+      "api": "/api/domain-m11",
+      "owner_role": "销售部 / 客户服务中心",
+      "systems": [
+        "M11-01",
+        "M11-02",
+        "M11-03",
+        "M11-04",
+        "M11-05",
+        "M11-06",
+        "M11-07",
+        "M11-08",
+        "M11-09",
+        "M11-10",
+        "M11-11",
+        "M11-12"
+      ],
+      "p0": [],
+      "tables": [
+        "m11.crm_customer_order",
+        "m11.crm_shipment",
+        "m11.crm_service_ticket"
+      ],
+      "resources": [
+        "crm_customer_order",
+        "crm_shipment",
+        "crm_service_ticket"
+      ]
+    },
+    {
+      "code": "M12",
+      "schema": "m12",
+      "name": "行业专用与转型治理",
+      "port": 21012,
+      "api": "/api/domain-m12",
+      "owner_role": "集团数字化转型办公室",
+      "systems": [
+        "M12-01",
+        "M12-02",
+        "M12-03",
+        "M12-04",
+        "M12-05",
+        "M12-06",
+        "M12-07",
+        "M12-08",
+        "M12-09",
+        "M12-10",
+        "M12-11",
+        "M12-12",
+        "M12-13",
+        "M12-14",
+        "M12-15",
+        "M12-16",
+        "M12-17"
+      ],
+      "p0": [],
+      "tables": [
+        "m12.gov_program",
+        "m12.gov_milestone",
+        "m12.gov_risk_issue"
+      ],
+      "resources": [
+        "gov_program",
+        "gov_milestone",
+        "gov_risk_issue"
+      ]
+    }
+  ]
+}

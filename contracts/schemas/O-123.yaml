@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-123
+name: 风险控制点
+en: Risk Control Point
+kind: 配置 / 内控
+owner_system: M10-11
+owner_name: 内控与审计管理
+definition: 内控与合规体系中的关键控制活动：控制目标、风险描述、控制频率、责任人、控制方式（自动/人工）与留痕证据。
+fields:
+- 控制点编号
+- 所属流程
+- 风险描述
+- 控制目标
+- 控制活动
+- 控制频率(每笔
+- 日
+- 月)
+- 责任岗位
+- 是否关键控制
+- 系统控制或人工
+- 证据要求
+pitfall: 控制点写在制度里，系统里没有对应管控；人工控制没有留痕，审计时拿不出证据；一年不评估控制有效性。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

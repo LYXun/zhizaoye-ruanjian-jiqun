@@ -1,0 +1,24 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-68
+name: 计量单位
+en: Unit of Measure
+kind: 主数据
+owner_system: M2-01
+owner_name: 企业资源计划
+definition: 物料数量的计量口径及换算关系（件/箱/千克/米/米 vs 码），影响库存、采购、BOM 用量和成本。
+fields:
+- 单位编码
+- 名称
+- 基本单位
+- 换算分子分母
+- 精度
+- 所属类别
+pitfall: 螺纹钢按"吨"采购、按"根"领用却没有换算率；BOM 用量用"克"而采购用"千克"，导致需求放大或缩小 1000 倍。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

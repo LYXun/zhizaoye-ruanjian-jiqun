@@ -1,0 +1,18 @@
+# 环境层：test（CI 门禁 / 自动化验收）
+extends: config/base.yaml
+meta:
+  environment: test
+  purpose: "单元、契约、API 与 HTTP 冒烟门禁"
+  data_policy: "合成测试用例数据，每次执行重置"
+runtime:
+  bind_host: 127.0.0.1
+  port: 22079
+  log_level: INFO
+  trace_sample_ratio: 1.0
+  dev_token_enabled: true
+security:
+  authn_mode: OIDC_JWT_TEST_PLACEHOLDER
+  tls_required: false
+data:
+  storage_mode: "memory-skeleton"
+  db_dsn_ref: "<TEST_DB_DSN_SECRET_REF>"

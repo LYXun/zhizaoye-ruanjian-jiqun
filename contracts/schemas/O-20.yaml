@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-20
+name: 客户主数据
+en: Customer Master
+kind: 主数据
+owner_system: M11-01
+owner_name: 客户关系管理
+definition: 客户档案，跨销售、财务、物流、售后共享：统一客户编码、开票信息、收货地址、信用与交付条款。
+fields:
+- 客户编码
+- 名称
+- 税号
+- 开票地址
+- 收货地址
+- 联系人
+- 信用额度
+- 付款条件
+- 交货条款
+- 销售区域
+- 客户组
+- 渠道
+pitfall: 同一集团多个收货地点被建成多个客户，信用与应收被分散；客户名称与税号不一致导致电子发票无法自动开。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

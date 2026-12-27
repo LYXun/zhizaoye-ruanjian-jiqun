@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-117
+name: 数据接口日志
+en: Interface Log
+kind: 事件 / 集成
+owner_system: M7-10
+owner_name: ESB与API集成平台
+definition: 系统间每笔接口调用的报文记录：时间、方向、业务单据号、状态、耗时、重试次数、错误信息与人工补推记录，是排障与对账的第一手证据。
+fields:
+- 日志ID
+- 接口编号
+- 调用方向
+- 业务单据号
+- 请求与响应报文(脱敏)
+- 时间戳
+- 处理状态(成功
+- 失败
+- 重试中)
+- 错误码与信息
+- 耗时ms
+- 重试次数
+pitfall: 接口失败无人知道，对账时才发现少了一批单；只留成功日志，失败无记录；日志不存原始报文，重推时只能猜。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

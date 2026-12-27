@@ -1,0 +1,28 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-35
+name: 审计日志
+en: Audit Log
+kind: 事件 / 合规
+owner_system: M9-04
+owner_name: 网络安全等保合规与审计
+definition: 系统对关键操作（登录、授权、配置变更、数据修改、审批、导出）的不可篡改留痕，用于合规审计、安全事件追查与事故复盘。
+fields:
+- 日志ID
+- 发生时间
+- 用户与IP
+- 系统与模块
+- 操作类型
+- 操作对象与变更前后值
+- 结果(成功
+- 失败)
+- 会话ID
+- 保留期限
+pitfall: 日志可被管理员删除，审计等于没做；只记登录不记数据变更；各系统时间不同步，跨系统事件无法串起来；日志存满就关，等保测评过不了。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

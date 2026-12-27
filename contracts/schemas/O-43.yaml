@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-43
+name: 库位
+en: Location / Bin
+kind: 主数据
+owner_system: M4-01
+owner_name: 仓储管理系统
+definition: 库内最小存储位置（区-排-层-位），是 WMS 精细化管理的基石，决定拣货路径与盘点效率。
+fields:
+- 库位编码
+- 仓库
+- 库区
+- 排层位
+- 库位类型(存储
+- 拣选
+- 待检
+- 冻结)
+- 容积
+- 承重
+- 混放规则
+- 状态
+pitfall: 库位没有编码规则，现场靠"那堆料"口头指位；系统有库位但员工不扫码，数据形同虚设。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

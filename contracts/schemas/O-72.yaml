@@ -1,0 +1,32 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-72
+name: 模具
+en: Mold / Tooling
+kind: 主数据 / 资产
+owner_system: M12-13
+owner_name: 模具全生命周期管理
+definition: 模具、夹具、治具等工装的档案：编号、适用产品、寿命次数、当前状态、所在位置、保养与维修历史。
+fields:
+- 模具编号
+- 类型
+- 适用产品
+- 零件
+- 穴数
+- 设计寿命
+- 已生产次数
+- 当前状态(在库
+- 在机
+- 维修
+- 报废)
+- 存放位置
+- 保养记录
+- 累计成本
+pitfall: 模具寿命靠老师傅记，到了寿命还继续用，导致产品飞边/尺寸超差批量报废；模具不在系统里，排产时不知道够不够用。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

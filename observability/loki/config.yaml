@@ -1,0 +1,22 @@
+# Loki 日志汇聚配置（结构化 JSON 日志，由 mfg_common.logging 输出并脱敏）
+auth_enabled: false
+server:
+  http_listen_port: 3100
+common:
+  path_prefix: <LOKI_DATA_PATH_PLACEHOLDER>
+  replication_factor: 1
+  storage:
+    filesystem:
+      chunks_directory: <LOKI_CHUNKS_PLACEHOLDER>
+      rules_directory: <LOKI_RULES_PLACEHOLDER>
+schema_config:
+  configs:
+    - from: 2026-01-01
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index: { prefix: index_, period: 24h }
+limits_config:
+  reject_old_samples: true
+  max_streams_per_user: 10000
+  retention_period: 720h

@@ -1,0 +1,27 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-36
+name: 培训记录
+en: Training Record
+kind: 事务 / 人事
+owner_system: M10-07
+owner_name: 人力资源管理
+definition: 员工参加岗前、在岗、质量、安全、设备操作等培训的记录：课程、学时、讲师、考试成绩、签到与效果评价，是上岗资质与审核证据。
+fields:
+- 记录ID
+- 员工工号
+- 课程与培训类型
+- 培训日期与学时
+- 讲师
+- 考试或评估结果
+- 签到附件
+- 关联技能资质
+- 到期复训日期
+pitfall: 培训签到了事无效果评估，换证复审时缺记录；培训不与岗位资质挂钩，关键工序新人无证上岗；安全培训学时凑数。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

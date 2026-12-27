@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-19
+name: 工序
+en: Operation
+kind: 主数据 / 结构
+owner_system: M1-07
+owner_name: 制造工艺规划与工艺BOM
+definition: 工艺路线上的一个步骤（如"粗车外圆"），是报工、检验、追溯、成本归集的最小业务单元。
+fields:
+- 工序号
+- 工序名称
+- 工作中心
+- 标准工时
+- 设备类型
+- 是否关键工序
+- 质量控制点
+- 检验计划
+- 工序图解
+- 自检
+- 互检
+- 专检要求
+pitfall: 工序名称同义不同字（"粗车"vs"车削粗加工"），导致跨厂对标与 OEE 分析无法聚合；关键工序标识漏标，SPC 抓不到数据。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

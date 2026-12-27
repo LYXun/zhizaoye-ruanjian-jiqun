@@ -1,0 +1,31 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-11
+name: 采购订单
+en: Purchase Order
+kind: 事务
+owner_system: M2-01
+owner_name: 企业资源计划
+definition: 向供应商发出的正式采购凭证：买什么、多少、单价、交期、到货地，是采购执行与对账付款的依据。
+fields:
+- 采购单号
+- 供应商
+- 物料
+- 数量
+- 单价
+- 币种
+- 交期
+- 到货地点
+- 付款条件
+- 采购类型(标准
+- 委外
+- 寄售)
+- 状态
+pitfall: 采购单改期不留痕，供应商 OTD 与催料记录失真；价格与合同中约定的调价机制脱节。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

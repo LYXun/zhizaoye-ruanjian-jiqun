@@ -1,0 +1,31 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-04
+name: 质量记录
+en: Quality Record
+kind: 事件 / 记录
+owner_system: M5-01
+owner_name: 质量管理系统
+definition: 质量活动留下的全部客观证据的统称：来料检验记录、过程巡检记录、首件记录、不良记录、返工返修记录、投诉处理记录、审核记录等，是体系审核与客户二方审核最先抽查的对象。
+fields:
+- 记录编号
+- 记录类型
+- 关联批次或序列号
+- 关联工单
+- 检验项与实测值
+- 判定结果(OK
+- NG)
+- 检验员
+- 检验时间
+- 抽样方案
+- 附件(图片
+- 报告)
+- 处置结论
+pitfall: 记录只存纸质或 Excel，审核前突击补记录；记录不与批次/序列号绑定，出了客诉追不回；判定 OK/NG 没有规格上下限，无法统计过程能力。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: m3_01_mes
+      POSTGRES_USER: mes_app
+      POSTGRES_PASSWORD: ${M3MES_DB_PASSWORD:?请设置强口令}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mes_app -d m3_01_mes"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mes-api:
+    build: ..
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      M3MES_ENV: prod
+      M3MES_DB_HOST: postgres
+      M3MES_DB_PORT: "5432"
+      M3MES_DB_USER: mes_app
+      M3MES_DB_PASSWORD: ${M3MES_DB_PASSWORD:?请设置强口令}
+      M3MES_DB_NAME: m3_01_mes
+      M3MES_JWT_SECRET: ${M3MES_JWT_SECRET:?请设置至少32字节随机密钥}
+    ports:
+      - "23079:23079"
+
+volumes:
+  pgdata:

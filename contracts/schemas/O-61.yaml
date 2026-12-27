@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-61
+name: 在制品
+en: Work in Process (WIP)
+kind: 事务/状态
+owner_system: M3-01
+owner_name: 制造执行系统
+definition: 已投料开工但未完工入库的半成品数量及其所在工序位置，是库存的一部分，也是成本与交期管理的关键。
+fields:
+- 在制品编号
+- 工单
+- 物料
+- 批次
+- 当前工序
+- 当前位置(库位
+- 工位)
+- 数量
+- 是否合格待检
+- 停留开始时间
+- 已停留时长
+pitfall: 在制品只靠"工单状态"推算，不知道具体停在哪个工序/工位，现场找不到料，账上有、地上无。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

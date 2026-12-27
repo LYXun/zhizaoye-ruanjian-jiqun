@@ -1,0 +1,19 @@
+# 环境层：staging（准生产联调与 UAT）
+extends: config/base.yaml
+meta:
+  environment: staging
+  purpose: "上下游契约联调、UAT 与回退演练"
+  data_policy: "脱敏数据；真实数据须经数据 Owner 审批"
+runtime:
+  bind_host: "<STAGING_BIND_HOST>"
+  port: 22079
+  log_level: INFO
+  trace_sample_ratio: 0.2
+  dev_token_enabled: false
+security:
+  authn_mode: OIDC_JWT_RS256
+  tls_required: true
+  jwt_public_key_ref: "<STAGING_OIDC_JWKS_URL_SECRET_REF>"
+data:
+  storage_mode: "postgresql"
+  db_dsn_ref: "<STAGING_DB_DSN_SECRET_REF>"

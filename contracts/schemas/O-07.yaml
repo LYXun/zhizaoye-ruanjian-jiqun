@@ -1,0 +1,28 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-07
+name: 批次
+en: Lot / Batch
+kind: 事务 / 追溯
+owner_system: M4-01
+owner_name: 仓储管理系统
+definition: 同一来源或同一工艺条件下形成的一组物料的唯一标识，追溯、召回、效期、FIFO 都以它为单位。
+fields:
+- 批次号
+- 物料
+- 供应商批次
+- 生产工单
+- 生产日期
+- 失效日期
+- 数量
+- 质检状态
+- 库位
+- 关联序列号
+pitfall: 批次号生成规则不统一（供应商码、内部码、日期码混用）；拆包/合批后批次关系没记录，追溯链断掉。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

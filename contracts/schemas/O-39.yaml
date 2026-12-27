@@ -1,0 +1,32 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-39
+name: 凭证
+en: Accounting Voucher
+kind: 事务 / 财务
+owner_system: M10-01
+owner_name: 财务共享与总账
+definition: 财务记账的原始分录：借什么科目、贷什么科目、金额、摘要、附件（采购单/收货单/发票）。
+fields:
+- 凭证号
+- 日期
+- 会计期间
+- 摘要
+- 科目
+- 借方金额
+- 贷方金额
+- 币种
+- 辅助核算(部门
+- 项目
+- 客户)
+- 附件单据
+- 制单人
+- 审核状态
+pitfall: 业务单据与财务凭证"两张皮"，月底全靠人工对账；成本凭证到月底才生成，成本分析严重滞后。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

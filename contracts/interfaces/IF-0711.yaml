@@ -1,0 +1,26 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/interface-contracts.yaml
+  disclaimer: 字段级映射在评审后补充
+contract_id: IF-0711
+from_system: M7-07
+to_system: M7-14
+from_name: 工业互联网平台
+to_name: 工业互联网标识解析
+from_layer: L3
+to_layer: L5
+direction: M7-07 → M7-14
+mode: EVENT
+contract_version: 1.0.0
+status: DRAFT
+field_mapping: {}
+checklist:
+  主数据与口径归属: false
+  触发方式与频率: false
+  主键/幂等键: false
+  失败重试与死信处理: false
+  对账与差异修复: false
+  鉴权与审计留痕: false
+  版本兼容与变更通知: false
+  监控告警与 SLA: false

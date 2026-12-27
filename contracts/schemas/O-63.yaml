@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-63
+name: 质量成本
+en: Cost of Quality (COQ)
+kind: 事务 / 财务
+owner_system: M5-11
+owner_name: 质量成本管理
+definition: 为质量付出的全部成本，分四类：预防成本（培训、体系）、鉴定成本（检验、试验）、内部损失（报废、返工）、外部损失（客诉、索赔、召回）。用来回答"质量到底花了多少钱、值不值"。
+fields:
+- 期间
+- 成本类别(预防
+- 鉴定
+- 内损
+- 外损)
+- 金额
+- 归集来源(财务凭证
+- 报废单
+- 索赔单)
+- 责任部门
+- 产品线
+- 质量成本占销售额比
+pitfall: 只统计报废和客诉（可见损失），不算预防和鉴定投入，导致"砍检验预算"反而总成本上升；内损归集不到具体产品线，无法定位改进重点。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

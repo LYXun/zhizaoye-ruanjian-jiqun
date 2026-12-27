@@ -1,0 +1,28 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-10
+name: 工艺配方
+en: Recipe
+kind: 配置 / 结构
+owner_system: M1-16
+owner_name: 配方与工艺参数管理
+definition: 流程行业（化工、制药、食品）的一组成分比例与工艺参数（温度、压力、时间、pH），驱动批次生产；按 ISA-88 分通用/现场/主/控制配方。
+fields:
+- 配方编号
+- 版本
+- 成分与用量
+- 工艺参数
+- 参数上下限
+- 适用设备
+- 适用产品
+- 批准状态
+- 有效期
+- 安全剂限量
+pitfall: 车间手动"微调"配方不记录，导致批次不一致、无法追责；配方版本与 DCS 实际下载版本不一致。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-84
+name: 回款记录
+en: Collection Record
+kind: 事务 / 财务
+owner_system: M11-01
+owner_name: 客户关系管理
+definition: 按订单/合同跟踪的客户回款：应收金额、账期、到期日、已收、逾期天数、催收动作与结果，是线索到回款（O2C）闭环的终点。
+fields:
+- 回款计划ID
+- 客户
+- 关联订单与发票
+- 应收金额
+- 账期
+- 到期日
+- 已回金额
+- 回款日期
+- 逾期天数
+- 催收记录
+- 坏账风险标记
+pitfall: 合同签了没人盯回款，账期到了才想起；回款与订单不关联，销售和财务各算一套；逾期没有分级催收，坏账才发现。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,26 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/interface-contracts.yaml
+  disclaimer: 字段级映射在评审后补充
+contract_id: IF-0545
+from_system: M12-02
+to_system: M12-03
+from_name: 设备自动化程序
+to_name: 良率管理与分析
+from_layer: L2
+to_layer: L3
+direction: M12-02 → M12-03
+mode: EVENT
+contract_version: 1.0.0
+status: DRAFT
+field_mapping: {}
+checklist:
+  主数据与口径归属: false
+  触发方式与频率: false
+  主键/幂等键: false
+  失败重试与死信处理: false
+  对账与差异修复: false
+  鉴权与审计留痕: false
+  版本兼容与变更通知: false
+  监控告警与 SLA: false

@@ -1,0 +1,400 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  specversion: '1.0'
+  version: 1.0.0
+  generated_by: 项目组参考基线（ADR-0007）
+  disclaimer: 示例值均为占位，不含真实业务与凭据
+envelope:
+  required:
+  - specversion
+  - id
+  - source
+  - type
+  - subject
+  - time
+  - datacontenttype
+  - data
+  required_extensions:
+  - contractid
+  - contractversion
+  - plantcode
+  - idempotencykey
+  trace_propagation:
+  - traceparent
+  - X-Request-Id
+  transport: RabbitMQ 3.13 / AMQP 0-9-1；OT 边缘经 MQTT 转桥
+  partitioning_key:
+  - batch_no
+  - work_order_no
+  - asset_code
+  - business_key
+  max_payload_bytes: 1048576
+  oversize_strategy: 载荷超阈值改传对象存储引用与 SHA-256 摘要
+delivery:
+  outbox: 业务表与 outbox 同库同事务写入
+  inbox: 唯一键 (contract_id, idempotency_key)，去重先于业务处理
+  retry_backoff_seconds:
+  - 1
+  - 5
+  - 30
+  - 300
+  - 1800
+  max_retries: 5
+  dead_letter_table: m7.if_dead_letter
+  reconciliation:
+    p0: 小时级 + 日终全量
+    p1_p2: 日终全量
+events:
+- type: mfg.mes.work-order.released.v1
+  domain: M3
+  publisher: M3-MES
+  subscribers:
+  - M4
+  - M5
+  - M6
+  routing_key: mfg.mes.work-order.released
+  idempotency_key: contractid + work_order_no + version
+  data_schema:
+    type: object
+    required:
+    - work_order_no
+    - plant_code
+    - product_code
+    - planned_qty
+    - planned_start
+    properties:
+      work_order_no:
+        type: string
+      plant_code:
+        type: string
+      line_code:
+        type: string
+      product_code:
+        type: string
+      planned_qty:
+        type: number
+      uom:
+        type: string
+      planned_start:
+        type: string
+        format: date-time
+      planned_end:
+        type: string
+        format: date-time
+- type: mfg.mes.work-order.completed.v1
+  domain: M3
+  publisher: M3-MES
+  subscribers:
+  - M2
+  - M7
+  routing_key: mfg.mes.work-order.completed
+  idempotency_key: contractid + work_order_no + actual_end
+  data_schema:
+    type: object
+    required:
+    - work_order_no
+    - produced_qty
+    - actual_end
+    properties:
+      work_order_no:
+        type: string
+      produced_qty:
+        type: number
+      scrap_qty:
+        type: number
+      actual_end:
+        type: string
+        format: date-time
+- type: mfg.mes.batch.created.v1
+  domain: M3
+  publisher: M3-MES
+  subscribers:
+  - M4
+  - M5
+  - M7
+  routing_key: mfg.mes.batch.created
+  idempotency_key: contractid + batch_no
+  data_schema:
+    type: object
+    required:
+    - batch_no
+    - work_order_no
+    - product_code
+    - qty
+    properties:
+      batch_no:
+        type: string
+      work_order_no:
+        type: string
+      parent_batch_no:
+        type: string
+      product_code:
+        type: string
+      qty:
+        type: number
+- type: mfg.mes.batch.trace.recorded.v1
+  domain: M3
+  publisher: M3-MES
+  subscribers:
+  - M7
+  - M8
+  routing_key: mfg.mes.batch.trace.recorded
+  idempotency_key: contractid + batch_no + event_seq
+  data_schema:
+    type: object
+    required:
+    - batch_no
+    - event_seq
+    - event_type
+    - aspect
+    - occurred_at
+    properties:
+      batch_no:
+        type: string
+      event_seq:
+        type: integer
+      event_type:
+        type: string
+      aspect:
+        type: string
+        enum:
+        - MAN
+        - MACHINE
+        - MATERIAL
+        - METHOD
+        - ENVIRONMENT
+        - MEASURE
+      ref_object:
+        type: string
+      ref_key:
+        type: string
+      occurred_at:
+        type: string
+        format: date-time
+- type: mfg.wms.material.consumed.v1
+  domain: M4
+  publisher: M4-WMS
+  subscribers:
+  - M3
+  - M10
+  routing_key: mfg.wms.material.consumed
+  idempotency_key: contractid + transaction_no
+  data_schema:
+    type: object
+    required:
+    - transaction_no
+    - batch_no
+    - material_code
+    - qty
+    - uom
+    properties:
+      transaction_no:
+        type: string
+      batch_no:
+        type: string
+      material_code:
+        type: string
+      qty:
+        type: number
+      uom:
+        type: string
+      occurred_at:
+        type: string
+        format: date-time
+- type: mfg.qms.inspection.resulted.v1
+  domain: M5
+  publisher: M5-QMS
+  subscribers:
+  - M3
+  - M4
+  - M10
+  routing_key: mfg.qms.inspection.resulted
+  idempotency_key: contractid + inspection_no
+  data_schema:
+    type: object
+    required:
+    - inspection_no
+    - batch_no
+    - result
+    - occurred_at
+    properties:
+      inspection_no:
+        type: string
+      batch_no:
+        type: string
+      plan_code:
+        type: string
+      result:
+        type: string
+        enum:
+        - PASS
+        - FAIL
+        - REWORK
+        - SCRAP
+        - PENDING
+      defect_code:
+        type: string
+      occurred_at:
+        type: string
+        format: date-time
+- type: mfg.eam.equipment.downtime.recorded.v1
+  domain: M6
+  publisher: M6-EAM
+  subscribers:
+  - M3
+  - M7
+  routing_key: mfg.eam.equipment.downtime.recorded
+  idempotency_key: contractid + event_no
+  data_schema:
+    type: object
+    required:
+    - event_no
+    - asset_code
+    - downtime_code
+    - started_at
+    properties:
+      event_no:
+        type: string
+      asset_code:
+        type: string
+      event_type:
+        type: string
+      downtime_code:
+        type: string
+      started_at:
+        type: string
+        format: date-time
+      ended_at:
+        type: string
+        format: date-time
+- type: mfg.edge.measurement.ingested.v1
+  domain: M0-M1
+  publisher: edge-gateway
+  subscribers:
+  - M6
+  - M7
+  - M8
+  routing_key: mfg.edge.measurement.ingested
+  idempotency_key: contractid + asset_code + metric_code + measured_at
+  data_schema:
+    type: object
+    required:
+    - measured_at
+    - asset_code
+    - metric_code
+    - value_num
+    properties:
+      measured_at:
+        type: string
+        format: date-time
+      plant_code:
+        type: string
+      asset_code:
+        type: string
+      metric_code:
+        type: string
+      value_num:
+        type: number
+      uom:
+        type: string
+      quality_flag:
+        type: string
+      batch_no:
+        type: string
+- type: mfg.mdm.master-data.changed.v1
+  domain: M7
+  publisher: master-data-service
+  subscribers:
+  - '*'
+  routing_key: mfg.mdm.master-data.changed
+  idempotency_key: contractid + object_name + business_key + version
+  data_schema:
+    type: object
+    required:
+    - object_name
+    - business_key
+    - owner_system
+    - version
+    - effective_from
+    properties:
+      object_name:
+        type: string
+      business_key:
+        type: string
+      owner_system:
+        type: string
+      version:
+        type: integer
+      action:
+        type: string
+        enum:
+        - CREATE
+        - UPDATE
+        - DEPRECATE
+      effective_from:
+        type: string
+        format: date-time
+- type: mfg.kpi.fact.refreshed.v1
+  domain: M7
+  publisher: kpi-service
+  subscribers:
+  - M12
+  routing_key: mfg.kpi.fact.refreshed
+  idempotency_key: contractid + kpi_code + period_start + calc_version
+  data_schema:
+    type: object
+    required:
+    - kpi_code
+    - period_start
+    - period_end
+    - value_num
+    - calc_version
+    properties:
+      kpi_code:
+        type: string
+      plant_code:
+        type: string
+      period_start:
+        type: string
+        format: date-time
+      period_end:
+        type: string
+        format: date-time
+      value_num:
+        type: number
+      uom:
+        type: string
+      calc_version:
+        type: string
+- type: mfg.integration.reconciliation.completed.v1
+  domain: M7
+  publisher: integration-core
+  subscribers:
+  - M9
+  routing_key: mfg.integration.reconciliation.completed
+  idempotency_key: contractid + window_start
+  data_schema:
+    type: object
+    required:
+    - contract_id
+    - window_start
+    - window_end
+    - diff_count
+    - status
+    properties:
+      contract_id:
+        type: string
+      window_start:
+        type: string
+        format: date-time
+      window_end:
+        type: string
+        format: date-time
+      source_count:
+        type: integer
+      target_count:
+        type: integer
+      diff_count:
+        type: integer
+      status:
+        type: string

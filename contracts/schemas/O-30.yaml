@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-30
+name: 模型版本
+en: Model Version
+kind: 数据 / 元数据
+owner_system: M8-12
+owner_name: 工业算法平台与MLOps
+definition: AI/算法模型的迭代版本记录：训练数据集、特征、指标、上线时间、负责人、是否可回滚。
+fields:
+- 模型编号
+- 版本
+- 用途(质检
+- 预测
+- 排程)
+- 训练数据版本
+- 评估指标
+- 上线时间
+- 状态
+- 负责人
+- 回滚版本
+pitfall: 模型在笔记本上调好直接放到产线，没有版本管理和监控；数据漂移后准确率下降没人知道。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

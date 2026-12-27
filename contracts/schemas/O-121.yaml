@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-121
+name: 收付款单
+en: Receipt / Payment Order
+kind: 事务 / 财务
+owner_system: M10-04
+owner_name: 资金管理与司库
+definition: 记录一次实际收款或付款的单据，挂接发票、订单、合同与银行流水，是应收应付核销与账实相符的依据。
+fields:
+- 单号
+- 收付方向
+- 往来单位
+- 金额
+- 币种与汇率
+- 结算方式
+- 银行账户
+- 银行流水号
+- 关联发票与订单
+- 核销金额
+- 记账日期
+pitfall: 收款不挂具体发票，应收账龄永远算不准；付款与合同付款节点脱节，超付或多付；汇率与费用分摊靠手工表。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,30 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-120
+name: 票据
+en: Bank Note / Acceptance Bill
+kind: 事务 / 财务
+owner_system: M10-04
+owner_name: 资金管理与司库
+definition: 银行承兑汇票、商业承兑汇票等支付工具：出票人、金额、到期日、背书、贴现、托收状态，是现金管理与风险控制的重点对象。
+fields:
+- 票据号
+- 票据类型
+- 出票人与承兑人
+- 面额
+- 出票日与到期日
+- 背书链
+- 当前持有人
+- 状态(在库
+- 贴现
+- 托收
+- 已兑付)
+- 保证金比例
+pitfall: 票据台账手工记，到期日靠人记，错过托收变逾期；背书链不完整，出现纠纷无法举证；票据实物保管与台账不符。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-102
+name: 功能位置
+en: Functional Location
+kind: 主数据 / 资产
+owner_system: M6-01
+owner_name: 企业资产管理
+definition: EAM/CMMS 中设备的安装位置与层级结构（厂区-车间-线体-设备-部件），用于设备树、维修工单定位与故障隔离。
+fields:
+- 功能位置编码
+- 名称
+- 上级位置
+- 位置类型(厂房
+- 区域
+- 线体
+- 设备)
+- 关联资产编号
+- 所属成本中心
+- 责任人
+- 状态
+pitfall: 设备台账有设备号但无安装位置，维修找不到设备；功能位置层级和实际产线变更不同步；备件不挂功能位置，换件追溯难。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

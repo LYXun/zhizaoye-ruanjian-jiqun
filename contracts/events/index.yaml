@@ -1,0 +1,84 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  count: 11
+  format: CloudEvents/1.0
+events:
+- type: mfg.mes.work-order.released.v1
+  domain: M3
+  publisher: M3-MES
+  subscribers:
+  - M4
+  - M5
+  - M6
+  routing_key: mfg.mes.work-order.released
+- type: mfg.mes.work-order.completed.v1
+  domain: M3
+  publisher: M3-MES
+  subscribers:
+  - M2
+  - M7
+  routing_key: mfg.mes.work-order.completed
+- type: mfg.mes.batch.created.v1
+  domain: M3
+  publisher: M3-MES
+  subscribers:
+  - M4
+  - M5
+  - M7
+  routing_key: mfg.mes.batch.created
+- type: mfg.mes.batch.trace.recorded.v1
+  domain: M3
+  publisher: M3-MES
+  subscribers:
+  - M7
+  - M8
+  routing_key: mfg.mes.batch.trace.recorded
+- type: mfg.wms.material.consumed.v1
+  domain: M4
+  publisher: M4-WMS
+  subscribers:
+  - M3
+  - M10
+  routing_key: mfg.wms.material.consumed
+- type: mfg.qms.inspection.resulted.v1
+  domain: M5
+  publisher: M5-QMS
+  subscribers:
+  - M3
+  - M4
+  - M10
+  routing_key: mfg.qms.inspection.resulted
+- type: mfg.eam.equipment.downtime.recorded.v1
+  domain: M6
+  publisher: M6-EAM
+  subscribers:
+  - M3
+  - M7
+  routing_key: mfg.eam.equipment.downtime.recorded
+- type: mfg.edge.measurement.ingested.v1
+  domain: M0-M1
+  publisher: edge-gateway
+  subscribers:
+  - M6
+  - M7
+  - M8
+  routing_key: mfg.edge.measurement.ingested
+- type: mfg.mdm.master-data.changed.v1
+  domain: M7
+  publisher: master-data-service
+  subscribers:
+  - '*'
+  routing_key: mfg.mdm.master-data.changed
+- type: mfg.kpi.fact.refreshed.v1
+  domain: M7
+  publisher: kpi-service
+  subscribers:
+  - M12
+  routing_key: mfg.kpi.fact.refreshed
+- type: mfg.integration.reconciliation.completed.v1
+  domain: M7
+  publisher: integration-core
+  subscribers:
+  - M9
+  routing_key: mfg.integration.reconciliation.completed

@@ -1,0 +1,53 @@
+# 新增 IF-NNNN 接口契约登记模板（对应 03 节 8 项必备条款 / ADR-0007）
+# 用法：评审签字后合并至 skeleton/data/interface-contracts.yaml 的对应边，并同步系统 03 接口集成说明书。
+contract:
+  id: "IF-NNNN"
+  from_system: "<SOURCE_SYSTEM_ID>"
+  to_system: "<TARGET_SYSTEM_ID>"
+  contract_version: "1.0.0"
+  mode: "REST | EVENT | FILE | MQTT | BATCH"
+  status: "DRAFT | REVIEWED | ACTIVE | DEPRECATED"
+  data_object: "<与 wiki.objects 严格同名的对象名>"
+  owner_system: "<唯一主责系统>"
+
+checklist:
+  master_data_ownership:
+    object_name: "<对象名>"
+    owner_system: "<主责系统>"
+    version_policy: "semver"
+    forbid_dual_write: true
+  trigger_and_frequency:
+    mode: "event | schedule | on-demand"
+    frequency: "<如 实时 / 每小时 / 每日 02:00>"
+    ordering_key: "<batch_no | work_order_no | asset_code>"
+  keys:
+    business_key: "<业务主键>"
+    idempotency_key: "<契约ID + 业务主键 + 版本或序列>"
+    idempotency_window: "24h"
+  retry_and_dead_letter:
+    backoff_seconds: [1, 5, 30, 300, 1800]
+    max_retries: 5
+    dead_letter_action: "人工补偿 + 告警"
+  reconciliation:
+    frequency: "小时级 / 日终"
+    diff_categories: ["延迟到达", "重复投递", "字段不一致", "丢失"]
+    repair_sla: "<P0 4h / P1 24h>"
+  auth_and_audit:
+    service_scope: "<IF-NNNN:read|write>"
+    audit_events: ["CONTRACT_CALL", "CONTRACT_FAILURE", "MANUAL_COMPENSATION"]
+  version_compatibility:
+    notify_days_before_change: 14
+    compatibility_window: "至少一个发布周期"
+    deprecation_date: "<待定>"
+  monitoring_and_sla:
+    success_rate_slo: "<P0 >=99.9%>"
+    latency_p95_ms: "<P0 <=300>"
+    alert_runbook: "17-部署与运维Runbook.md"
+
+field_mapping:
+  - source_field: "<源字段>"
+    target_field: "<目标字段（与对象契约同名）>"
+    type: "string | number | boolean | datetime"
+    required: true
+    transform: "<无 / 单位换算 / 枚举映射 / 脱敏>"
+    example_placeholder: "<占位值>"

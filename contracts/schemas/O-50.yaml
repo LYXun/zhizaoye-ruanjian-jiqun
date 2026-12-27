@@ -1,0 +1,29 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-50
+name: 检验计划
+en: Inspection Plan
+kind: 配置
+owner_system: M5-02
+owner_name: 检验执行与检验计划
+definition: 规定某零件/工序要检验哪些特性、用什么量具、抽样方案、判定标准与检验频次的规则。
+fields:
+- 检验计划编号
+- 物料
+- 工序
+- 检验项目
+- 规格上下限
+- 检验方法
+- 量具编号
+- 抽样方案(AQL)
+- 频次
+- 是否关键特性
+- 记录模板
+pitfall: 检验计划与图纸特性不同步；量具没有与计划绑定，MSA 没有覆盖实际使用的量具。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only

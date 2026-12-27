@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M3-01 制造执行系统 MES 4.0 · ISA-95 标准工作台</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-box">
+      <span class="logo">M3-01</span>
+      <div>
+        <div class="brand-title">制造执行系统 <span class="ver">MES 4.0</span></div>
+        <div class="brand-sub">ISA-95 / MESA-11 / ISO 22400 · 端口 22079 · IF-0001</div>
+      </div>
+    </div>
+    <div class="top-meta">
+      <span class="meta-chip" id="plantChip">工厂加载中…</span>
+      <span class="meta-chip" id="timeChip">--:--:--</span>
+      <span class="meta-chip status-chip" id="alarmChip">安灯 --</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-ghost" id="btnExport" title="导出当前视图 CSV">导出 CSV</button>
+      <button class="btn btn-ghost" id="btnReset">复位演示数据</button>
+      <a class="btn btn-ghost" href="/docs" target="_blank">OpenAPI</a>
+      <a class="btn btn-ghost" href="http://127.0.0.1:20010/app/template.html" target="_blank">验收中心</a>
+    </div>
+  </header>
+
+  <div class="alarm-strip hidden" id="alarmStrip" role="status"></div>
+
+  <div class="workbench">
+    <nav class="sidebar" id="sidebar">
+      <div class="nav-group-label">制造运营 · L3 MOM</div>
+      <a class="nav-item active" data-view="overview"><span class="nav-idx">01</span>生产总览</a>
+      <a class="nav-item" data-view="orders"><span class="nav-idx">02</span>工单与派工</a>
+      <a class="nav-item" data-view="station"><span class="nav-idx">03</span>工位作业</a>
+      <a class="nav-item" data-view="materials"><span class="nav-idx">04</span>在制品与物料</a>
+      <a class="nav-item" data-view="quality"><span class="nav-idx">05</span>质量与不合格处置</a>
+      <a class="nav-item" data-view="trace"><span class="nav-idx">06</span>追溯与召回</a>
+      <a class="nav-item" data-view="equipment"><span class="nav-idx">07</span>设备与安灯</a>
+      <a class="nav-item" data-view="compliance"><span class="nav-idx">08</span>报表与合规</a>
+      <div class="nav-group-label">治理边界</div>
+      <div class="nav-note">
+        <div><b>数据模式</b> 合成演示</div>
+        <div><b>鉴权</b> 默认 DENY · DEV 占位令牌</div>
+        <div><b>审计</b> append-only + SHA-256 哈希链</div>
+        <div><b>标准</b> ISA-95 · MESA-11 · ISO 22400 · GS1/EPCIS · IATF 16949</div>
+      </div>
+    </nav>
+
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1 id="pageTitle">生产总览</h1>
+          <p class="page-sub" id="pageSub">把一张工单，从计划走到可追溯的成品 · 按 ISA-95 / MESA-11 / ISO 22400 标准重构的完整 MES 工作台</p>
+        </div>
+        <div class="head-tools" id="headTools"></div>
+      </div>
+
+      <div class="kpi-ribbon" id="kpiRibbon"></div>
+      <div id="viewRoot"><div class="loading">正在加载车间实时数据…</div></div>
+    </main>
+  </div>
+
+  <footer class="statusbar">
+    <span id="statusLeft">系统就绪</span>
+    <span id="statusRight">仅绑定 127.0.0.1 · 合成演示数据 · 生产上线须完成 G0~G8 门禁</span>
+  </footer>
+</div>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal" id="modalBox">
+    <div class="modal-head"><h3 id="modalTitle">操作</h3><button class="icon-btn" id="modalClose">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+<div class="drawer-backdrop hidden" id="drawerBackdrop">
+  <div class="drawer" id="drawerBox">
+    <div class="drawer-head"><h3 id="drawerTitle">详情</h3><button class="icon-btn" id="drawerClose">✕</button></div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </div>
+</div>
+<div class="toast hidden" id="toast"></div>
+
+<script src="/web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# 自动生成 · 由 scripts/build_runtime_skeleton.py 从 skeleton/ 派生，请勿手改
+meta:
+  generated_at: '2026-12-27T15:44:00Z'
+  source: skeleton/data/master-data-registry.yaml
+id: O-119
+name: 资金计划
+en: Cash Plan
+kind: 事务 / 财务
+owner_system: M10-04
+owner_name: 资金管理与司库
+definition: 按周/月编制的资金收支计划：应收回款、应付款、税费、薪酬、投资支出的到期日与金额，以及滚动预测与实际偏差。
+fields:
+- 计划期
+- 收支方向
+- 项目(回款
+- 付款
+- 薪资
+- 税费
+- 投资)
+- 来源单据
+- 计划金额
+- 计划日期
+- 实际金额
+- 实际日期
+- 偏差与原因
+pitfall: 资金计划靠汇总 Excel 手工编，与订单/合同/应收应付不联动；只看本月不看滚动三个月；偏差不分析，急用钱时才发现缺口。
+dq_rules: []
+effective_policy:
+  effective_from: created_at
+  effective_to: superseded_at
+  versioning: append-only
