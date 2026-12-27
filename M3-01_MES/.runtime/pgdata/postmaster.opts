@@ -1,0 +1,1 @@
+C:/Users/lyxun/pgsql/bin/postgres.exe "-D" "D:/Agent_Projects/制造业软件集群/M3-01_MES/.runtime/pgdata" "-p" "55432" "-h" "127.0.0.1" "-c" "timezone=Asia/Shanghai"

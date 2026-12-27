@@ -1,0 +1,20 @@
+/* 制造业软件集群 · Markdown 预览美化（VS Code 内置预览 Ctrl+Shift+V 生效） */
+body{font-family:"Microsoft YaHei UI","PingFang SC","Segoe UI",sans-serif;color:#1f2937;background:#fffdf8}
+#write{padding:28px 44px;line-height:1.9;font-size:15.5px}
+h1{font-size:29px;padding-bottom:14px;border-bottom:2px solid #e5dfd2}
+h2{font-size:21px;margin-top:44px;padding-left:12px;border-left:4px solid #d97706;color:#b45309}
+h3{font-size:17px;margin-top:28px;color:#111827}
+p{margin:12px 0}
+strong{color:#111827}
+a{color:#0369a1}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid #0ea5e9;background:#f0f7fc;color:#475569;border-radius:0 8px 8px 0}
+code{background:#f3eee2;color:#92400e;padding:1px 6px;border-radius:5px;font-size:.86em}
+pre{background:#2b2a26;color:#e6e6e6;padding:14px 16px;border-radius:10px;overflow:auto}
+pre code{background:none;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.92em}
+th{background:#f1ece1;text-align:left;padding:8px 12px;border:1px solid #e3dccb;white-space:nowrap}
+td{padding:7px 12px;border:1px solid #e3dccb;vertical-align:top}
+tr:nth-child(even) td{background:#faf7f0}
+hr{border:none;border-top:1px solid #e3dccb;margin:28px 0}
+li{margin:5px 0}
+li::marker{color:#d97706}
